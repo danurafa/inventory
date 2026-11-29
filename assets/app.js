@@ -6983,15 +6983,12 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
       panel.style.left=''; panel.style.top=''; panel.style.width='';
       panel.style.maxHeight=''; list.style.maxHeight='';
     }
+    wrap._inventoryClose=close;
     function closeOtherDropdowns(){
+      // Pakai close() milik instance lain supaya listener scroll/resize dan
+      // inline position ikut dibersihkan, bukan cuma panelnya disembunyikan.
       document.querySelectorAll('.inventory-item-select-wrap.is-open').forEach(openWrap=>{
-        if(openWrap!==wrap){
-          openWrap.classList.remove('is-open');
-          const openPanel=openWrap._inventoryPanel;
-          const openTrigger=openWrap.querySelector('.inventory-item-select-trigger');
-          if(openPanel)openPanel.hidden=true;
-          if(openTrigger)openTrigger.setAttribute('aria-expanded','false');
-        }
+        if(openWrap!==wrap && typeof openWrap._inventoryClose==='function') openWrap._inventoryClose();
       });
     }
     function render(){

@@ -18136,3 +18136,72 @@ html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not
   color:#fff !important;
   background:#6d5efc !important;
 }
+
+/* UI 5 — panel dropdown custom (bukan popup native).
+   Select asli disembunyikan widget, jadi warna yang terlihat saat dropdown
+   dibuka berasal dari .inventory-item-select-panel, bukan option native. */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-trigger {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+  border-top-color:#e6dac8 !important;
+  box-shadow:0 1px 2px rgba(80,60,40,.05) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-trigger > span[aria-hidden="true"] {
+  color:var(--pop-violet) !important;
+  -webkit-text-fill-color:var(--pop-violet) !important;
+  opacity:.9 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-panel {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fffdf8 !important;
+  border-color:#e6dac8 !important;
+  border-top-color:#e6dac8 !important;
+  box-shadow:0 16px 38px rgba(70,50,90,.16) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-search {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fff !important;
+  border-color:#e6dac8 !important;
+  border-top-color:#e6dac8 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-search::placeholder {
+  color:#8a7f95 !important;
+  -webkit-text-fill-color:#8a7f95 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-list {
+  scrollbar-color:rgba(109,94,252,.55) #f1e9dd !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-list::-webkit-scrollbar-track {
+  background:#f1e9dd !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-list::-webkit-scrollbar-thumb {
+  background:rgba(109,94,252,.55) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-option {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-option:hover {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#f1ecff !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-option[aria-selected="true"] {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:#6d5efc !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-empty {
+  color:#8a7f95 !important;
+  -webkit-text-fill-color:#8a7f95 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-trigger:focus-visible,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-search:focus-visible,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) .inventory-item-select-option:focus-visible {
+  outline:2px solid var(--pop-violet) !important;
+  outline-offset:2px !important;
+}
