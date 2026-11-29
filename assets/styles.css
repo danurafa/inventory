@@ -18205,3 +18205,80 @@ html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not
   outline:2px solid var(--pop-violet) !important;
   outline-offset:2px !important;
 }
+
+/* UI 5 — badge "Detail Barang" di tabel (Keluar/PO/SJ) dan kartu rincian
+   barang terpilih di popup simpan. Sebelumnya keduanya masih memakai biru
+   sky/hijau emerald bawaan, jadi tidak nyambung dengan palet krem-violet. */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"]):not(:disabled):not([hidden]) {
+  --btn-badge-tone:109,94,252 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid #d8ceff !important;
+  border-top-color:#d8ceff !important;
+  border-radius:999px !important;
+  background:#f1ecff !important;
+  background-image:none !important;
+  color:#5b4bea !important;
+  -webkit-text-fill-color:#5b4bea !important;
+  text-shadow:none !important;
+  box-shadow:0 4px 12px rgba(109,94,252,.16) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"]):not(:disabled):not([hidden]):hover {
+  border-color:#c6b7ff !important;
+  border-top-color:#c6b7ff !important;
+  background:#e7deff !important;
+  color:#4b3fd6 !important;
+  -webkit-text-fill-color:#4b3fd6 !important;
+  box-shadow:0 6px 16px rgba(109,94,252,.22) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"]):not(:disabled):not([hidden]):active {
+  background:#ddd1ff !important;
+  color:#4033bd !important;
+  -webkit-text-fill-color:#4033bd !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"])[aria-expanded="true"]:not(:disabled):not([hidden]) {
+  --btn-badge-tone:255,107,107 !important;
+  border-color:#ffc9d1 !important;
+  border-top-color:#ffc9d1 !important;
+  background:#fff0f1 !important;
+  background-image:none !important;
+  color:#c9435c !important;
+  -webkit-text-fill-color:#c9435c !important;
+  box-shadow:0 4px 12px rgba(255,107,107,.18) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"])[aria-expanded="true"]:not(:disabled):not([hidden]):hover {
+  border-color:#ffb3c0 !important;
+  border-top-color:#ffb3c0 !important;
+  background:#ffe2e6 !important;
+  color:#b4344c !important;
+  -webkit-text-fill-color:#b4344c !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:is([data-keluar-detail-toggle],[data-action="toggle-keluar-details"],[data-action="toggle-po-details"],[data-action="toggle-sj-details"]):focus-visible {
+  outline:2px solid var(--pop-violet) !important;
+  outline-offset:2px !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-content > div[class*="border-sky-400"] {
+  color:#5b4bea !important;
+  -webkit-text-fill-color:#5b4bea !important;
+  background:#f1ecff !important;
+  border-color:#d8ceff !important;
+  border-top-color:#d8ceff !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-content section > div:first-child > span:first-child {
+  color:#5b4bea !important;
+  -webkit-text-fill-color:#5b4bea !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-content section > div:first-child > span:last-child {
+  color:#c9435c !important;
+  -webkit-text-fill-color:#c9435c !important;
+  background:#fff0f1 !important;
+  border:1px solid #ffc9d1 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-content > div[class*="border-emerald-400"] {
+  background:#f1ecff !important;
+  border-color:#d8ceff !important;
+  border-top-color:#d8ceff !important;
+}
