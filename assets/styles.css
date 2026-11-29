@@ -16909,12 +16909,12 @@ html body.theme-glass.theme-light.theme-crystal:not(#lg2a):not(#lg2b):not(#lg2c)
 /* V208 — efek tombol ditekan lebih jelas di UI 1–4.
    Aturan lama UI 2 mematikan transform/filter saat active; blok ini sengaja
    mengalahkannya supaya feedback tekan tetap terlihat. */
-html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) button:not(:disabled):not([hidden]):active {
+html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) button:not(:disabled):not([hidden]):active {
   scale:.95 !important;
   transform:translateY(2px) !important;
   transition-duration:.08s !important;
 }
-html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(:disabled):not([hidden]):active {
+html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(:disabled):not([hidden]):active {
   transform:translateY(2px) !important;
   filter:brightness(.92) saturate(1.1) !important;
   box-shadow:inset 0 3px 9px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.22) !important;
@@ -16928,8 +16928,8 @@ html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal):n
   -webkit-text-fill-color:#ffffff !important;
   box-shadow:inset 0 3px 9px rgba(0,0,0,.46),0 1px 3px rgba(var(--btn-badge-tone,148,163,184),.28) !important;
 }
-/* Badge pill UI 3 & UI 4: palet asli tetap dipakai, hanya border + inset shadow. */
-html body.theme-glass:is(.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(.theme-accent-bg):not(:disabled):not([hidden]):active {
+/* Badge pill UI 3, UI 4 & UI 5: palet asli tetap dipakai, hanya border + inset shadow. */
+html body.theme-glass:is(.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(.theme-accent-bg):not(:disabled):not([hidden]):active {
   border-color:currentColor !important;
   box-shadow:inset 0 3px 9px rgba(0,0,0,.44),0 1px 3px rgba(0,0,0,.20) !important;
 }
@@ -16953,16 +16953,16 @@ html body.theme-glass.theme-dark.theme-neon:not(#lg2a):not(#lg2b):not(#lg2c):not
   border-color:rgba(102,239,247,.75) !important;
 }
 /* Sidebar: transform sengaja dinetralisir; pakai scale + highlight inset. */
-html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#inventory-sidebar,#inventory-top-header nav) .sidebar-btn:not(:disabled):active {
+html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#inventory-sidebar,#inventory-top-header nav) .sidebar-btn:not(:disabled):active {
   transform:none !important;
   filter:brightness(.94) !important;
   box-shadow:inset 3px 0 currentColor,inset 0 2px 8px rgba(0,0,0,.38) !important;
   scale:.975 !important;
 }
 @media (prefers-reduced-motion:reduce) {
-  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) button:not(:disabled):not([hidden]):active,
-  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(:disabled):not([hidden]):active,
-  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#inventory-sidebar,#inventory-top-header nav) .sidebar-btn:not(:disabled):active {
+  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) button:not(:disabled):not([hidden]):active,
+  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content button:not(:disabled):not([hidden]):active,
+  html body.theme-glass:is(.theme-dark.theme-classic,.theme-light.theme-crystal,.theme-light.theme-soft,.theme-dark.theme-neon,.theme-light.theme-pop):not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#inventory-sidebar,#inventory-top-header nav) .sidebar-btn:not(:disabled):active {
     scale:none !important;
     transform:none !important;
     transition:none !important;
@@ -17327,4 +17327,784 @@ html body #tab-dashboard #movement-trend-card .movement-trend-chart .movement-ax
   html body #tab-dashboard #movement-trend-card .movement-trend-chart .movement-axis-date {
     font-size:9px !important;
   }
+}
+
+/* =========================================================
+   UI 5 — COLOR POP
+   Tema terang playful: krem hangat, tinta plum, aksen violet /
+   coral / teal / kuning yang dipakai terstruktur (bukan pelangi
+   acak). Hanya presentasi; layout, data, dan handler tidak diubah.
+   ========================================================= */
+html body.theme-glass.theme-light.theme-pop {
+  --pop-bg:#fdf7ee;
+  --pop-surface:#fffdf8;
+  --pop-surface-2:#fff6ea;
+  --pop-border:#eadfce;
+  --pop-ink:#2f2745;
+  --pop-muted:#746a82;
+  --pop-violet:#6d5efc;
+  --pop-violet-2:#5b4bea;
+  --pop-coral:#ff6b6b;
+  --pop-teal:#12b8a6;
+  --pop-yellow:#f7c948;
+  --theme-bg:var(--pop-bg);
+  --theme-card:var(--pop-surface);
+  --theme-card-border:var(--pop-border);
+  --theme-accent:var(--pop-violet);
+  --theme-accent-hover:var(--pop-violet-2);
+  --theme-accent-glow:rgba(109,94,252,.20);
+  --theme-text:var(--pop-ink);
+  --theme-text-muted:var(--pop-muted);
+  color:var(--pop-ink) !important;
+  color-scheme:light;
+  background:
+    radial-gradient(ellipse at 10% 4%,rgba(109,94,252,.10),transparent 36%),
+    radial-gradient(ellipse at 92% 10%,rgba(255,107,107,.10),transparent 32%),
+    radial-gradient(ellipse at 70% 96%,rgba(18,184,166,.08),transparent 36%),
+    linear-gradient(160deg,#fffaf3 0%,#fdf3e6 58%,#fff8f0 100%) !important;
+  background-attachment:scroll !important;
+}
+html body.theme-glass.theme-light.theme-pop ::selection {
+  color:#2f2745;
+  background:rgba(109,94,252,.22);
+}
+
+/* Header: cream surface + strip warna tipis sebagai signature tema. */
+html body.theme-glass.theme-light.theme-pop #inventory-top-header {
+  color:var(--pop-ink) !important;
+  background:rgba(255,252,246,.94) !important;
+  border-bottom:1px solid var(--pop-border) !important;
+  box-shadow:0 6px 20px rgba(80,60,40,.06) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(120%) !important;
+  backdrop-filter:blur(14px) saturate(120%) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header::after {
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-1px;
+  height:3px;
+  pointer-events:none;
+  background:linear-gradient(90deg,#6d5efc 0 25%,#ff6b6b 25% 50%,#f7c948 50% 75%,#12b8a6 75% 100%);
+  opacity:.9;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header :is(h1,#header-brand-group,#v156-mobile-greeting-text) {
+  color:var(--pop-ink) !important;
+  -webkit-text-fill-color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header :is(p,#header-motivation-ticker) {
+  color:var(--pop-muted) !important;
+  -webkit-text-fill-color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header :is(#live-clock,#current-user-banner) {
+  color:var(--pop-ink) !important;
+  background:#fffaf3 !important;
+  border:1px solid var(--pop-border) !important;
+  box-shadow:0 2px 8px rgba(80,60,40,.05) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header :is(#live-clock,#current-user-banner) * {
+  color:var(--pop-ink) !important;
+  -webkit-text-fill-color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-top-header #v167-mobile-role-badge {
+  color:#5b4bea !important;
+  background:#f1edff !important;
+  border:1px solid #ddd4fb !important;
+}
+
+/* Sidebar: rail krem, item aktif violet, aksen coral/teal secukupnya. */
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar {
+  color:var(--pop-ink) !important;
+  background:#fffaf3 !important;
+  border-color:var(--pop-border) !important;
+  box-shadow:4px 0 22px rgba(80,60,40,.05) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar nav > div:first-child {
+  color:#9a8fa8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn {
+  color:var(--pop-muted) !important;
+  border-radius:12px !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn:hover {
+  color:var(--pop-violet) !important;
+  background:#f4edff !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn.active,
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn.theme-accent-bg {
+  color:#fff !important;
+  background:linear-gradient(135deg,#6d5efc,#8b7bff) !important;
+  border-color:transparent !important;
+  box-shadow:0 8px 18px rgba(109,94,252,.22),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn.active > span,
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar .sidebar-btn.theme-accent-bg > span {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar #sidebar-toggle {
+  color:var(--pop-violet) !important;
+  background:#f4edff !important;
+  border-color:#e4d9fb !important;
+  box-shadow:none !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar #open-appearance-btn {
+  color:#5b4bea !important;
+  background:#f4edff !important;
+  border:1px solid #e4d9fb !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar #reset-btn-wrapper button {
+  color:#d64545 !important;
+  background:#fff0f0 !important;
+  border-color:#ffd2d2 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-sidebar #reset-btn-wrapper button:hover {
+  background:#ffe3e3 !important;
+}
+
+/* Workspace */
+html body.theme-glass.theme-light.theme-pop #inventory-app-layout {
+  background:transparent !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content {
+  color:var(--pop-ink) !important;
+  background:transparent !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content::before {
+  background:radial-gradient(ellipse at 35% 35%,rgba(109,94,252,.16),transparent 60%),linear-gradient(135deg,rgba(109,94,252,.07),rgba(255,107,107,.10),transparent 72%) !important;
+  border-color:rgba(109,94,252,.14) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content::after {
+  background:radial-gradient(ellipse at 65% 65%,rgba(18,184,166,.14),transparent 60%),linear-gradient(135deg,rgba(247,201,72,.10),rgba(255,107,107,.08),transparent 72%) !important;
+  border-color:rgba(18,184,166,.12) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(h1,h2,h3,h4) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.text-gray-400,.text-gray-500) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] label {
+  color:#5a4f6d !important;
+  -webkit-text-fill-color:#5a4f6d !important;
+}
+
+/* Kartu & panel */
+html body.theme-glass.theme-light.theme-pop :is(.app-card,.dashboard-glow-card) {
+  background:var(--pop-surface) !important;
+  border:1px solid var(--pop-border) !important;
+  border-radius:18px !important;
+  box-shadow:0 10px 26px rgba(80,60,40,.07),inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter: none !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(.app-card,.dashboard-glow-card):hover {
+  border-color:rgba(109,94,252,.30) !important;
+  box-shadow:0 16px 34px rgba(109,94,252,.10) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero {
+  color:var(--pop-ink) !important;
+  background:linear-gradient(120deg,#fff0f6 0%,#f0ecff 46%,#e9fbf7 100%) !important;
+  border:1px solid #eadcf4 !important;
+  box-shadow:0 18px 40px rgba(109,94,252,.10) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero :is(.text-white,.text-blue-100,.text-blue-200,.text-slate-300,.text-gray-300) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero :is(p,.text-slate-400) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero :is(.bg-blue-400\/10,.bg-blue-500\/10) {
+  background:rgba(109,94,252,.10) !important;
+  border-color:rgba(109,94,252,.20) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero :is(.border-blue-300\/15,.border-blue-300\/20) {
+  border-color:rgba(109,94,252,.20) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero > .bg-blue-500\/15 {
+  background:rgba(109,94,252,.14) !important;
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero > .bg-cyan-400\/10 {
+  background:rgba(255,107,107,.12) !important;
+}
+
+/* Tabel */
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] table {
+  color:#3a3150 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(thead,thead tr) {
+  color:#4b3f6b !important;
+  background:#f3eeff !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] thead th {
+  color:#4b3f6b !important;
+  border-color:#e6dcf4 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] tbody td {
+  color:#3a3150 !important;
+  border-color:#f1e7d9 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] tbody tr:nth-child(even) {
+  background:#fffaf3 !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] tbody tr:hover {
+  background:#fff1e0 !important;
+}
+
+/* Pencarian lintas menu di dashboard */
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-panel {
+  color:var(--pop-ink) !important;
+  background:linear-gradient(145deg,#fffdf8,#fff5e9) !important;
+  border:1px solid var(--pop-border) !important;
+  box-shadow:0 10px 26px rgba(80,60,40,.07) !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-heading h3,
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-result-copy strong {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard :is(.dashboard-search-heading p,.dashboard-search-count,.dashboard-search-more,.dashboard-search-result-copy small) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard :is(.dashboard-search-shortcut,.dashboard-search-result-category) {
+  color:#5b4bea !important;
+  background:#f4edff !important;
+  border-color:#e2d8f8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-field {
+  color:#5a4f6d !important;
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-field:focus-within {
+  border-color:var(--pop-violet) !important;
+  box-shadow:0 0 0 3px rgba(109,94,252,.14) !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard #dashboard-global-search:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard #dashboard-global-search:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f)::placeholder {
+  color:#9a8fa8 !important;
+  -webkit-text-fill-color:#9a8fa8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-field button {
+  color:#6d5efc !important;
+  background:#f1edff !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard .dashboard-search-result {
+  color:#3a3150 !important;
+  background:#fffaf3 !important;
+  border-color:#efe2d0 !important;
+}
+html body.theme-glass.theme-light.theme-pop #tab-dashboard :is(.dashboard-search-result:hover,.dashboard-search-result:focus-visible) {
+  background:#f6efff !important;
+  border-color:rgba(109,94,252,.40) !important;
+}
+
+/* Aksen biru/cyan bawaan Tailwind diselaraskan ke violet tema. */
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.text-blue-300,.text-blue-400,.text-cyan-300,.text-sky-400) {
+  color:#6d5efc !important;
+  -webkit-text-fill-color:#6d5efc !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.text-blue-100,.text-blue-200) {
+  color:#5b4bea !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.bg-blue-500\/10,.bg-cyan-500\/10,.bg-sky-500\/10) {
+  background:rgba(109,94,252,.10) !important;
+  border-color:rgba(109,94,252,.20) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.from-blue-500.to-cyan-300,.from-cyan-500.to-sky-300,.from-sky-500.to-cyan-300) {
+  background-image:linear-gradient(90deg,#6d5efc,#a78bfa) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.from-emerald-500.to-teal-300) {
+  background-image:linear-gradient(90deg,#12b8a6,#5eead4) !important;
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content [id^="tab-"] :is(.from-amber-500.to-yellow-300) {
+  background-image:linear-gradient(90deg,#e9a823,#f7c948) !important;
+}
+
+/* Grafik tren mengikuti palet tema. */
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-line-in { stroke:#6d5efc !important; }
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-line-out { stroke:#ff6b6b !important; }
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-area { fill:rgba(109,94,252,.14) !important; }
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-area-out { fill:rgba(255,107,107,.12) !important; }
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-dot[fill="#56a9ed"] { fill:#6d5efc !important; }
+html body.theme-glass.theme-light.theme-pop #movement-trend-card .movement-dot[fill="#e5a15d"] { fill:#ff6b6b !important; }
+
+/* Form & kontrol */
+html body.theme-glass.theme-light.theme-pop :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea
+) {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+  border-radius:11px;
+}
+html body.theme-glass.theme-light.theme-pop :is(input,textarea)::placeholder {
+  color:#9a8fa8 !important;
+  -webkit-text-fill-color:#9a8fa8 !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(input,select,textarea):focus {
+  border-color:var(--pop-violet) !important;
+  box-shadow:0 0 0 3px rgba(109,94,252,.16) !important;
+}
+html body.theme-glass.theme-light.theme-pop option {
+  color:#332a4a !important;
+  background:#fffdf9 !important;
+}
+
+/* Tombol utama: violet, teks putih (mengalahkan aturan light-mode). */
+html body.theme-glass.theme-light.theme-pop .theme-accent-bg {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:linear-gradient(135deg,#6d5efc,#8b7bff) !important;
+  border-color:rgba(109,94,252,.55) !important;
+  box-shadow:0 8px 20px rgba(109,94,252,.22) !important;
+}
+html body.theme-glass.theme-light.theme-pop .theme-accent-bg * {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-pop .theme-accent-bg:hover {
+  filter:brightness(1.04);
+}
+html body.theme-glass.theme-light.theme-pop #inventory-main-content :is(button,a,input,select,textarea):focus-visible {
+  outline:2px solid rgba(109,94,252,.55) !important;
+  outline-offset:2px !important;
+}
+
+/* Modal, popup, dan panel tampilan */
+html body.theme-glass.theme-light.theme-pop :is(#login-modal,#auto-logout-modal,#detail-save-modal,#confirm-modal,#appearance-panel,#inventory-print-options) {
+  background-color:rgba(47,39,69,.46) !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(#auto-logout-modal,#detail-save-modal,#confirm-modal) > div,
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-dialog,
+html body.theme-glass.theme-light.theme-pop #inventory-print-options > div {
+  color:var(--pop-ink) !important;
+  background:linear-gradient(145deg,#fffdf9,#fff4e8) !important;
+  border:1px solid #eadcc9 !important;
+  box-shadow:0 24px 70px rgba(80,60,40,.18) !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(#auto-logout-modal,#detail-save-modal,#confirm-modal) :is(h3,h4,p,strong,.text-gray-100,.text-gray-200,.text-gray-300) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(#auto-logout-modal,#detail-save-modal,#confirm-modal) :is(.text-gray-400,.text-gray-500) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(#detail-save-content,#confirm-details,#auto-logout-modal .bg-black\/20) {
+  color:#3a3150 !important;
+  background:#fff7ec !important;
+  border-color:#efe2d0 !important;
+}
+html body.theme-glass.theme-light.theme-pop :is(#detail-save-back,#confirm-cancel-btn,#auto-logout-modal button[data-action="auto-logout-now"],#print-cancel) {
+  color:#5a4f6d !important;
+  background:#fff !important;
+  border:1px solid #e6dac8 !important;
+}
+
+/* Login */
+html body.theme-glass.theme-light.theme-pop #login-modal.login-glass-overlay {
+  background:
+    radial-gradient(ellipse at 20% 14%,rgba(109,94,252,.24),transparent 40%),
+    radial-gradient(ellipse at 84% 82%,rgba(255,107,107,.18),transparent 42%),
+    rgba(43,35,60,.72) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-card {
+  background:linear-gradient(145deg,#fffdf9,#fff3e6) !important;
+  border-color:#e9dcc9 !important;
+  box-shadow:0 28px 80px rgba(80,60,40,.22),inset 0 1px 0 #fff !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-card::before {
+  background:linear-gradient(120deg,rgba(109,94,252,.08),transparent 40%,rgba(255,107,107,.06)) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal.login-glass-overlay::before {
+  background:radial-gradient(ellipse at 35% 35%,rgba(109,94,252,.20),transparent 62%),linear-gradient(135deg,rgba(109,94,252,.08),rgba(247,201,72,.06),transparent 74%) !important;
+  border-color:rgba(109,94,252,.12) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal.login-glass-overlay::after {
+  background:radial-gradient(ellipse at 55% 45%,rgba(255,107,107,.16),transparent 62%),linear-gradient(135deg,rgba(18,184,166,.08),rgba(255,107,107,.06),transparent 72%) !important;
+  border-color:rgba(255,107,107,.10) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-submit {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:linear-gradient(110deg,#6d5efc,#8b5cf6) !important;
+  border-color:rgba(255,255,255,.30) !important;
+  box-shadow:0 10px 28px rgba(109,94,252,.30),inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-submit * {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal :is(.login-glass-title,.login-glass-heading) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-title span {
+  color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal :is(.login-glass-subtitle,.login-glass-footer) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-section-label {
+  color:#5b4bea !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-section-label::after {
+  background:rgba(109,94,252,.28) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-field {
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-field:focus-within {
+  border-color:rgba(109,94,252,.72) !important;
+  box-shadow:0 0 0 3px rgba(109,94,252,.14) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-field input {
+  color:var(--pop-ink) !important;
+  -webkit-text-fill-color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-field input::placeholder {
+  color:#9a8fa8 !important;
+  -webkit-text-fill-color:#9a8fa8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-field-icon {
+  color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop #login-modal .login-glass-mark {
+  color:var(--pop-violet) !important;
+  background:linear-gradient(145deg,#f1edff,#ffe9ef) !important;
+  border-color:#e2d8f8 !important;
+}
+
+/* Panel Tampilan Aplikasi */
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-dialog-header.v129-appearance-header {
+  background:linear-gradient(110deg,#fffaf3,#fff0e6) !important;
+  border:1px solid #eadcc9 !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .v129-appearance-heading {
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  min-width:0 !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .v129-appearance-copy {
+  min-width:0 !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .v129-appearance-icon {
+  width:44px !important;
+  height:44px !important;
+  flex:0 0 44px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:14px !important;
+  color:#6d5efc !important;
+  background:#f1edff !important;
+  border:1px solid #e2d8f8 !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-dialog-header :is(h2,.appearance-theme-name) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-dialog-header p,
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-card-description {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel :is(.appearance-theme-card,.appearance-close) {
+  color:var(--pop-ink) !important;
+  background:#fffdf9 !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-theme-card:hover,
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-theme-card.active {
+  background:linear-gradient(145deg,#fff,#f4edff) !important;
+  border-color:rgba(109,94,252,.48) !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-card-action,
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-selected-mark {
+  color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop #appearance-panel .appearance-dialog-footer {
+  color:#5a4f6d !important;
+  background:#f6f0ff !important;
+  border:1px solid #e6dcf8 !important;
+}
+
+/* Preview tema di panel Tampilan Aplikasi */
+.pop-large-preview {
+  background:linear-gradient(145deg,#fff9f1,#ffeef1) !important;
+  border-color:#ecdcc9 !important;
+}
+.preview-pop-rail {
+  display:flex;
+  flex:0 0 22%;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  padding:7px 5px;
+  border:1px solid #eadcc9;
+  border-radius:6px;
+  background:#fffdf8;
+}
+.preview-pop-rail i {
+  display:block;
+  height:7px;
+  flex:none;
+  border-radius:4px;
+  background:#e9e2f6;
+}
+.preview-pop-rail i:first-child {
+  background:#6d5efc;
+}
+.preview-pop-workspace {
+  display:grid;
+  flex:1;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:22px repeat(2,minmax(0,1fr));
+  gap:6px;
+  min-width:0;
+  padding:5px;
+  border:1px solid #f0e2d2;
+  border-radius:7px;
+  background:rgba(255,255,255,.55);
+}
+.preview-pop-workspace i {
+  display:block;
+  min-width:0;
+  min-height:0;
+  border:1px solid #eadcc9;
+  border-radius:6px;
+  background:#fffdf8;
+}
+.preview-pop-workspace i:first-child {
+  grid-column:1/-1;
+  background:linear-gradient(90deg,rgba(109,94,252,.75),rgba(255,107,107,.35));
+  border-color:rgba(109,94,252,.25);
+}
+.preview-pop-workspace i:nth-child(2) { background:#ffe1e1; }
+.preview-pop-workspace i:nth-child(3) { background:#d9f7f2; }
+.preview-pop-workspace i:nth-child(4) { background:#fff0c2; }
+.pop-preview {
+  color:#6d5efc;
+  background:linear-gradient(135deg,#fff,#ffe9ef);
+  border:1px solid rgba(109,94,252,.28);
+}
+
+/* Padding mobile mengikuti UI 1 agar konsisten. */
+@media (max-width:767px) {
+  html body.theme-glass.theme-light.theme-pop #inventory-main-content {
+    padding:14px 11px !important;
+  }
+}
+@media (max-width:640px) {
+  html body.theme-glass.theme-light.theme-pop #inventory-main-content {
+    padding:16px 12px !important;
+  }
+}
+
+/* UI 5 — koreksi warna sisa: beberapa aturan lama memakai :not(#lg2x)
+   sehingga spesifisitasnya sangat tinggi. Blok ini menyamakan spesifisitas
+   supaya biru/cyan bawaan tidak masih menyelinap ke tema krem-violet. */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar nav {
+  color:#5a4f6d !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#open-appearance-btn svg,#inventory-sidebar .sidebar-btn svg) {
+  color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #open-appearance-btn small {
+  color:var(--pop-muted) !important;
+}
+
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] :is(.theme-accent-text,.text-blue-300,.text-blue-400,.text-cyan-300,.text-cyan-400,.text-sky-300,.text-sky-400) {
+  color:var(--pop-violet) !important;
+  -webkit-text-fill-color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] :is(.text-slate-400,.text-slate-500,.text-gray-400,.text-gray-500) {
+  color:var(--pop-muted) !important;
+  -webkit-text-fill-color:var(--pop-muted) !important;
+}
+
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content table,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content tbody tr,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content tbody td {
+  border-color:#f1e7d9 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content thead,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content thead tr,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content thead th {
+  color:#4b3f6b !important;
+  background:#f3eeff !important;
+  background-image:none !important;
+  border-color:#e6dcf4 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #dashboard-search-clear {
+  color:var(--pop-violet) !important;
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+}
+
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-sku,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-stok {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-masuk { color:#0f9d8c !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-keluar { color:#e85555 !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-po { color:#5b4bea !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #stat-retur { color:#d99a1f !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #tab-dashboard :is(.dashboard-glow-card,.app-card) {
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #tab-dashboard .dashboard-glow-card :is(.flex.h-11.w-11,.h-11.w-11) {
+  color:var(--pop-violet) !important;
+  background:rgba(109,94,252,.10) !important;
+  background-image:none !important;
+  border-color:rgba(109,94,252,.20) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #tab-dashboard .dashboard-glow-card .h-1.overflow-hidden {
+  background:rgba(109,94,252,.10) !important;
+}
+
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-premium-icon {
+  color:var(--pop-violet) !important;
+  background:rgba(109,94,252,.10) !important;
+  background-image:none !important;
+  border-color:rgba(109,94,252,.20) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-range-btn {
+  color:var(--pop-muted) !important;
+  background:#fffdf9 !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-range-btn.is-active {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:linear-gradient(135deg,#6d5efc,#8b7bff) !important;
+  border-color:transparent !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card :is(.movement-summary,.movement-topsku-panel) {
+  background:#fffdf9 !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card :is(.movement-summary span,.movement-summary small,.movement-topsku-panel small,#movement-slide-count,.movement-chart-empty) {
+  color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card :is(.movement-summary strong,.movement-topsku-panel strong) {
+  color:var(--pop-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-legend-dot.movement-in-dot { background:#6d5efc !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-legend-dot.movement-out-dot { background:#ff6b6b !important; }
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card :is(.movement-slide-arrow,.movement-slide-dot) {
+  color:var(--pop-violet) !important;
+  background:#fffdf9 !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-slide-dot.is-active {
+  color:#fff !important;
+  background:#6d5efc !important;
+  border-color:#6d5efc !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #appearance-panel .appearance-card-action {
+  border-color:var(--pop-border) !important;
+}
+
+/* UI 5 — putaran terakhir: menutup kebocoran biru/cyan yang masih
+   menang karena aturan lama memakai spesifisitas :not(#lg2x). */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar :is(#open-appearance-btn span,#open-appearance-btn strong,#theme-mode-label) {
+  color:#5b4bea !important;
+  -webkit-text-fill-color:#5b4bea !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] :is(h1,h2,h3,h4) svg {
+  color:var(--pop-violet) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] :is(.rounded-xl.border,.rounded-2xl.border):not(.theme-accent-bg):not(.btn-primary):not(.bg-blue-500):not(.bg-blue-600):not(.movement-range-btn):not(.movement-slide-arrow):not(.movement-slide-dot) {
+  color:#5a4f6d !important;
+  -webkit-text-fill-color:#5a4f6d !important;
+  background:#fffdf9 !important;
+  background-image:none !important;
+  border-color:#e6dac8 !important;
+  border-top-color:#e6dac8 !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content :is(.app-card,.dashboard-glow-card) {
+  border-top-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] :is(.flex.h-10.w-10,.h-10.w-10) {
+  color:var(--pop-violet) !important;
+  background:#f4edff !important;
+  background-image:none !important;
+  border-color:#e4d9fb !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #tab-backup #backup-restore-hero {
+  color:var(--pop-ink) !important;
+}
+
+/* UI 5 — penyapu final untuk aturan V41/light-mode yang memakai
+   !important dengan spesifisitas tinggi. */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] form button.theme-accent-bg,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-yes {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  border-color:rgba(109,94,252,.55) !important;
+  box-shadow:0 8px 20px rgba(109,94,252,.22) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content [id^="tab-"] form button.theme-accent-bg *,
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #detail-save-yes * {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar > div.p-3.border-t {
+  color:var(--pop-muted) !important;
+  background:#fffaf3 !important;
+  background-image:none !important;
+  border-top-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#reset-btn-wrapper button,#reset-btn-wrapper button span) {
+  color:#d64545 !important;
+  -webkit-text-fill-color:#d64545 !important;
+  border-color:#ffd2d2 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) :is(#appearance-panel,#appearance-panel .appearance-dialog-header,#appearance-panel .v129-appearance-heading,#appearance-panel .v129-appearance-copy) {
+  color:var(--pop-ink) !important;
+  -webkit-text-fill-color:var(--pop-ink) !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #tab-backup .bg-white\/5 {
+  color:#5a4f6d !important;
+  background:#fff7ec !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #movement-trend-card .movement-topsku-heading p {
+  color:var(--pop-muted) !important;
+  -webkit-text-fill-color:var(--pop-muted) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content :is(main,div,table,thead,tbody,tr,th,td,form,section,button):not(.theme-accent-bg):not(.is-active):not(.active):not(:hover):not(:focus-within):not(:focus-visible) {
+  border-color:var(--pop-border) !important;
+  border-top-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar .sidebar-btn :is(span,small,strong) {
+  color:#5a4f6d !important;
+  -webkit-text-fill-color:#5a4f6d !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar .sidebar-btn.theme-accent-bg :is(span,small,strong) {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #appearance-panel :is(.appearance-card-top,.appearance-theme-name,.appearance-card-description,.appearance-card-action,.appearance-selected-mark) {
+  color:#5a4f6d !important;
+  -webkit-text-fill-color:#5a4f6d !important;
+  border-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content {
+  border-color:var(--pop-border) !important;
+  border-top-color:var(--pop-border) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar :is(#nav-users-wrapper,#nav-users-wrapper *) {
+  color:#5a4f6d !important;
+  -webkit-text-fill-color:#5a4f6d !important;
 }

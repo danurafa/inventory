@@ -213,10 +213,16 @@
                 ? `${INVENTORY_UI_PREFERENCE_KEY}:neon:${encodeURIComponent(String(accountId))}`
                 : `${INVENTORY_UI_PREFERENCE_KEY}:neon`;
         }
+        function localPopUiPreferenceKey(user) {
+            const accountId = user?.id || user?.username;
+            return accountId
+                ? `${INVENTORY_UI_PREFERENCE_KEY}:pop:${encodeURIComponent(String(accountId))}`
+                : `${INVENTORY_UI_PREFERENCE_KEY}:pop`;
+        }
 
         // Preferensi desain UI disimpan pada akun Worker.
         function normalizeAccountUiPreference(value) {
-            return ['classic', 'crystal', 'soft', 'neon'].includes(value) ? value : 'classic';
+            return ['classic', 'crystal', 'soft', 'neon', 'pop'].includes(value) ? value : 'classic';
         }
 
         function accountPreferenceFromMode(mode) {
@@ -227,7 +233,8 @@
             if (!user) return;
             const localSoftPreference = localStorage.getItem(localSoftUiPreferenceKey(user)) === 'soft';
             const localNeonPreference = localStorage.getItem(localNeonUiPreferenceKey(user)) === 'neon';
-            const preference = localSoftPreference ? 'soft' : localNeonPreference ? 'neon' : normalizeAccountUiPreference(user.uiPreference);
+            const localPopPreference = localStorage.getItem(localPopUiPreferenceKey(user)) === 'pop';
+            const preference = localSoftPreference ? 'soft' : localNeonPreference ? 'neon' : localPopPreference ? 'pop' : normalizeAccountUiPreference(user.uiPreference);
             user.uiPreference = preference;
             const mode = ['classic','neon'].includes(preference) ? 'dark' : 'light';
             localStorage.setItem(INVENTORY_THEME_KEY, mode);
@@ -240,7 +247,7 @@
         async function saveAccountUiPreference(preference) {
             if (!workerToken || !window.gudangAppDb?.currentUser) return;
             const uiPreference = normalizeAccountUiPreference(preference);
-            if (uiPreference === 'soft' || uiPreference === 'neon') return;
+            if (uiPreference === 'soft' || uiPreference === 'neon' || uiPreference === 'pop') return;
             try {
                 const result = await workerRequest('/api/me/ui-preference', {
                     method: 'PUT',
@@ -1079,6 +1086,7 @@
                 const roleLabel = String(result.user.role || '').toUpperCase();
                 const welcomeTone = document.body.classList.contains('theme-neon') ? '53,215,232'
                     : document.body.classList.contains('theme-soft') ? '143,179,151'
+                    : document.body.classList.contains('theme-pop') ? '109,94,252'
                     : document.body.classList.contains('theme-crystal') ? '59,130,246'
                     : '96,165,250';
                 showToast(
@@ -1585,7 +1593,7 @@
             const mode = ['classic','neon'].includes(selected) ? 'dark' : 'light';
             localStorage.setItem(INVENTORY_UI_PREFERENCE_KEY, selected);
             localStorage.setItem(INVENTORY_THEME_KEY, mode);
-            if (selected === 'soft' || selected === 'neon') {
+            if (selected === 'soft' || selected === 'neon' || selected === 'pop') {
                 localStorage.setItem('gudang_inventory_sidebar_collapsed', 'false');
                 document.getElementById('inventory-app-layout')?.classList.remove('sidebar-collapsed');
             }
@@ -1593,17 +1601,22 @@
 
             if (window.gudangAppDb?.currentUser) {
                 const currentUser = window.gudangAppDb.currentUser;
-                if (selected === 'soft' || selected === 'neon') {
+                if (selected === 'soft') {
                     localStorage.setItem(localSoftUiPreferenceKey(currentUser), 'soft');
-                    if (selected === 'neon') {
-                        localStorage.setItem(localNeonUiPreferenceKey(currentUser), 'neon');
-                        localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
-                    } else {
-                        localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
-                    }
+                    localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localPopUiPreferenceKey(currentUser));
+                } else if (selected === 'neon') {
+                    localStorage.setItem(localNeonUiPreferenceKey(currentUser), 'neon');
+                    localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localPopUiPreferenceKey(currentUser));
+                } else if (selected === 'pop') {
+                    localStorage.setItem(localPopUiPreferenceKey(currentUser), 'pop');
+                    localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
                 } else {
                     localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
                     localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localPopUiPreferenceKey(currentUser));
                 }
                 currentUser.uiPreference = selected;
                 window.activeUserSession = currentUser;
@@ -1611,7 +1624,7 @@
                 await saveAccountUiPreference(selected);
             }
             window.closeAppearancePanel();
-            const themeName = selected === 'soft' ? 'Soft Neutral UI 3' : selected === 'neon' ? 'Black Cyan UI 4' : selected === 'crystal' ? 'Liquid Glass UI 2' : 'Classic Glass';
+            const themeName = selected === 'soft' ? 'Soft Neutral UI 3' : selected === 'neon' ? 'Black Cyan UI 4' : selected === 'pop' ? 'Color Pop UI 5' : selected === 'crystal' ? 'Liquid Glass UI 2' : 'Classic Glass';
             showToast(`${themeName} diaktifkan.`);
         };
 
@@ -1631,7 +1644,7 @@
             // Tanpa ini, pergantian UI menghapus inventory-authenticated
             // sehingga header baru muncul kembali setelah halaman di-reload.
             const isAuthenticated = document.body.classList.contains('inventory-authenticated');
-            const themeClass = selected === 'soft' ? 'theme-light theme-soft' : selected === 'neon' ? 'theme-dark theme-neon' : safeMode === 'light' ? 'theme-light theme-crystal' : 'theme-dark theme-classic';
+            const themeClass = selected === 'soft' ? 'theme-light theme-soft' : selected === 'pop' ? 'theme-light theme-pop' : selected === 'neon' ? 'theme-dark theme-neon' : safeMode === 'light' ? 'theme-light theme-crystal' : 'theme-dark theme-classic';
             document.body.className = `min-h-screen flex flex-col antialiased theme-glass ${themeClass}`;
             if (isAuthenticated) document.body.classList.add('inventory-authenticated');
 
@@ -1639,6 +1652,7 @@
             const crystalBtn = document.getElementById('theme-crystal-btn');
             const softBtn = document.getElementById('theme-soft-btn');
             const neonBtn = document.getElementById('theme-neon-btn');
+            const popBtn = document.getElementById('theme-pop-btn');
             if (classicBtn) {
                 classicBtn.classList.toggle('active', selected === 'classic');
                 classicBtn.setAttribute('aria-pressed', String(selected === 'classic'));
@@ -1655,19 +1669,26 @@
                 neonBtn.classList.toggle('active', selected === 'neon');
                 neonBtn.setAttribute('aria-pressed', String(selected === 'neon'));
             }
+            if (popBtn) {
+                popBtn.classList.toggle('active', selected === 'pop');
+                popBtn.setAttribute('aria-pressed', String(selected === 'pop'));
+            }
             const classicCard = document.getElementById('theme-classic-card');
             const crystalCard = document.getElementById('theme-crystal-card');
             const softCard = document.getElementById('theme-soft-card');
             const neonCard = document.getElementById('theme-neon-card');
+            const popCard = document.getElementById('theme-pop-card');
             if (classicCard) classicCard.classList.toggle('active', selected === 'classic');
             if (crystalCard) crystalCard.classList.toggle('active', selected === 'crystal');
             if (softCard) softCard.classList.toggle('active', selected === 'soft');
             if (neonCard) neonCard.classList.toggle('active', selected === 'neon');
+            if (popCard) popCard.classList.toggle('active', selected === 'pop');
             const themeNames = {
                 classic: 'Classic Glass',
                 crystal: 'Liquid Glass',
                 soft: 'Soft Neutral UI 3',
-                neon: 'Black Cyan UI 4'
+                neon: 'Black Cyan UI 4',
+                pop: 'Color Pop UI 5'
             };
             const appearanceLabel = document.getElementById('appearance-current-label');
             if (appearanceLabel) appearanceLabel.textContent = `${themeNames[selected]} aktif`;
