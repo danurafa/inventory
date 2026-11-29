@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `e6243ab`
+HEAD `6d0c8a9`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-custom-dropdown-violet-20261129
-assets/app.js?v=ui5-custom-dropdown-violet-20261129
+assets/styles.css?v=ui5-detail-badge-consistency-20261129
+assets/app.js?v=ui5-detail-badge-consistency-20261129
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+6d0c8a9  fix: samakan badge detail barang UI 5 dengan palet krem-violet
 e6243ab  fix: warnai panel dropdown custom UI 5 dengan palet krem-violet
 9111adb  fix: seragamkan warna dropdown UI 5 ke palet krem
 943faa0  feat: tambah tema Color Pop UI 5 dan rapikan palet warnanya
