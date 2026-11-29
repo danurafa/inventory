@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-27 (HEAD app `404514d`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-29 (HEAD app `c7a1622`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,7 +348,7 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `10a031a`
+HEAD `c7a1622`
 - `index.html` → `assets/app.js?v=po-alamat-nowrap-20261129`
 - `index.html` → `assets/styles.css?v=po-alamat-nowrap-20261129`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
@@ -357,6 +357,7 @@ HEAD `10a031a`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `c7a1622` — fix: alamat PO UI 3/4 dipanjangkan ke kanan, tidak wrap ke bawah
 - `10a031a` — chore: bump cache-buster app dan styles untuk smoke test deploy
 - `85e007e` — chore: matikan preview_urls dan update handover deploy worker
 - `af8192c` — chore: tambah wrangler config dan gitignore lokal

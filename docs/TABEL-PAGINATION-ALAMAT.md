@@ -278,7 +278,7 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `10a031a`
+HEAD `c7a1622`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
@@ -289,6 +289,7 @@ assets/app.js?v=po-alamat-nowrap-20261129
 Commit terkait (terbaru di atas):
 
 ```
+c7a1622  fix: alamat PO UI 3/4 dipanjangkan ke kanan, tidak wrap ke bawah
 404514d  fix: hardening timeout OAuth/Firestore dan login paralel di Worker
 5bd2d1c  fix: logout instan tanpa tunggu worker
 daf478c  fix: retry latar belakang saat cloud connecting
