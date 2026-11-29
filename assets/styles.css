@@ -18108,3 +18108,31 @@ html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not
   color:#5a4f6d !important;
   -webkit-text-fill-color:#5a4f6d !important;
 }
+
+/* UI 5 — semua dropdown native memakai palet krem yang sama.
+   Aturan lama `body.theme-glass #inventory-main-content select` menang
+   karena punya ID selector, sehingga beberapa select masih gelap. */
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):not(:focus) {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fffdf9 !important;
+  border-color:#e6dac8 !important;
+  border-top-color:#e6dac8 !important;
+  box-shadow:0 1px 2px rgba(80,60,40,.05) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):focus {
+  color:#332a4a !important;
+  -webkit-text-fill-color:#332a4a !important;
+  background:#fffdf9 !important;
+  border-color:var(--pop-violet) !important;
+  border-top-color:var(--pop-violet) !important;
+  box-shadow:0 0 0 3px rgba(109,94,252,.16) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content :is(select option,select optgroup) {
+  color:#332a4a !important;
+  background:#fffdf9 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content select option:checked {
+  color:#fff !important;
+  background:#6d5efc !important;
+}
