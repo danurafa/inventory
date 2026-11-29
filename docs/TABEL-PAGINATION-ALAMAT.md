@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `943faa0`
+HEAD `9111adb`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-color-pop-polish-20261129
-assets/app.js?v=ui5-color-pop-polish-20261129
+assets/styles.css?v=ui5-dropdown-fix-20261129
+assets/app.js?v=ui5-dropdown-fix-20261129
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+9111adb  fix: seragamkan warna dropdown UI 5 ke palet krem
 943faa0  feat: tambah tema Color Pop UI 5 dan rapikan palet warnanya
 c7a1622  fix: alamat PO UI 3/4 dipanjangkan ke kanan, tidak wrap ke bawah
 404514d  fix: hardening timeout OAuth/Firestore dan login paralel di Worker

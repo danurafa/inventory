@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-29 (HEAD app `943faa0`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-29 (HEAD app `9111adb`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `943faa0`
-- `index.html` → `assets/app.js?v=ui5-color-pop-polish-20261129`
-- `index.html` → `assets/styles.css?v=ui5-color-pop-polish-20261129`
+HEAD `9111adb`
+- `index.html` → `assets/app.js?v=ui5-dropdown-fix-20261129`
+- `index.html` → `assets/styles.css?v=ui5-dropdown-fix-20261129`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `9111adb` — fix: seragamkan warna dropdown UI 5 ke palet krem
 - `943faa0` — feat: tambah tema Color Pop UI 5 dan rapikan palet warnanya
 - `c7a1622` — fix: alamat PO UI 3/4 dipanjangkan ke kanan, tidak wrap ke bawah
 - `10a031a` — chore: bump cache-buster app dan styles untuk smoke test deploy
