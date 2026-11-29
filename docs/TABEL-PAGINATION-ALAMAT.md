@@ -1,6 +1,6 @@
 ﻿# Dokumentasi Tabel, Pagination, dan Alamat PO
 
-Dibuat: 2026-11-24 · Diperbarui: 2026-11-25 · Commit terakhir: `60598d0` · Remote: `origin/main`
+Dibuat: 2026-11-24 · Diperbarui: 2026-11-30 · Commit terakhir: `9f1f2c3` · Remote: `origin/main`
 
 Dokumen ini merangkum pekerjaan UI yang paling sering diubah belakangan ini:
 kartu mobile, pagination, scroll horizontal tabel, dan alamat customer di PO.
@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `6d0c8a9`
+HEAD `9f1f2c3`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-detail-badge-consistency-20261129
-assets/app.js?v=ui5-detail-badge-consistency-20261129
+assets/styles.css?v=ui5-mobile-active-20261129
+assets/app.js?v=ui5-mobile-active-20261129
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+9f1f2c3  fix: rapikan header, sidebar, dan active state mobile UI 5
 6d0c8a9  fix: samakan badge detail barang UI 5 dengan palet krem-violet
 e6243ab  fix: warnai panel dropdown custom UI 5 dengan palet krem-violet
 9111adb  fix: seragamkan warna dropdown UI 5 ke palet krem
