@@ -2927,7 +2927,9 @@
                 const totalSent=g.rows.reduce((s,r)=>s+Number(r.terkirim||0),0);
                 const allClosed=g.rows.every(r=>Number(r.terkirim||0)>=Number(r.qty||0));
                 const status=allClosed?'CLOSED':(totalSent>0?'PARTIAL':'OPEN');
-                const alamatHtml = escapePrintHtml(g.head.alamat || '').replace(/\r?\n/g, '<br>') || '-';
+                // Spasi sebelum <br> dipakai supaya UI 3/4 bisa menyembunyikan <br>
+                // dan menggabungnya jadi satu baris tanpa menyatukan kata.
+                const alamatHtml = escapePrintHtml(g.head.alamat || '').replace(/\r?\n/g, ' <br class="po-alamat-break">') || '-';
                 window._poGroupAlamat = window._poGroupAlamat || {};
                 window._poGroupAlamat[groupToken] = g.head.alamat || '';
                 const details=g.rows.map(r=>{

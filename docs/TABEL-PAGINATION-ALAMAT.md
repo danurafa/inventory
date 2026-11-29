@@ -117,6 +117,9 @@ saat scroll melewati header sticky.
 - Form PO: textarea `#po-alamat`, label **Alamat Customer (untuk Surat Jalan)**.
 - Di panel **Detail PO**, alamat ditampilkan di baris paling atas dengan label
   **Alamat Customer:**.
+- Sejak 2026-11-29: UI 3 (`theme-soft`) dan UI 4 (`theme-neon`) menampilkan isi alamat
+  dalam **satu baris** (`white-space:nowrap`, `<br>` disembunyikan) sehingga tabel melebar
+  ke kanan dan bisa di-scroll horizontal. UI 1/2 tetap wrap seperti sebelumnya.
 
 ### 4.2 Tombol Ubah Alamat
 
@@ -275,12 +278,12 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `404514d`
+HEAD `10a031a`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=logout-instant-20261126
-assets/app.js?v=logout-instant-20261126
+assets/styles.css?v=po-alamat-nowrap-20261129
+assets/app.js?v=po-alamat-nowrap-20261129
 ```
 
 Commit terkait (terbaru di atas):

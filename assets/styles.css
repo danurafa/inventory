@@ -15785,6 +15785,38 @@ html body.theme-glass #tab-po tr[id^="po-detail-"] > td > div.po-detail-alamat {
 html body.theme-glass #tab-po tr[id^="po-detail-"] .po-detail-alamat-value {
   font-weight:600 !important;
 }
+/* UI 3 (Soft Neutral) & UI 4 (Black Cyan): isi alamat PO dipanjangkan ke kanan
+   (satu baris, ikut scroll horizontal tabel), tidak dilipat ke bawah. */
+html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] > td > div.po-detail-alamat,
+html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] > td > div.po-detail-alamat {
+  width:max-content !important;
+  max-width:none !important;
+  overflow:visible !important;
+  overflow-x:visible !important;
+  white-space:nowrap !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] > td > div.po-detail-alamat > div.flex > div.min-w-0,
+html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] > td > div.po-detail-alamat > div.flex > div.min-w-0 {
+  flex:1 1 auto !important;
+  min-width:max-content !important;
+}
+html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] .po-detail-alamat-value,
+html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] .po-detail-alamat-value {
+  display:inline-block !important;
+  white-space:nowrap !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] .po-alamat-break,
+html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] .po-alamat-break {
+  display:none !important;
+}
+html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] .po-alamat-editor,
+html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] .po-alamat-editor {
+  width:min(760px,88vw) !important;
+}
 /* Badge label "Alamat Customer" di baris detail riwayat PO.
    Isi alamat tetap teks biasa supaya bisa wrap di desktop/mobile. */
 html body.theme-glass #tab-po tr[id^="po-detail-"] .po-alamat-badge {
