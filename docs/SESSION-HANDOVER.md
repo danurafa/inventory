@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `33f2610`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `9d3bb31`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `33f2610`
-- `index.html` → `assets/app.js?v=reset-superadmin-only-20261130`
-- `index.html` → `assets/styles.css?v=reset-superadmin-only-20261130`
+HEAD `9d3bb31`
+- `index.html` → `assets/app.js?v=ui6-menu-utama-hidden-20261130`
+- `index.html` → `assets/styles.css?v=ui6-menu-utama-hidden-20261130`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `9d3bb31` — fix: sembunyikan label Menu Utama saat sidebar UI 6 tertutup
 - `33f2610` — fix: batasi Reset Data Gudang hanya untuk Super Admin (tombol + handler + guard Worker)
 - `dc86ca0` — fix: samakan footer sidebar UI 6 dengan UI lain
 - `d6206e3` — fix: aktifkan drawer sidebar UI 6 lebar di mobile

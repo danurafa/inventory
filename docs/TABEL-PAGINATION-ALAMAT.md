@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `33f2610`
+HEAD `9d3bb31`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=reset-superadmin-only-20261130
-assets/app.js?v=reset-superadmin-only-20261130
+assets/styles.css?v=ui6-menu-utama-hidden-20261130
+assets/app.js?v=ui6-menu-utama-hidden-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+9d3bb31  fix: sembunyikan label Menu Utama saat sidebar UI 6 tertutup
 33f2610  fix: batasi Reset Data Gudang hanya untuk Super Admin
 dc86ca0  fix: samakan footer sidebar UI 6 dengan UI lain
 d6206e3  fix: aktifkan drawer sidebar UI 6 lebar di mobile
