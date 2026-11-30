@@ -19384,6 +19384,52 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   }
 }
 
+/* ---------- UI 6: feedback tekan langsung muncul saat pointer down ---------- */
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled),
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"] {
+  transition-property: transform, background-color, border-color, box-shadow, color !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled):active,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"]:active {
+  transform: translateY(1px) scale(.985) !important;
+  transition-duration: .08s !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled):active,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled):active *,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"]:active,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"]:active * {
+  animation: none !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .theme-accent-bg:not(.sidebar-btn):not(:disabled):active,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button[type="submit"].theme-accent-bg:not(:disabled):active {
+  background: #b8954f !important;
+  border-color: #b8954f !important;
+  color: var(--ink-brass-ink) !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar .sidebar-btn:not(:disabled):active {
+  background: rgba(201,168,99,.12) !important;
+  border-color: rgba(201,168,99,.28) !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [id^="tab-"] button:not(.theme-accent-bg):not(:disabled):active,
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .appearance-close:active {
+  background: rgba(201,168,99,.10) !important;
+  border-color: #5f7d71 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled),
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled):hover,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) button:not(:disabled):active,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"],
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"]:hover,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) [role="button"]:active {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 /* ---------- UI 6: judul "Menu Utama" ikut hilang saat sidebar tertutup ---------- */
 html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav > div:first-child {
   font-size: 0 !important;
