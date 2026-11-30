@@ -4050,17 +4050,25 @@
         function renderPrintDocument(config, rows, periodLabel) {
             const printWindow = window.open('', '_blank');
             if (!printWindow) { showToast('Popup cetak diblokir browser. Izinkan popup lalu coba lagi.', 'error'); return; }
+            // UI 6 (Ink & Brass) memakai kuningan pada popup cetak; tema lain tetap seperti semula.
+            const printInk = document.body.classList.contains('theme-ink');
+            const printBorder = printInk ? '#c9a863' : '#777';
+            const printHeadBg = printInk ? '#f4ead2' : '#e5e7eb';
+            const printText = printInk ? '#1b1508' : '#111';
+            const printMeta = printInk ? '#6b5426' : '#444';
+            const printWarna = printInk ? '#8a6d2f' : 'inherit';
             const nowStr = new Date().toLocaleString('id-ID');
             const headers = config.fields;
-            const bodyRows = rows.map((row, index) => `<tr><td class="no">${index + 1}</td>${headers.map(([key]) => `<td>${escapePrintHtml(key === 'nama' && row.barangId ? window.displayItemName(row.barangId, row.nama) : row[key])}</td>`).join('')}</tr>`).join('');
+            const bodyRows = rows.map((row, index) => `<tr><td class="no">${index + 1}</td>${headers.map(([key]) => `<td${printInk && /warna/i.test(key) ? ' class="print-warna"' : ''}>${escapePrintHtml(key === 'nama' && row.barangId ? window.displayItemName(row.barangId, row.nama) : row[key])}</td>`).join('')}</tr>`).join('');
             printWindow.document.open();
             printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapePrintHtml(config.title)}</title>
                 <style>
-                    @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0}
-                    h2{font-size:18px;margin:0 0 7px;text-align:center} .meta{text-align:center;font-size:10px;color:#444;margin:0 0 14px}
+                    @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:${printText};margin:0}
+                    h2{font-size:18px;margin:0 0 7px;text-align:center} .meta{text-align:center;font-size:10px;color:${printMeta};margin:0 0 14px}
                     table{width:100%;border-collapse:collapse;font-size:9px}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
-                    th,td{border:1px solid #777;padding:5px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-                    th{background:#e5e7eb;font-weight:700;text-transform:uppercase}.no{text-align:center;width:28px}
+                    th,td{border:1px solid ${printBorder};padding:5px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+                    th{background:${printHeadBg};font-weight:700;text-transform:uppercase}.no{text-align:center;width:28px}
+                    .print-warna{color:${printWarna};font-weight:700}
                     @media screen{body{padding:18px}table{font-size:11px}}
                 
         /* ==========================================================
@@ -5879,12 +5887,19 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
             // Cetak SJ mengikuti layout template Excel: kop CV, judul, kop kanan, 7 kolom item, 3 tanda tangan.
             const ctx = collectSuratJalanData(transactionId);
             if (!ctx) { showToast('Transaksi Barang Keluar tidak ditemukan.', 'error'); return false; }
+            // UI 6 (Ink & Brass): border tabel dan kolom Warna ikut aksen kuningan.
+            const printInk = document.body.classList.contains('theme-ink');
+            const printBorder = printInk ? '#c9a863' : '#333';
+            const printHeadBg = printInk ? '#f4ead2' : 'transparent';
+            const printHeadText = printInk ? '#6b5426' : '#111';
+            const printWarna = printInk ? '#8a6d2f' : 'inherit';
+            const printMetaBorder = printInk ? `border:1px solid ${printBorder};` : '';
             const itemRows = ctx.rows.map((r, i) => `
                 <tr>
                     <td class="c">${i + 1}</td>
                     <td>${escapePrintHtml(r.barangId || '-')}</td>
                     <td>${escapePrintHtml(window.displayItemName(r.barangId, r.nama))}</td>
-                    <td>${escapePrintHtml(r.warna || '-')}</td>
+                    <td class="warna">${escapePrintHtml(r.warna || '-')}</td>
                     <td>${escapePrintHtml(r.jenis || '-')}</td>
                     <td>${escapePrintHtml(r.lebar || '-')}</td>
                     <td>${escapePrintHtml(r.ukuran || '-')}</td>
@@ -5906,14 +5921,15 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                     .company .addr{display:block;font-size:8.5px;font-weight:normal;margin-top:2px;max-width:330px}
                     .doc-title{font-size:15px;font-weight:bold;white-space:nowrap;padding-top:2px}
                     .meta{width:100%;border-collapse:collapse;margin-bottom:8px;table-layout:fixed}
-                    .meta td{padding:2px 3px;vertical-align:top;word-break:break-word}
+                    .meta td{padding:2px 3px;vertical-align:top;word-break:break-word;${printMetaBorder}}
                     .meta .lbl{width:72px;white-space:nowrap}
                     .meta .sj{width:170px}
                     .meta .date{width:150px}
                     .meta .to{width:52%;vertical-align:top}
                     .items{width:100%;border-collapse:collapse;table-layout:fixed}
-                    .items th,.items td{border:1px solid #333;padding:4px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
-                    .items th{font-size:9px;text-align:center;font-weight:bold}
+                    .items th,.items td{border:1px solid ${printBorder};padding:4px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
+                    .items th{font-size:9px;text-align:center;font-weight:bold;background:${printHeadBg};color:${printHeadText}}
+                    .items td.warna{color:${printWarna};font-weight:700}
                     .c{text-align:center}.r{text-align:right}
                     .col-no{width:4.2%}.col-id{width:10.5%}.col-name{width:22.5%}.col-warna{width:12%}.col-type{width:17%}.col-w{width:10%}.col-size{width:15%}.col-qty{width:8.8%}
                     .sign{display:flex;justify-content:space-between;gap:18px;margin-top:22px}

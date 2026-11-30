@@ -18699,6 +18699,8 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   --ink-brass: #c9a863;
   --ink-brass-hi: #dcbf7e;
   --ink-brass-ink: #1b1508;
+  --ink-brass-line: #c9a863;
+  --ink-brass-line-strong: #dcbf7e;
   --ink-sage: #86bb98;
   --ink-garnet: #d5798a;
   --ink-saffron: #dd9a58;
@@ -19919,5 +19921,13 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   color: var(--ink-brass) !important;
   -webkit-text-fill-color: var(--ink-brass) !important;
   opacity: 1 !important;
+}
+/* UI 6 — garis tabel memakai kuningan solid, bukan hijau/biru tua.
+   Garis header sedikit lebih terang supaya hierarki tetap jelas. */
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content :is(table,thead,tbody,tfoot,tr,th,td) {
+  border-color: var(--ink-brass-line) !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content :is(table th,thead th) {
+  border-bottom-color: var(--ink-brass-line-strong) !important;
 }
 /* <<< UI 6 INK & BRASS (end) */
