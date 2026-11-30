@@ -2462,6 +2462,19 @@ export default {
         const body = await bodyJson(request);
         const restored = body.data;
 
+        // Reset data memakai endpoint restore yang sama dengan restore backup,
+        // tapi hanya Super Admin yang boleh mengirim flag ini.
+        if (body && body.reset === true && !roleAllowed(user, ["superadmin"])) {
+          return json(
+            {
+              error:
+                "Reset data hanya diizinkan untuk Super Admin."
+            },
+            user ? 403 : 401,
+            cors
+          );
+        }
+
         const required = [
           "items",
           "masuk",

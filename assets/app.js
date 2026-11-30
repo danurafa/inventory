@@ -1004,14 +1004,14 @@
         };
 
         window.resetData = async function() {
-            if (!['admin','superadmin'].includes(window.gudangAppDb.currentUser?.role)) {
-                showToast('Hanya Admin/Super Admin yang dapat mereset data!', 'error'); return;
+            if (window.gudangAppDb.currentUser?.role !== 'superadmin') {
+                showToast('Hanya Super Admin yang dapat mereset data!', 'error'); return;
             }
             showConfirm('Reset Data Gudang', 'Reset akan mengganti seluruh data inventory cloud ke kondisi awal. Lanjutkan hanya jika sudah memiliki backup.', async () => {
                 try {
                     triggerJsonDownload(makeBackupPayload(window.gudangAppDb), `PRE_RESET_BACKUP_${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
                     const resetData = publicData(DEFAULT_DATA);
-                    const result = await workerRequest('/api/data/restore', { method:'POST', body:JSON.stringify({data:resetData}) });
+                    const result = await workerRequest('/api/data/restore', { method:'POST', body:JSON.stringify({data:resetData, reset:true}) });
                     applyWorkerData(result.data || (await workerRequest('/api/data',{method:'GET'})).data);
                     showToast('Data inventory berhasil direset.');
                 } catch (error) { showToast('Reset gagal: '+error.message, 'error'); }
@@ -1438,7 +1438,7 @@
 
             const resetBtnWrapper = document.getElementById('reset-btn-wrapper');
             if (resetBtnWrapper) {
-                resetBtnWrapper.style.display = ['admin','superadmin'].includes(role) ? 'block' : 'none';
+                resetBtnWrapper.style.display = role === 'superadmin' ? 'block' : 'none';
             }
 
             const formCards = ['master-form-card', 'masuk-form-card', 'keluar-form-card', 'po-form-card', 'sampel-form-card', 'retur-form-card', 'user-form-card'];
