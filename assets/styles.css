@@ -18987,7 +18987,82 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     box-shadow: 0 0 0 3px rgba(201,168,99,.16) !important;
     outline: none !important;
   }
-  & select option { background: var(--ink-panel); color: var(--ink-text); }
+  & select option,
+  & select optgroup {
+    background: var(--ink-panel) !important;
+    color: var(--ink-text) !important;
+  }
+  & select option:checked {
+    background: var(--ink-brass) !important;
+    color: var(--ink-brass-ink) !important;
+  }
+  /* Dropdown custom (widget): warna aslinya tersembunyi, panel ini yang terlihat. */
+  & .inventory-item-select-trigger {
+    background: var(--ink-bg) !important;
+    border: 1px solid var(--ink-line-strong) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    color: var(--ink-text) !important;
+    min-height: 44px !important;
+  }
+  & .inventory-item-select-trigger:hover { background: var(--ink-raised) !important; border-color: var(--ink-brass) !important; }
+  & .inventory-item-select-trigger:focus-visible {
+    outline: 2px solid var(--ink-brass) !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+  }
+  & .inventory-item-select-value { color: var(--ink-text) !important; -webkit-text-fill-color: var(--ink-text) !important; }
+  & .inventory-item-select-trigger[aria-label^="-- Pilih"] .inventory-item-select-value {
+    color: var(--ink-faint) !important;
+    -webkit-text-fill-color: var(--ink-faint) !important;
+  }
+  & .inventory-item-select-chevron { color: var(--ink-brass) !important; opacity: 1 !important; }
+  & .inventory-item-select-panel {
+    background: var(--ink-panel) !important;
+    background-image: none !important;
+    border: 1px solid var(--ink-line-strong) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.52) !important;
+    color: var(--ink-text) !important;
+    -webkit-text-fill-color: var(--ink-text) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  & .inventory-item-select-search {
+    background: var(--ink-bg) !important;
+    border: 1px solid var(--ink-line-strong) !important;
+    border-radius: 6px !important;
+    color: var(--ink-text) !important;
+    -webkit-text-fill-color: var(--ink-text) !important;
+    box-shadow: none !important;
+  }
+  & .inventory-item-select-search::placeholder {
+    color: var(--ink-faint) !important;
+    -webkit-text-fill-color: var(--ink-faint) !important;
+  }
+  & .inventory-item-select-list { scrollbar-color: var(--ink-line-strong) var(--ink-spine) !important; }
+  & .inventory-item-select-list::-webkit-scrollbar-track { background: var(--ink-spine) !important; }
+  & .inventory-item-select-list::-webkit-scrollbar-thumb { background: var(--ink-line-strong) !important; }
+  & .inventory-item-select-option {
+    border-radius: 4px !important;
+    color: var(--ink-muted) !important;
+    -webkit-text-fill-color: var(--ink-muted) !important;
+  }
+  & .inventory-item-select-option:hover,
+  & .inventory-item-select-option:focus-visible {
+    background: rgba(201,168,99,.10) !important;
+    color: var(--ink-text) !important;
+    -webkit-text-fill-color: var(--ink-text) !important;
+  }
+  & .inventory-item-select-option[aria-selected="true"] {
+    background: var(--ink-brass) !important;
+    color: var(--ink-brass-ink) !important;
+    -webkit-text-fill-color: var(--ink-brass-ink) !important;
+  }
+  & .inventory-item-select-empty {
+    color: var(--ink-faint) !important;
+    -webkit-text-fill-color: var(--ink-faint) !important;
+  }
   & input[type="checkbox"], & input[type="radio"] { accent-color: var(--ink-brass); }
   & input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(.4); }
   & .dashboard-search-field { background: var(--ink-bg) !important; border: 1px solid var(--ink-line-strong) !important; border-radius: 6px !important; box-shadow: none !important; }
