@@ -19622,8 +19622,7 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     background: transparent !important;
     border-top: 1px solid var(--ink-line) !important;
   }
-  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar #open-appearance-btn,
-  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar #theme-mode-toggle {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar #open-appearance-btn {
     background: transparent !important;
     border: 1px solid var(--ink-line) !important;
     border-radius: 6px !important;
@@ -19733,7 +19732,7 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     background: transparent !important;
     border-top: 1px solid var(--ink-line) !important;
   }
-  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar :is(#open-appearance-btn,#theme-mode-toggle,#reset-btn-wrapper button) {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar :is(#open-appearance-btn,#reset-btn-wrapper button) {
     display: flex !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -19745,17 +19744,28 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     padding: 0 12px !important;
     border-radius: 6px !important;
   }
-  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar :is(#open-appearance-btn,#theme-mode-toggle,#reset-btn-wrapper button) > span,
-  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar > div:last-child > div:first-child > div {
-    display: initial !important;
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar :is(#open-appearance-btn,#reset-btn-wrapper button) > :is(i,svg) {
+    display: inline-flex !important;
+    visibility: visible !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    margin: 0 !important;
+  }
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar #reset-btn-wrapper button > span {
+    display: inline !important;
     visibility: visible !important;
   }
   html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar #open-appearance-btn > span {
     display: flex !important;
     flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    visibility: visible !important;
   }
   html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar #open-appearance-btn > .appearance-open-arrow {
     display: inline-flex !important;
+    margin-left: auto !important;
   }
   html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #sidebar-mobile-backdrop {
     display: block !important;
