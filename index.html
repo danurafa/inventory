@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui5-mobile-active-20261129">
+    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui6-ink-brass-20261130">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +23,7 @@
 
     
     <!-- Google Font: Inter + JetBrains Mono (jam) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
     
     
     
@@ -180,6 +180,7 @@
                     <button type="button" id="theme-soft-btn" data-action="select-theme" data-theme="soft" aria-pressed="false"></button>
                     <button type="button" id="theme-neon-btn" data-action="select-theme" data-theme="neon" aria-pressed="false"></button>
                     <button type="button" id="theme-pop-btn" data-action="select-theme" data-theme="pop" aria-pressed="false"></button>
+                    <button type="button" id="theme-ink-btn" data-action="select-theme" data-theme="ink" aria-pressed="false"></button>
                 </div>
                 <button type="button" id="theme-mode-toggle" data-action="toggle-theme-mode" class="hidden" aria-hidden="true" tabindex="-1">
                     <span id="theme-mode-label">Mode Terang</span>
@@ -237,8 +238,14 @@
                         <span class="appearance-card-description">Terang playful · krem hangat · aksen violet, coral, teal</span>
                         <span class="appearance-card-action">Gunakan Color Pop <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
                     </button>
+                    <button type="button" id="theme-ink-card" class="appearance-theme-card" data-action="select-theme" data-theme="ink">
+                        <span class="appearance-card-top"><span class="appearance-theme-name">Ink &amp; Brass · UI 6</span><span class="appearance-selected-mark"><i data-lucide="check" class="w-3.5 h-3.5"></i> AKTIF</span></span>
+                        <span class="appearance-preview ink-large-preview"><span class="preview-ink-rail"><i></i><i></i><i></i><i></i></span><span class="preview-ink-workspace"><i></i><i></i><i></i></span></span>
+                        <span class="appearance-card-description">Hijau tinta pekat · garis kuningan tipis · tipografi serif</span>
+                        <span class="appearance-card-action">Gunakan Ink &amp; Brass <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </button>
                 </div>
-                <footer class="appearance-dialog-footer"><i data-lucide="cloud" class="w-4 h-4"></i><span>UI 1 dan UI 2 tersimpan pada akun. UI 3, UI 4, dan UI 5 tersimpan lokal per akun pada perangkat ini.</span></footer>
+                <footer class="appearance-dialog-footer"><i data-lucide="cloud" class="w-4 h-4"></i><span>UI 1 dan UI 2 tersimpan pada akun. UI 3, UI 4, UI 5, dan UI 6 tersimpan lokal per akun pada perangkat ini.</span></footer>
             </section>
         </div>
 
@@ -1541,6 +1548,6 @@
 
 
 
-    <script src="assets/app.js?v=ui5-mobile-active-20261129"></script>
+    <script src="assets/app.js?v=ui6-ink-brass-20261130"></script>
 </body>
 </html>
