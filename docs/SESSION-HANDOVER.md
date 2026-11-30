@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `7c4a233`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `d6206e3`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `7c4a233`
-- `index.html` → `assets/app.js?v=ui6-dropdown-ink-20261130`
-- `index.html` → `assets/styles.css?v=ui6-dropdown-ink-20261130`
+HEAD `d6206e3`
+- `index.html` → `assets/app.js?v=ui6-mobile-drawer-20261130`
+- `index.html` → `assets/styles.css?v=ui6-mobile-drawer-20261130`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `d6206e3` — fix: aktifkan drawer sidebar UI 6 lebar di mobile
 - `7c4a233` — fix: seragamkan warna dropdown UI 6 ke palet Ink & Brass
 - `f4a9d79` — fix: rapikan header dan sidebar UI 6 di mobile
 - `5f04fce` — feat: tambah tema Ink & Brass UI 6 (blok CSS di-append, perbaikan UI 5 dipertahankan)

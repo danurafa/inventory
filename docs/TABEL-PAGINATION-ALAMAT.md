@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `7c4a233`
+HEAD `d6206e3`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-dropdown-ink-20261130
-assets/app.js?v=ui6-dropdown-ink-20261130
+assets/styles.css?v=ui6-mobile-drawer-20261130
+assets/app.js?v=ui6-mobile-drawer-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+d6206e3  fix: aktifkan drawer sidebar UI 6 lebar di mobile
 7c4a233  fix: seragamkan warna dropdown UI 6 ke palet Ink & Brass
 f4a9d79  fix: rapikan header dan sidebar UI 6 di mobile
 5f04fce  feat: tambah tema Ink & Brass UI 6 (perbaikan UI 5 tetap dipertahankan)
