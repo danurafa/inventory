@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `5f04fce`
+HEAD `f4a9d79`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-ink-brass-20261130
-assets/app.js?v=ui6-ink-brass-20261130
+assets/styles.css?v=ui6-mobile-header-sidebar-20261130
+assets/app.js?v=ui6-mobile-header-sidebar-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+f4a9d79  fix: rapikan header dan sidebar UI 6 di mobile
 5f04fce  feat: tambah tema Ink & Brass UI 6 (perbaikan UI 5 tetap dipertahankan)
 9f1f2c3  fix: rapikan header, sidebar, dan active state mobile UI 5
 6d0c8a9  fix: samakan badge detail barang UI 5 dengan palet krem-violet
