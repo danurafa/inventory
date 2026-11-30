@@ -19361,6 +19361,34 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   html body.theme-glass.theme-ink * { transition: none !important; animation: none !important; }
 }
 
+/* ---------- UI 6: judul "Menu Utama" ikut hilang saat sidebar tertutup ---------- */
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav > div:first-child {
+  font-size: 0 !important;
+  height: 8px !important;
+  min-height: 8px !important;
+  max-height: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  text-indent: -9999px !important;
+  white-space: nowrap !important;
+}
+@media screen and (max-width: 900px) {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout:not(.mobile-sidebar-open) #inventory-sidebar nav > div:first-child {
+    font-size: 0 !important;
+    height: 8px !important;
+    min-height: 8px !important;
+    max-height: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    text-indent: -9999px !important;
+    white-space: nowrap !important;
+  }
+}
+
 /* ---------- UI 6 mobile: header ---------- */
 @media screen and (max-width: 767px) {
   html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-top-header {
@@ -19684,7 +19712,14 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-app-layout.mobile-sidebar-open #inventory-sidebar nav > div:first-child {
     display: block !important;
     height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     padding: 8px 10px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    text-indent: 0 !important;
+    white-space: normal !important;
     color: var(--ink-faint) !important;
     -webkit-text-fill-color: var(--ink-faint) !important;
     font-size: 11px !important;
