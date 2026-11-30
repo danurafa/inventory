@@ -1,6 +1,6 @@
 ﻿# Dokumentasi Tabel, Pagination, dan Alamat PO
 
-Dibuat: 2026-11-24 · Diperbarui: 2026-11-30 · Commit terakhir: `d3bde17` · Remote: `origin/main`
+Dibuat: 2026-11-24 · Diperbarui: 2026-11-30 · Commit terakhir: `d633c22` · Remote: `origin/main`
 
 Dokumen ini merangkum pekerjaan UI yang paling sering diubah belakangan ini:
 kartu mobile, pagination, scroll horizontal tabel, dan alamat customer di PO.
@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `d3bde17`
+HEAD `d633c22`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-border-gold-20261130
-assets/app.js?v=ui6-border-gold-20261130
+assets/styles.css?v=ui6-scroll-darker-20261130
+assets/app.js?v=ui6-scroll-darker-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+d633c22  style: rapikan popup cetak dan scrollbar UI 6
 d3bde17  style: samakan border tabel dan popup cetak UI 6 ke emas
 0e64f18  fix: samakan warna No PO UI 6 dengan aksen kuningan
 2d644a0  style: beri feedback tekan instan pada tombol UI 6

@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `d3bde17`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `d633c22`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `d3bde17`
-- `index.html` → `assets/app.js?v=ui6-border-gold-20261130`
-- `index.html` → `assets/styles.css?v=ui6-border-gold-20261130`
+HEAD `d633c22`
+- `index.html` → `assets/app.js?v=ui6-scroll-darker-20261130`
+- `index.html` → `assets/styles.css?v=ui6-scroll-darker-20261130`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `d633c22` — style: rapikan popup cetak dan scrollbar UI 6
 - `d3bde17` — style: samakan border tabel dan popup cetak UI 6 ke emas
 - `0e64f18` — fix: samakan warna No PO UI 6 dengan aksen kuningan
 - `2d644a0` — style: beri feedback tekan instan pada tombol UI 6
