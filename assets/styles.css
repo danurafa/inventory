@@ -19897,4 +19897,27 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     pointer-events: auto !important;
   }
 }
+/* UI 6 — No. PO memakai aksen kuningan yang sama dengan ID transaksi/SJ.
+   Berlaku di tabel Keluar, Riwayat SJ, dan PO Customer; label kartu mobile
+   ikut kuningan supaya satu field tampak konsisten. Tidak mengubah struktur
+   atau handler. */
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) :is(
+  #tab-keluar #keluar-table-body tr.keluar-card-row > td[data-label="No. PO"],
+  #tab-sj #sj-table-body tr.sj-card-row > td[data-label="No. PO"],
+  #tab-keluar #keluar-table-body tr.keluar-detail-item > td:nth-child(11),
+  #tab-sj #sj-table-body tr.sj-detail-item > td:nth-child(11),
+  #tab-po #po-table-body tr > td:nth-child(2)
+) {
+  color: var(--ink-brass) !important;
+  -webkit-text-fill-color: var(--ink-brass) !important;
+  opacity: 1 !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) :is(
+  #tab-keluar #keluar-table-body tr.keluar-card-row > td[data-label="No. PO"],
+  #tab-sj #sj-table-body tr.sj-card-row > td[data-label="No. PO"]
+)::before {
+  color: var(--ink-brass) !important;
+  -webkit-text-fill-color: var(--ink-brass) !important;
+  opacity: 1 !important;
+}
 /* <<< UI 6 INK & BRASS (end) */
