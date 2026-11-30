@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `dc86ca0`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `33f2610`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `dc86ca0`
-- `index.html` → `assets/app.js?v=ui6-sidebar-footer-20261130`
-- `index.html` → `assets/styles.css?v=ui6-sidebar-footer-20261130`
+HEAD `33f2610`
+- `index.html` → `assets/app.js?v=reset-superadmin-only-20261130`
+- `index.html` → `assets/styles.css?v=reset-superadmin-only-20261130`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `33f2610` — fix: batasi Reset Data Gudang hanya untuk Super Admin (tombol + handler + guard Worker)
 - `dc86ca0` — fix: samakan footer sidebar UI 6 dengan UI lain
 - `d6206e3` — fix: aktifkan drawer sidebar UI 6 lebar di mobile
 - `7c4a233` — fix: seragamkan warna dropdown UI 6 ke palet Ink & Brass
@@ -480,6 +481,7 @@ dan isi Console especially response `/api/sj/audit`.
   Repo sekarang punya `wrangler.jsonc` (name `inventory-backend-test`, `main` `assets/worker/worker.js`, `compatibility_date` `2026-11-23`, `preview_urls=false`) dan `.gitignore` yang mengabaikan `.wrangler/`, `.dev.vars*`, `node_modules/`.
   Secret Worker disimpan via `wrangler secret put` di Cloudflare (`FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`, `SETUP_SECRET`); jangan commit nilai secret. `.wrangler/` adalah cache lokal, jangan di-commit.
   Patch hardening timeout/OAuth/paralel di `assets/worker/worker.js` sudah di-deploy live (version ID `bd0bff2f-d6cb-4681-9128-98005ca7277e`, 2026-11-27).
+  Guard reset Super Admin (`33f2610`) sudah masuk repo tapi live masih `bd0bff2f` sampai Worker di-deploy ulang; sementara itu tombol dan handler frontend sudah aktif setelah hard refresh.
 - Frontend di-deploy otomatis lewat **GitHub Pages** (`https://danurafa.github.io/inventory/`).
   Setiap perubahan `app.js`/`styles.css` wajib mengganti `?v=` di `index.html` + **hard refresh**.
   Halaman GitHub Pages memakai HTTPS, jadi status login yang muncul adalah `secure`, bukan `insecure`.

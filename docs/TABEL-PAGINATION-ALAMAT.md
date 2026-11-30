@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `dc86ca0`
+HEAD `33f2610`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-sidebar-footer-20261130
-assets/app.js?v=ui6-sidebar-footer-20261130
+assets/styles.css?v=reset-superadmin-only-20261130
+assets/app.js?v=reset-superadmin-only-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+33f2610  fix: batasi Reset Data Gudang hanya untuk Super Admin
 dc86ca0  fix: samakan footer sidebar UI 6 dengan UI lain
 d6206e3  fix: aktifkan drawer sidebar UI 6 lebar di mobile
 7c4a233  fix: seragamkan warna dropdown UI 6 ke palet Ink & Brass
