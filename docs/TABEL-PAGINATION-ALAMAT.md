@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `8ba49d8`
+HEAD `0f5e111`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-sidebar-hover-noblink-20261130
-assets/app.js?v=ui6-sidebar-hover-noblink-20261130
+assets/styles.css?v=ui6-hover-pulse-off-20261130
+assets/app.js?v=ui6-hover-pulse-off-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+0f5e111  fix: matikan blink teks tombol hover di UI 6 (sidebar + content)
 8ba49d8  fix: hilangkan blink teks saat hover sidebar UI 6
 f8a15f7  style: rapikan hover sidebar UI 6 sebelum aktif
 9d3bb31  fix: sembunyikan label Menu Utama saat sidebar UI 6 tertutup
