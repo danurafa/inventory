@@ -6762,11 +6762,12 @@ body.theme-glass.theme-light #inventory-main-content .overflow-x-auto {
   }
 }
 
-/* Dark theme uses the same warning-red pulse while preserving its base palette. */
+/* Dark theme uses the same warning-red pulse while preserving its base palette.
+   UI 6 (theme-ink) is excluded: its brass hover must stay static, not pulse. */
 @media (hover: hover) and (pointer: fine) {
-  body.theme-glass.theme-dark #inventory-main-content button:not(:disabled):hover *,
-  body.theme-glass.theme-dark #inventory-sidebar button:not(:disabled):hover *,
-  body.theme-glass.theme-dark #inventory-main-content [role="button"]:hover * {
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content button:not(:disabled):hover *,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-sidebar button:not(:disabled):hover *,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content [role="button"]:hover * {
     animation: inventoryButtonTextPulse .9s ease-in-out infinite !important;
   }
 }
@@ -6802,16 +6803,16 @@ body.theme-glass.theme-light #inventory-main-content .overflow-x-auto {
     animation-name: inventoryButtonTextPulse !important;
   }
 
-  /* Dark Mode changes to cyan. */
-  body.theme-glass.theme-dark #inventory-main-content button:not(:disabled):hover *,
-  body.theme-glass.theme-dark #inventory-sidebar button:not(:disabled):hover *,
-  body.theme-glass.theme-dark #inventory-main-content [role="button"]:hover * {
+  /* Dark Mode changes to cyan, except UI 6 (theme-ink) which stays static. */
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content button:not(:disabled):hover *,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-sidebar button:not(:disabled):hover *,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content [role="button"]:hover * {
     animation-name: inventoryButtonTextPulseCyan !important;
   }
 
-  body.theme-glass.theme-dark #inventory-main-content button:not(:disabled):hover,
-  body.theme-glass.theme-dark #inventory-sidebar button:not(:disabled):hover,
-  body.theme-glass.theme-dark #inventory-main-content [role="button"]:hover {
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content button:not(:disabled):hover,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-sidebar button:not(:disabled):hover,
+  body.theme-glass.theme-dark:not(.theme-ink) #inventory-main-content [role="button"]:hover {
     color: #22d3ee !important;
   }
 }
@@ -19367,6 +19368,20 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
 
 @media (prefers-reduced-motion: reduce) {
   html body.theme-glass.theme-ink * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- UI 6: matikan pulse teks tombol saat hover (sidebar + content) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content button:not(:disabled):hover,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content button:not(:disabled):hover *,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar button:not(:disabled):hover,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-sidebar button:not(:disabled):hover *,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content [role="button"]:hover,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #inventory-main-content [role="button"]:hover * {
+    animation: none !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
 }
 
 /* ---------- UI 6: judul "Menu Utama" ikut hilang saat sidebar tertutup ---------- */
