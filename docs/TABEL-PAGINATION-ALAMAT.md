@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `0f5e111`
+HEAD `2d644a0`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-hover-pulse-off-20261130
-assets/app.js?v=ui6-hover-pulse-off-20261130
+assets/styles.css?v=ui6-press-feedback-20261130
+assets/app.js?v=ui6-press-feedback-20261130
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+2d644a0  style: beri feedback tekan instan pada tombol UI 6
 0f5e111  fix: matikan blink teks tombol hover di UI 6 (sidebar + content)
 8ba49d8  fix: hilangkan blink teks saat hover sidebar UI 6
 f8a15f7  style: rapikan hover sidebar UI 6 sebelum aktif

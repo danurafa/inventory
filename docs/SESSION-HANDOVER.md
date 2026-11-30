@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `0f5e111`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `2d644a0`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `0f5e111`
-- `index.html` → `assets/app.js?v=ui6-hover-pulse-off-20261130`
-- `index.html` → `assets/styles.css?v=ui6-hover-pulse-off-20261130`
+HEAD `2d644a0`
+- `index.html` → `assets/app.js?v=ui6-press-feedback-20261130`
+- `index.html` → `assets/styles.css?v=ui6-press-feedback-20261130`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `2d644a0` — style: beri feedback tekan instan pada tombol UI 6
 - `0f5e111` — fix: matikan blink teks tombol hover di UI 6 (sidebar + content)
 - `8ba49d8` — fix: hilangkan blink teks saat hover sidebar UI 6
 - `f8a15f7` — style: rapikan hover sidebar UI 6 sebelum aktif
