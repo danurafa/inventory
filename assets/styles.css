@@ -21050,3 +21050,46 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     display:none !important;
   }
 }
+/* TEMP UI5: tombol Print di tab Barang Keluar. Rule lama kalah specificity
+   dari tombol generik, jadi font/ikon jatuh ke tinta di atas kertas putih.
+   Di sini dipaksa ungu Color Pop dengan font + ikon printer putih. */
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-action="print-keluar-table"]:not(:disabled) {
+  background: var(--pp-violet) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--pp-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--pp-hard-sm) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  transition: transform .1s ease, box-shadow .1s ease, background-color .1s ease !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-action="print-keluar-table"]:not(:disabled) :is(svg,i,path,span) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  stroke: currentColor !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-action="print-keluar-table"]:not(:disabled):hover {
+  background: var(--pp-violet-d) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--pp-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-action="print-keluar-table"]:not(:disabled):active {
+  transform: translateY(2px) !important;
+  box-shadow: none !important;
+}
+/* TEMP UI5: tombol Cetak SJ per baris di Barang Keluar ikut warnanya. */
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content #tab-keluar #keluar-table-body button[data-action="print-sj"]:not(:disabled) {
+  background: var(--pp-violet-soft) !important;
+  background-image: none !important;
+  border: 1.5px solid #d8ceff !important;
+  color: var(--pp-violet-d) !important;
+  -webkit-text-fill-color: var(--pp-violet-d) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content #tab-keluar #keluar-table-body button[data-action="print-sj"]:not(:disabled) :is(svg,i,path,span) {
+  color: var(--pp-violet-d) !important;
+  -webkit-text-fill-color: var(--pp-violet-d) !important;
+  stroke: currentColor !important;
+}
