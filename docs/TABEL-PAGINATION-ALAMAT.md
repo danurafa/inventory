@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `172f00c`
+HEAD `0211887`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-toast-menu-collapse-20261201
-assets/app.js?v=ui5-toast-menu-collapse-20261201
+assets/styles.css?v=ui5-toast-success-blue-20261201
+assets/app.js?v=ui5-toast-success-blue-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+0211887  style: ganti warna toast success UI 5 ke biru dashboard
 172f00c  fix: sembunyikan Menu Utama saat collapse dan samakan warna toast UI 5
 94bc323  fix: tambahkan aturan placeholder terbaca UI 6 dari styles (1)
 c8de177  feat: gabungkan desain ulang UI 5 Color Pop dari styles-2.css
