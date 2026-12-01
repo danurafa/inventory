@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `39cbe0b`
+HEAD `570b6ca`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-sidebar-content-motion-20261201
-assets/app.js?v=ui5-sidebar-content-motion-20261201
+assets/styles.css?v=ui5-sidebar-press-sink-20261201
+assets/app.js?v=ui5-sidebar-press-sink-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+570b6ca  style: efek tekan tombol sidebar tenggelam UI 5
 39cbe0b  style: animasi hover sidebar mengikuti tombol content UI 5
 60a44df  fix: kunci total motion button sidebar UI 5
 be06947  fix: hapus bounce ikon dan toggle sidebar UI 5
