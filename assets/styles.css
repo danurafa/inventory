@@ -20812,7 +20812,7 @@ html body.theme-glass.theme-light.theme-pop:not(#zz0):not(#zz1):not(#zz2):not(#z
 }
 /* <<< UI 5 FIXES (end) */
 
-/* >>> TEMP UI5 header-right: kartu jam & user terpisah, ala Color Pop (revertible) */
+/* >>> TEMP UI5 header-right: kartu jam & user rapi, ala Color Pop (revertible) */
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header > div:has(> #live-clock) {
   background: transparent !important;
   background-image: none !important;
@@ -20831,9 +20831,33 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   box-shadow: var(--pp-hard-sm) !important;
   padding: 5px 8px !important;
   color: var(--pp-ink) !important;
+  box-sizing: border-box !important;
+  min-height: 44px !important;
+  justify-content: center !important;
 }
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner {
   background: var(--pp-lemon-soft) !important;
+  min-width: 138px !important;
+  max-width: 210px !important;
+  flex: 0 1 auto !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock {
+  min-width: 138px !important;
+  max-width: 180px !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner > div,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner > div > div:last-child {
+  min-width: 0 !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner > div .font-bold {
+  max-width: 120px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #header-export-csv {
+  box-sizing: border-box !important;
+  min-height: 44px !important;
 }
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock > svg {
   color: var(--pp-violet) !important;
@@ -20845,6 +20869,21 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock,
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner {
     padding: 4px 6px !important;
+    min-height: 38px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock {
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner {
+    min-width: 0 !important;
+    max-width: 160px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner > div .font-bold {
+    max-width: 88px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #header-export-csv {
+    min-height: 38px !important;
   }
 }
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock::before,
@@ -20854,4 +20893,4 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   display: none !important;
   content: none !important;
 }
-/* <<< TEMP UI5 header-right: kartu jam & user terpisah, ala Color Pop (revertible) */
+/* <<< TEMP UI5 header-right: kartu jam & user rapi, ala Color Pop (revertible) */
