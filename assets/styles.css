@@ -19028,9 +19028,18 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   & input:hover, & select:hover, & textarea:hover { border-color: #4d6c61 !important; }
   & input:focus, & select:focus, & textarea:focus,
   & .theme-focus:focus {
-    border-color: var(--ink-brass-hi) !important;
+    border-color: #e3c778 !important;
     background: #0a1210 !important;
-    box-shadow: 0 0 0 3px rgba(220,191,126,.28) !important;
+    box-shadow: 0 0 0 3px rgba(227,199,120,.32) !important;
+    outline: none !important;
+  }
+  & #inventory-main-content input:focus,
+  & #inventory-main-content select:focus,
+  & #inventory-main-content textarea:focus,
+  & #inventory-main-content .theme-focus:focus {
+    border-color: #e3c778 !important;
+    background: #0a1210 !important;
+    box-shadow: 0 0 0 3px rgba(227,199,120,.32) !important;
     outline: none !important;
   }
   & select option,
