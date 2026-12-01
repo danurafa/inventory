@@ -20928,8 +20928,9 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 }
 
 /* TEMP UI5: dimensi mobile mengikuti UI 2 (Crystal).
-   Greeting jadi flow biasa (flex 1), padding konten 18/14 lalu 14/10,
-   toolbar tetap 112x40 dengan tombol 34x32 seperti UI 2. */
+   Greeting jadi flow biasa (flex 1), toolbar 112x40 dengan tombol 34x32.
+   Padding + isi konten memakai angka UI 2 (V215/V217b):
+   14px 11px -> 16px 12px, grid gap 12px, kartu 14px, form gap 16px. */
 @media (max-width: 767px) {
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #v156-mobile-greeting {
     display: flex !important;
@@ -20952,12 +20953,35 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     font-weight: 750 !important;
   }
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
-    padding: 18px 14px !important;
+    padding: 14px 11px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) > .grid:first-child {
+    gap: 12px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) > .grid:first-child > .app-card {
+    padding: 14px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) :is(#form-master,#form-po,#form-masuk,#form-keluar,#form-sampel,#form-retur,#form-user) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) :is(#form-master,#form-po,#form-masuk,#form-keluar,#form-sampel,#form-retur,#form-user) > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) :is(#form-master,#form-po,#form-masuk,#form-keluar,#form-sampel,#form-retur,#form-user) > .pt-2 {
+    gap: 8px !important;
   }
 }
 @media (max-width: 640px) {
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
-    padding: 14px 10px !important;
+    padding: 16px 12px !important;
   }
 }
 
