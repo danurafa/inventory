@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `b51918d`
+HEAD `62aa5c4`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-header-right-backdrop-20261201
-assets/app.js?v=ui5-header-right-backdrop-20261201
+assets/styles.css?v=ui5-header-right-split-cards-20261201
+assets/app.js?v=ui5-header-right-split-cards-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+62aa5c4  style: pisahkan kartu jam dan identitas user header UI 5
 b51918d  style: backdrop header kanan UI 5 ala Color Pop
 cea947a  style: hapus kotak putih grup header kanan UI 5
 18f0ee2  style: matikan sementara bayangan kotak cerah kartu jam header UI 5
