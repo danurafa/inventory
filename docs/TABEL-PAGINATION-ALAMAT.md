@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `1992f96`
+HEAD `9d42446`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-role-uppercase-20261201
-assets/app.js?v=ui5-role-uppercase-20261201
+assets/styles.css?v=ui5-hover-bounce-fix-20261201
+assets/app.js?v=ui5-hover-bounce-fix-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+9d42446  fix: hover sidebar dan bounce UI 5 jadi Color Pop
 1992f96  style: role user kapital semua di header UI 5
 418e667  style: rapikan lebar kartu header kanan UI 5
 af3b19a  style: kartu identitas user header UI 5 pakai kuning lembut
