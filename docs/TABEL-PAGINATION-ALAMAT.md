@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `d633c22`
+HEAD `8447ad9`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-scroll-darker-20261130
-assets/app.js?v=ui6-scroll-darker-20261130
+assets/styles.css?v=ui6-po-alamat-badge-20261201
+assets/app.js?v=ui6-po-alamat-badge-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+8447ad9  style: sesuaikan badge alamat customer PO dengan palet UI 6
 d633c22  style: rapikan popup cetak dan scrollbar UI 6
 d3bde17  style: samakan border tabel dan popup cetak UI 6 ke emas
 0e64f18  fix: samakan warna No PO UI 6 dengan aksen kuningan
