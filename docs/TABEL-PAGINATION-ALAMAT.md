@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `26fedeb`
+HEAD `be06947`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-hover-no-bounce-leave-20261201
-assets/app.js?v=ui5-hover-no-bounce-leave-20261201
+assets/styles.css?v=ui5-sidebar-no-icon-bounce-20261201
+assets/app.js?v=ui5-sidebar-no-icon-bounce-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+be06947  fix: hapus bounce ikon dan toggle sidebar UI 5
 26fedeb  fix: hapus bounce saat kursor keluar dari state aktif UI 5
 9d42446  fix: hover sidebar dan bounce UI 5 jadi Color Pop
 1992f96  style: role user kapital semua di header UI 5
