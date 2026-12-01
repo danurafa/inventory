@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `3daebd5`
+HEAD `e228c41`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-mobile-card-line-fix-20261201
-assets/app.js?v=ui6-mobile-card-line-fix-20261201
+assets/styles.css?v=weather-kab-bandung-20261201
+assets/app.js?v=weather-kab-bandung-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+e228c41  fix: cuaca mengikuti Kabupaten Bandung (Rancaekek)
 3daebd5  fix: sambung garis kartu SJ dan Barang Keluar UI 6 di mobile
 c5573cc  revert: samakan ukuran popup simpan UI 6 ke bawaan UI 1-5
 99c523d  style: rapikan tinggi popup simpan UI 6 di mobile
