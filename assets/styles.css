@@ -21014,4 +21014,31 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   stroke: currentColor !important;
   animation: none !important;
 }
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) {
+  background: var(--pp-coral) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--pp-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--pp-hard) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  transition: transform .1s ease, box-shadow .1s ease, background-color .1s ease !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) :is(span, i, svg, path) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  stroke: currentColor !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):hover {
+  background: var(--pp-coral-d) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--pp-ink) !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 0 0 var(--pp-ink) !important;
+}
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
