@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `b799988`
+HEAD `6997c7e`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-mobile-download2-20261201
-assets/app.js?v=ui5-mobile-download2-20261201
+assets/styles.css?v=ui5-ui2-dims-20261201
+assets/app.js?v=ui5-ui2-dims-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+6997c7e  style: dimensi mobile UI 5 mengikuti UI 2
 b799988  revert: layout mobile UI 5 kembali ke sebelum perubahan
 c06b933  style: layout mobile UI 5 disamakan dengan UI lain
 c841db0  fix: selector tombol download mobile UI 5 dan lebar toolbar header
