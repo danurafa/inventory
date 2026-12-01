@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `99c523d`
+HEAD `c5573cc`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-save-popup-mobile-20261201
-assets/app.js?v=ui6-save-popup-mobile-20261201
+assets/styles.css?v=ui6-save-popup-default-size-20261201
+assets/app.js?v=ui6-save-popup-default-size-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+c5573cc  revert: samakan ukuran popup simpan UI 6 ke bawaan UI 1-5
 99c523d  style: rapikan tinggi popup simpan UI 6 di mobile
 a99e4ba  style: pertegas border emas kolom input fokus UI 6
 f15f9e1  fix: tukar ikon panah Top 5 Barang Masuk/Keluar di dashboard
