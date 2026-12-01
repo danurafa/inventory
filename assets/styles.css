@@ -20063,4 +20063,34 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   -webkit-text-fill-color: var(--ink-brass-ink) !important;
   border: 1px solid var(--ink-brass-hi) !important;
 }
+/* UI 6 — mobile: sambung garis kartu Riwayat SJ & Barang Keluar.
+   Aturan tabel UI 6 memberi border-bottom ke semua td; pada kartu grid
+   mobile, border itu berhenti di celah kolom sehingga garis tampak putus.
+   Di sini dikembalikan ke pemisah header (2 td yang disambung margin -5px). */
+@media (max-width:767px) {
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-card-row > td,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-empty-row > td,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-card-row > td,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-empty-row > td {
+    border: 0 !important;
+    border-color: transparent !important;
+  }
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-card-row > td:nth-child(2),
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-card-row > td:nth-child(3),
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-card-row > td:nth-child(2),
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-card-row > td:nth-child(3) {
+    border-bottom: 1px solid var(--ink-brass-line) !important;
+    border-color: var(--ink-brass-line) !important;
+  }
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-card-row,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-card-row,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-detail-row > td,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-detail-row > td {
+    border-color: var(--ink-brass-line) !important;
+  }
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-sj #sj-table-body tr.sj-detail-row,
+  html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tab-keluar #keluar-table-body tr.keluar-detail-row {
+    margin-top: 0 !important;
+  }
+}
 /* <<< UI 6 INK & BRASS (end) */
