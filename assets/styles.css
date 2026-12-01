@@ -20645,9 +20645,9 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #toast-container > .inventory-toast .inventory-toast-message,
   & #toast-container > .inventory-toast .inventory-toast-copy > span {
     font-family: var(--pp-sans) !important;
-    font-weight: 600 !important;
-    color: rgba(255,255,255,.82) !important;
-    -webkit-text-fill-color: rgba(255,255,255,.82) !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
   }
   & #toast-container > .inventory-toast .toast-title-prefix {
     font-family: var(--pp-display) !important;
