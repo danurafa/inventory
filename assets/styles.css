@@ -2476,9 +2476,19 @@ input,button,select,textarea{font:inherit}
         }
 
         /* Master Barang: border blink dimatikan, warna teks tetap berkedip/static sesuai kelas. */
-        html body.theme-glass #tab-master .blink-low-stock-red::after,
-        html body.theme-glass #tab-master .blink-low-stock-orange::after {
+        html body.theme-glass #tab-master td.blink-low-stock-red,
+        html body.theme-glass #tab-master td.blink-low-stock-orange {
+            border-width: 0 !important;
             border-color: transparent !important;
+        }
+        html body.theme-glass #tab-master .blink-low-stock-red::before,
+        html body.theme-glass #tab-master .blink-low-stock-red::after,
+        html body.theme-glass #tab-master .blink-low-stock-orange::before,
+        html body.theme-glass #tab-master .blink-low-stock-orange::after {
+            display: none !important;
+            border: 0 !important;
+            border-color: transparent !important;
+            background: none !important;
             box-shadow: none !important;
             animation: none !important;
         }
