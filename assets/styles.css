@@ -20093,6 +20093,14 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     margin-top: 0 !important;
   }
 }
+
+/* placeholder terbaca: aturan global lama (20 selector ID) membuatnya terlalu redup */
+html body.theme-glass.theme-ink:not(#zz0):not(#zz1):not(#zz2):not(#zz3):not(#zz4):not(#zz5):not(#zz6):not(#zz7):not(#zz8):not(#zz9):not(#zz10):not(#zz11):not(#zz12):not(#zz13):not(#zz14):not(#zz15):not(#zz16):not(#zz17):not(#zz18):not(#zz19):not(#zz20):not(#zz21) :is(input,textarea)::placeholder {
+  color: #8a9689 !important;
+  -webkit-text-fill-color: #8a9689 !important;
+  opacity: 1 !important;
+  text-transform: none !important;
+}
 /* <<< UI 6 INK & BRASS (end) */
 /* >>> UI 5 FIXES (begin) */
 /* ==========================================================================
