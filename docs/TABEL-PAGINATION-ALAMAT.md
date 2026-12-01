@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `b722902`
+HEAD `7ba08f9`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-master-blink-off-20261201
-assets/app.js?v=ui6-master-blink-off-20261201
+assets/styles.css?v=ui6-master-border-off-20261201
+assets/app.js?v=ui6-master-border-off-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+7ba08f9  fix: hilangkan border blink stok rendah khusus Master Barang
 b722902  fix: hilangkan blink border stok rendah di Master Barang
 8447ad9  style: sesuaikan badge alamat customer PO dengan palet UI 6
 d633c22  style: rapikan popup cetak dan scrollbar UI 6
