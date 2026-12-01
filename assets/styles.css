@@ -19117,6 +19117,10 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   }
   & .dashboard-search-field:focus-within { border-color: var(--ink-brass-hi) !important; box-shadow: 0 0 0 3px rgba(220,191,126,.28) !important; }
   & .app-card:focus-within, & .dashboard-glow-card:focus-within { outline: 2px solid rgba(220,191,126,.65) !important; outline-offset: 2px !important; }
+  & #tab-dashboard #dashboard-hero h2 {
+    color: var(--ink-brass-hi) !important;
+    -webkit-text-fill-color: var(--ink-brass-hi) !important;
+  }
 
   /* ---------- tombol ---------- */
   & .theme-accent-bg:not(.sidebar-btn),
