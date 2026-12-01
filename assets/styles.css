@@ -20991,4 +20991,10 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   transition: background-color .08s ease, color .08s ease !important;
   animation: none !important;
 }
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar :is(.sidebar-btn.active, .sidebar-btn.theme-accent-bg, .sidebar-btn[aria-current="page"], .sidebar-btn, .sidebar-toggle-btn, .appearance-open-btn):active {
+  transform: translateY(2px) !important;
+  box-shadow: none !important;
+  transition: transform .06s ease, box-shadow .06s ease, background-color .08s ease !important;
+  animation: none !important;
+}
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
