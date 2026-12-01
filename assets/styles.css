@@ -15847,6 +15847,21 @@ html body.theme-glass.theme-dark.theme-classic #tab-po tr[id^="po-detail-"] .po-
 html body.theme-glass.theme-light.theme-crystal #tab-po tr[id^="po-detail-"] .po-alamat-badge { --po-alamat-badge-tone:59,130,246; }
 html body.theme-glass.theme-light.theme-soft #tab-po tr[id^="po-detail-"] .po-alamat-badge { --po-alamat-badge-tone:143,179,151; }
 html body.theme-glass.theme-dark.theme-neon #tab-po tr[id^="po-detail-"] .po-alamat-badge { --po-alamat-badge-tone:53,215,232; }
+html body.theme-glass.theme-dark.theme-ink #tab-po tr[id^="po-detail-"] .po-alamat-badge {
+  --po-alamat-badge-tone:201,168,99;
+  border-color: rgba(201,168,99,.45) !important;
+  background: rgba(201,168,99,.10) !important;
+  background-image: none !important;
+  color: var(--ink-brass-hi, #dcbf7e) !important;
+  -webkit-text-fill-color: var(--ink-brass-hi, #dcbf7e) !important;
+  box-shadow: none !important;
+}
+html body.theme-glass.theme-dark.theme-ink #tab-po tr[id^="po-detail-"] .po-edit-alamat {
+  border-color: rgba(201,168,99,.35) !important;
+  background: rgba(201,168,99,.08) !important;
+  color: var(--ink-brass-hi, #dcbf7e) !important;
+  -webkit-text-fill-color: var(--ink-brass-hi, #dcbf7e) !important;
+}
 html body.theme-glass #tab-po tr[id^="po-detail-"] .po-edit-alamat {
   touch-action:manipulation;
 }
