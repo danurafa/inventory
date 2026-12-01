@@ -20811,3 +20811,9 @@ html body.theme-glass.theme-light.theme-pop:not(#zz0):not(#zz1):not(#zz2):not(#z
   html body.theme-glass.theme-pop * { transition: none !important; animation: none !important; }
 }
 /* <<< UI 5 FIXES (end) */
+
+/* >>> TEMP UI5 header-right: matikan bayangan kotak cerah kartu jam (revertible) */
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock {
+  box-shadow: none !important;
+}
+/* <<< TEMP UI5 header-right: matikan bayangan kotak cerah kartu jam (revertible) */
