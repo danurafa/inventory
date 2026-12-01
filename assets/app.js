@@ -1345,26 +1345,50 @@
             const descEl = document.getElementById('inventory-weather-desc');
             if (!iconEl) return;
 
-            // Nama ikon memakai slug Lucide (data-lucide) supaya konsisten dengan
-            // ikon lain dan warnanya mengikuti tema. Kunci `izzle` yang lama
-            // dibuang; kode 95/96/99 tetap memakai ikon petir.
+            // Emoji cuaca dipilih yang paling konsisten di iOS/Android/Windows
+            // (memakai variation selector). Kode 0/1/2 punya variasi malam.
             const weatherMap = {
-                0: ['sun', 'Cerah'], 1: ['cloud-sun', 'Cerah berawan'], 2: ['cloud-sun', 'Berawan sebagian'],
-                3: ['cloud', 'Mendung'], 45: ['cloud-fog', 'Berkabut'], 48: ['cloud-fog', 'Kabut tebal'],
-                51: ['cloud-drizzle', 'Gerimis ringan'], 53: ['cloud-drizzle', 'Gerimis'], 55: ['cloud-rain', 'Gerimis lebat'],
-                56: ['cloud-drizzle', 'Gerimis beku'], 57: ['cloud-rain', 'Gerimis beku lebat'],
-                61: ['cloud-drizzle', 'Hujan ringan'], 63: ['cloud-rain', 'Hujan sedang'], 65: ['cloud-rain', 'Hujan lebat'],
-                66: ['cloud-rain', 'Hujan beku'], 67: ['cloud-rain', 'Hujan beku lebat'],
-                71: ['cloud-snow', 'Salju ringan'], 73: ['cloud-snow', 'Salju'], 75: ['snowflake', 'Salju lebat'],
-                77: ['cloud-snow', 'Butiran salju'], 80: ['cloud-sun-rain', 'Hujan lokal'], 81: ['cloud-rain', 'Hujan lokal sedang'],
-                82: ['cloud-rain', 'Hujan lokal lebat'], 85: ['cloud-snow', 'Hujan salju lokal'], 86: ['cloud-snow', 'Hujan salju lebat'],
-                95: ['cloud-lightning', 'Badai petir'], 96: ['cloud-lightning', 'Petir dan hujan es'],
-                99: ['cloud-lightning', 'Badai petir kuat']
+                0: ['☀️', 'Cerah'], 1: ['🌤️', 'Cerah berawan'], 2: ['⛅', 'Berawan sebagian'],
+                3: ['☁️', 'Mendung'], 45: ['🌫️', 'Berkabut'], 48: ['🌫️', 'Kabut tebal'],
+                51: ['🌦️', 'Gerimis ringan'], 53: ['🌦️', 'Gerimis'], 55: ['🌧️', 'Gerimis lebat'],
+                56: ['🌧️', 'Gerimis beku'], 57: ['🌧️', 'Gerimis beku lebat'],
+                61: ['🌦️', 'Hujan ringan'], 63: ['🌧️', 'Hujan sedang'], 65: ['🌧️', 'Hujan lebat'],
+                66: ['🌧️', 'Hujan beku'], 67: ['🌧️', 'Hujan beku lebat'],
+                71: ['🌨️', 'Salju ringan'], 73: ['🌨️', 'Salju'], 75: ['❄️', 'Salju lebat'],
+                77: ['🌨️', 'Butiran salju'], 80: ['🌦️', 'Hujan lokal'], 81: ['🌧️', 'Hujan lokal sedang'],
+                82: ['🌧️', 'Hujan lokal lebat'], 85: ['🌨️', 'Hujan salju lokal'], 86: ['🌨️', 'Hujan salju lebat'],
+                95: ['⛈️', 'Badai petir'], 96: ['⛈️', 'Petir dan hujan es'],
+                99: ['⛈️', 'Badai petir kuat']
             };
-            const nightWeatherIcon = { 0: 'moon', 1: 'cloud-moon', 2: 'cloud-moon' };
-            const setWeatherIcon = (name) => {
-                iconEl.innerHTML = `<i data-lucide="${name}" class="w-6 h-6 shrink-0" aria-hidden="true"></i>`;
-                if (window.lucide?.createIcons) window.lucide.createIcons({ attrs: { 'stroke-width': 2.2 } });
+            const nightWeatherIcon = { 0: '🌙', 1: '🌙', 2: '🌙' };
+
+            // Ikon SVG animatif (garis, mengikuti warna teks tema). Hanya tampilan; data cuaca tetap sama.
+            const CLOUD_A = '<g class="wx-cloud"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>';
+            const CLOUD_B = '<g class="wx-cloud"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/></g>';
+            const wxSvg = (inner) => `<svg class="wx" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${inner}</svg>`;
+            const wxIcons = {
+                cerah: wxSvg('<g class="wx-sun"><circle cx="12" cy="12" r="4"/></g><g class="wx-rays"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>'),
+                sebagian: wxSvg('<g class="wx-rays" style="transform-origin:10px 8px"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41"/></g><path class="wx-sunpart" d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><g class="wx-cloud"><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></g>'),
+                berawan: wxSvg(CLOUD_A),
+                gerimis: wxSvg(CLOUD_B + '<path class="wx-drop wx-slow" d="M8 14v1"/><path class="wx-drop wx-slow" d="M8 19v1"/><path class="wx-drop wx-slow" d="M16 14v1"/><path class="wx-drop wx-slow" d="M16 19v1"/><path class="wx-drop wx-slow" d="M12 16v1"/><path class="wx-drop wx-slow" d="M12 21v1"/>'),
+                hujan: wxSvg(CLOUD_B + '<path class="wx-drop" d="M16 14v6"/><path class="wx-drop" d="M8 14v6"/><path class="wx-drop" d="M12 16v6"/>'),
+                petir: wxSvg('<g class="wx-cloud"><path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97"/></g><path class="wx-bolt" d="m13 12-3 5h4l-3 5"/>'),
+                kabut: wxSvg(CLOUD_B + '<path class="wx-fog" d="M16 17H7"/><path class="wx-fog" d="M17 21H9"/>'),
+                salju: wxSvg(CLOUD_B + '<path class="wx-drop wx-slow" d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>'),
+                malam: wxSvg('<g class="wx-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></g><path class="wx-star" d="M19 3v4M17 5h4"/>'),
+                error: wxSvg('<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01"/>')
+            };
+            const wxKey = (code, night) => {
+                if (night && (code === 0 || code === 1 || code === 2)) return 'malam';
+                if (code === 0) return 'cerah';
+                if (code === 1 || code === 2) return 'sebagian';
+                if (code === 3) return 'berawan';
+                if (code === 45 || code === 48) return 'kabut';
+                if ([51, 53, 55, 56, 57, 61, 80].includes(code)) return 'gerimis';
+                if ([63, 65, 66, 67, 81, 82].includes(code)) return 'hujan';
+                if ([71, 73, 75, 77, 85, 86].includes(code)) return 'salju';
+                if (code >= 95) return 'petir';
+                return 'sebagian';
             };
 
             try {
@@ -1375,9 +1399,9 @@
                 const current = data.current || {};
                 const code = Number(current.weather_code);
                 const isNight = Number(current.is_day) === 0;
-                let weather = weatherMap[code] || ['cloud', 'Cuaca Kab. Bandung'];
-                if (code === 0 && isNight) weather = ['moon', 'Cerah malam'];
-                setWeatherIcon(isNight ? (nightWeatherIcon[code] || weather[0]) : weather[0]);
+                let weather = weatherMap[code] || ['🌤️', 'Cuaca Kab. Bandung'];
+                if (code === 0 && isNight) weather = ['🌙', 'Cerah malam'];
+                iconEl.innerHTML = wxIcons[wxKey(code, isNight)];
                 iconEl.title = `Cuaca Kabupaten Bandung: ${weather[1]}`;
                 iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${weather[1]}`);
                 if (descEl) descEl.textContent = weather[1];
@@ -1386,7 +1410,7 @@
                     tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`;
                 }
             } catch (error) {
-                setWeatherIcon('cloud-off');
+                iconEl.innerHTML = wxIcons.error;
                 iconEl.title = 'Cuaca Kabupaten Bandung belum dapat dimuat';
                 iconEl.setAttribute('aria-label', 'Cuaca Kabupaten Bandung belum dapat dimuat');
                 if (descEl) descEl.textContent = 'Cuaca tidak tersedia';

@@ -21237,6 +21237,20 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   transform: translateY(2px) !important;
   box-shadow: none !important;
 }
+/* Ikon cuaca desktop memakai emoji. Sapaan (h1) memaksa font display tema
+   (Bricolage/Newsreader) yang tidak punya glyph emoji; di sebagian browser
+   emoji jadi kotak putih/kosong. Paksa font emoji + reset warna isi teks
+   supaya ikon tampil konsisten. Background sengaja transparan. */
+#inventory-weather-icon {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
 /* TEMP UI5: tombol Cetak SJ per baris di Barang Keluar ikut warnanya. */
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content #tab-keluar #keluar-table-body button[data-action="print-sj"]:not(:disabled) {
   background: var(--pp-violet-soft) !important;
@@ -21250,3 +21264,39 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   -webkit-text-fill-color: var(--pp-violet-d) !important;
   stroke: currentColor !important;
 }
+
+/* >>> IKON CUACA ANIMATIF (begin) */
+#inventory-weather-icon svg.wx {
+  width: 1.2em; height: 1.2em; display: block; overflow: visible;
+  fill: none !important; stroke: currentColor !important; stroke-width: 1.75 !important;
+  stroke-linecap: round; stroke-linejoin: round; -webkit-text-fill-color: initial;
+}
+#inventory-weather-icon svg.wx * { fill: none !important; }
+body.theme-ink #inventory-weather-icon svg.wx { stroke-width: 1.4 !important; }
+body.theme-pop #inventory-weather-icon svg.wx { stroke-width: 2.25 !important; }
+#inventory-weather-icon .wx-sun, #inventory-weather-icon .wx-rays, #inventory-weather-icon .wx-sunpart { stroke: #f5b301 !important; }
+#inventory-weather-icon .wx-drop { stroke: #4d93ff !important; }
+#inventory-weather-icon .wx-bolt { stroke: #f0b000 !important; }
+#inventory-weather-icon .wx-star { stroke: #f5b301 !important; }
+#inventory-weather-icon .wx-rays { transform-origin: 12px 12px; animation: wx-spin 18s linear infinite; }
+#inventory-weather-icon .wx-sun { transform-origin: 12px 12px; animation: wx-pulse 4s ease-in-out infinite; }
+#inventory-weather-icon .wx-cloud { animation: wx-drift 5s ease-in-out infinite; }
+#inventory-weather-icon .wx-drop { animation: wx-fall 1.1s linear infinite; }
+#inventory-weather-icon .wx-drop:nth-of-type(2n) { animation-delay: .35s; }
+#inventory-weather-icon .wx-drop.wx-slow { animation-duration: 1.8s; }
+#inventory-weather-icon .wx-bolt { animation: wx-flash 2.6s infinite; }
+#inventory-weather-icon .wx-fog { animation: wx-slide 4s ease-in-out infinite; }
+#inventory-weather-icon .wx-fog:last-child { animation-delay: -1.5s; }
+#inventory-weather-icon .wx-moon { transform-origin: 12px 12px; animation: wx-sway 6s ease-in-out infinite; }
+#inventory-weather-icon .wx-star { transform-origin: 19px 5px; animation: wx-twinkle 2.4s ease-in-out infinite; }
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes wx-drift { 0%,100% { transform: translateX(-.6px); } 50% { transform: translateX(.9px); } }
+@keyframes wx-fall { 0% { transform: translateY(-2px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(3.5px); opacity: 0; } }
+@keyframes wx-flash { 0%,60%,100% { opacity: .25; } 64%,72% { opacity: 1; } 68% { opacity: .4; } }
+@keyframes wx-slide { 0%,100% { transform: translateX(-1.2px); } 50% { transform: translateX(1.2px); } }
+@keyframes wx-sway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes wx-twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #inventory-weather-icon svg.wx * { animation: none !important; } }
+html body:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8):not(#w9):not(#w10):not(#w11):not(#w12):not(#w13):not(#w14):not(#w15):not(#w16):not(#w17):not(#w18):not(#w19):not(#w20):not(#w21):not(#w22) #inventory-weather-icon { color: inherit !important; }
+/* >>> IKON CUACA ANIMATIF (end) */
