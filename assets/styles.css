@@ -18386,17 +18386,8 @@ html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not
    grup aksi tiga ikon di kanan), warna tetap krem-violet. Handler tidak diubah. */
 @media screen and (max-width:767px) {
   html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-top-header {
-    position:relative !important;
-    display:flex !important;
-    flex-flow:row nowrap !important;
-    align-items:center !important;
-    justify-content:flex-end !important;
     box-sizing:border-box !important;
     width:100% !important;
-    min-height:58px !important;
-    padding:8px 10px !important;
-    gap:0 !important;
-    overflow:hidden !important;
   }
   html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-top-header::after {
     height:2px !important;
@@ -20934,24 +20925,6 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header#inventory-top-header #header-export-csv#header-export-csv:not(:disabled):active {
     background: var(--pp-violet-soft) !important;
   }
-}
-
-/* TEMP UI5: ukuran layout mobile disamakan dengan UI 1-4.
-   Drawer lebih lega di HP kecil (18rem seperti UI 1), konten tidak
-   memunculkan scroll horizontal, dan tab boleh menyusut. */
-@media (max-width: 640px) {
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar {
-    width: min(18rem, 84vw) !important;
-    min-width: min(18rem, 84vw) !important;
-    max-width: min(18rem, 84vw) !important;
-    flex: 0 0 min(18rem, 84vw) !important;
-  }
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
-    overflow-x: hidden !important;
-  }
-}
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] {
-  min-width: 0 !important;
 }
 
 /* >>> TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
