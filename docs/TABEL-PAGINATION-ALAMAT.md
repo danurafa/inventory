@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `0f8b762`
+HEAD `0e9e073`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=weather-icon-lucide-20261201
-assets/app.js?v=weather-icon-lucide-20261201
+assets/styles.css?v=weather-svg-anim-20261201
+assets/app.js?v=weather-svg-anim-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+0e9e073  fix: rapikan ikon cuaca desktop (SVG animatif + font emoji)
 0f8b762  fix: ganti ikon cuaca desktop ke Lucide yang mengikuti tema
 b0463ff  fix: samakan lebar input tanggal dengan input lain di mobile
 c23202a  style: rapikan badge hero dan perkecil angka kartu UI 5 mobile
