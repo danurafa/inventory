@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `94bc323`
+HEAD `172f00c`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-placeholder-readability-20261201
-assets/app.js?v=ui6-placeholder-readability-20261201
+assets/styles.css?v=ui5-toast-menu-collapse-20261201
+assets/app.js?v=ui5-toast-menu-collapse-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+172f00c  fix: sembunyikan Menu Utama saat collapse dan samakan warna toast UI 5
 94bc323  fix: tambahkan aturan placeholder terbaca UI 6 dari styles (1)
 c8de177  feat: gabungkan desain ulang UI 5 Color Pop dari styles-2.css
 e228c41  fix: cuaca mengikuti Kabupaten Bandung (Rancaekek)

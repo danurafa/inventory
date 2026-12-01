@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `94bc323`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `172f00c`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `94bc323`
-- `index.html` → `assets/app.js?v=ui6-placeholder-readability-20261201`
-- `index.html` → `assets/styles.css?v=ui6-placeholder-readability-20261201`
+HEAD `172f00c`
+- `index.html` → `assets/app.js?v=ui5-toast-menu-collapse-20261201`
+- `index.html` → `assets/styles.css?v=ui5-toast-menu-collapse-20261201`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `172f00c` — fix: sembunyikan Menu Utama saat collapse dan samakan warna toast UI 5
 - `94bc323` — fix: tambahkan aturan placeholder terbaca UI 6 dari styles (1)
 - `c8de177` — feat: gabungkan desain ulang UI 5 Color Pop dari styles-2.css
 - `e228c41` — fix: cuaca mengikuti Kabupaten Bandung (Rancaekek)
