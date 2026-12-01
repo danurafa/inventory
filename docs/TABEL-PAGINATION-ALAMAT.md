@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `f15f9e1`
+HEAD `a99e4ba`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-topsku-arrow-fix-20261201
-assets/app.js?v=ui6-topsku-arrow-fix-20261201
+assets/styles.css?v=ui6-input-focus-gold-20261201
+assets/app.js?v=ui6-input-focus-gold-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+a99e4ba  style: pertegas border emas kolom input fokus UI 6
 f15f9e1  fix: tukar ikon panah Top 5 Barang Masuk/Keluar di dashboard
 0abbb00  style: jadikan tombol periode dashboard emas saat aktif di UI 6
 0660fb8  style: ubah judul Dashboard Realtime jadi emas di UI 6
