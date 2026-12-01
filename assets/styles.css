@@ -20841,6 +20841,11 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   max-width: 210px !important;
   flex: 0 1 auto !important;
 }
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner .role-badge-admin,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner .role-badge-staff,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner .role-badge-viewer {
+  text-transform: uppercase !important;
+}
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock {
   min-width: 138px !important;
   max-width: 180px !important;
