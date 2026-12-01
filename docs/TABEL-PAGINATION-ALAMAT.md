@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `32c9edc`
+HEAD `6842b4e`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-toast-dashboard-blue-20261201
-assets/app.js?v=ui5-toast-dashboard-blue-20261201
+assets/styles.css?v=ui5-toast-hero-violet-20261201
+assets/app.js?v=ui5-toast-hero-violet-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+6842b4e  style: samakan toast UI 5 ke ungu hero dashboard
 32c9edc  style: samakan permukaan toast UI 5 ke biru dashboard
 334f5ce  fix: terangkan badge toast UI 5
 0211887  style: ganti warna toast success UI 5 ke biru dashboard
