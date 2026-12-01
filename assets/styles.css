@@ -20974,15 +20974,21 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   transition: background-color .12s ease, color .12s ease, border-color .12s ease !important;
   animation: none !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button,
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button:hover,
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button:active,
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button:focus,
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button:focus-visible {
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar :is(.sidebar-btn, .sidebar-toggle-btn, .appearance-open-btn) {
   transform: none !important;
   translate: none !important;
   scale: none !important;
   transition: background-color .12s ease, color .12s ease, border-color .12s ease !important;
+  animation: none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar :is(.sidebar-btn, .sidebar-toggle-btn, .appearance-open-btn):hover {
+  transform: translateY(-1px) !important;
+  transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease, color .12s ease, border-color .12s ease !important;
+  animation: none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar :is(.sidebar-btn, .sidebar-toggle-btn, .appearance-open-btn):active {
+  transform: translateY(-1px) !important;
+  transition: background-color .08s ease, color .08s ease !important;
   animation: none !important;
 }
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
