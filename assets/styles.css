@@ -20979,20 +20979,12 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) :is(#form-master,#form-po,#form-masuk,#form-keluar,#form-sampel,#form-retur,#form-user) > .pt-2 {
     gap: 8px !important;
   }
-  /* Badge Status Sistem + Workspace tetap berdampingan (kanan-kiri) seperti UI 2.
-     Hero memakai padding 19px seperti UI 2 agar ruang badge cukup. */
+  /* Hero memakai padding 19px seperti UI 2. Baris badge Status Sistem +
+     Workspace memakai perilaku default (flex-wrap) seperti tema lain, supaya
+     teks "Realtime Monitoring" tidak kepepet saat layar sempit. */
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero {
     padding: 19px !important;
     border-radius: 20px !important;
-  }
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero .flex.flex-wrap.items-center.gap-3 {
-    flex-wrap: nowrap !important;
-    width: 100% !important;
-    gap: 10px !important;
-  }
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero .flex.flex-wrap.items-center.gap-3 > div {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
   }
 }
 @media (max-width: 640px) {
@@ -21003,6 +20995,27 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 /* TEMP UI5 mobile: ukuran teks header mengikuti UI 6 pada layar kecil. */
 @media (max-width: 380px) {
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #v156-mobile-greeting-text {
+    font-size: 13px !important;
+  }
+}
+/* TEMP UI5 mobile: angka kartu KPI dan angka ringkasan grafik diperkecil
+   supaya tidak terpotong di layar sempit. Hanya ukuran teks; warna tetap
+   Color Pop. Desktop tidak berubah. */
+@media (max-width: 767px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #tab-dashboard .grid > .dashboard-glow-card [id^="stat-"] {
+    font-size: 30px !important;
+    line-height: 1.05 !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #movement-trend-card .movement-summary strong {
+    font-size: 15px !important;
+    line-height: 1.12 !important;
+  }
+}
+@media (max-width: 380px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #tab-dashboard .grid > .dashboard-glow-card [id^="stat-"] {
+    font-size: 27px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #movement-trend-card .movement-summary strong {
     font-size: 13px !important;
   }
 }
