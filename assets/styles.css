@@ -20173,10 +20173,14 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #inventory-main-content .blur-3xl, & #inventory-main-content .blur-2xl { display: none !important; }
   & ::selection { background: var(--pp-lemon); color: var(--pp-ink); }
   & *:focus-visible { outline: 3px solid var(--pp-violet) !important; outline-offset: 2px !important; }
-  & ::-webkit-scrollbar { width: 10px; height: 10px; }
-  & ::-webkit-scrollbar-track { background: transparent; }
-  & ::-webkit-scrollbar-thumb { background: var(--pp-ink); border-radius: 10px; border: 2px solid var(--pp-canvas); }
-  & .fluid-table-container { scrollbar-width: thin; scrollbar-color: var(--pp-ink) transparent; }
+  & ::-webkit-scrollbar { width: 11px; height: 11px; }
+  & ::-webkit-scrollbar-track { background: var(--pp-canvas); border-radius: 10px; }
+  & ::-webkit-scrollbar-thumb { background: var(--pp-violet); border-radius: 10px; border: 2px solid var(--pp-canvas); }
+  & ::-webkit-scrollbar-thumb:hover { background: var(--pp-violet-d); }
+  & * { scrollbar-color: var(--pp-violet) var(--pp-canvas) !important; }
+  & .fluid-table-container { scrollbar-width: thin; scrollbar-color: var(--pp-violet) transparent; }
+  & .fluid-table-container::-webkit-scrollbar-thumb { background: var(--pp-violet); }
+  & .fluid-table-container::-webkit-scrollbar-thumb:hover { background: var(--pp-violet-d); }
 
   /* ---------- header ---------- */
   & #inventory-top-header {
