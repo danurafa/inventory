@@ -20903,6 +20903,27 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   content: none !important;
 }
 /* <<< TEMP UI5 header-right: kartu jam & user rapi, ala Color Pop (revertible) */
+/* TEMP UI5: tombol download CSV di header mobile disamakan dengan ikon
+   toolbar lain (transparan, ikon violet), bukan blok ungu solid. */
+@media (max-width: 767px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--pp-violet) !important;
+    -webkit-text-fill-color: var(--pp-violet) !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled) :is(svg,i,path,span) {
+    color: var(--pp-violet) !important;
+    -webkit-text-fill-color: var(--pp-violet) !important;
+    stroke: currentColor !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled):hover,
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled):active {
+    background: var(--pp-violet-soft) !important;
+  }
+}
 
 /* >>> TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content button:not(:disabled):hover,
