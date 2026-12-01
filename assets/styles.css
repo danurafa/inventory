@@ -20563,8 +20563,8 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 
   /* ---------- toast & dialog ---------- */
   & #toast-container > * {
-    background: var(--pp-ink) !important; border: 1.5px solid var(--pp-ink) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
-    border-radius: 12px !important; box-shadow: 0 4px 0 var(--pp-violet) !important;
+    background: #60a5fa !important; border: 1.5px solid var(--pp-ink) !important; color: var(--pp-ink) !important; -webkit-text-fill-color: var(--pp-ink) !important;
+    border-radius: 12px !important; box-shadow: 0 4px 0 var(--pp-ink) !important;
   }
   /* toast: ganti tone bawaan ke palet Color Pop */
   & #toast-container > .inventory-toast.toast-success { --toast-tone: 96,165,250 !important; } /* biru dashboard #60a5fa */
@@ -20572,47 +20572,53 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #toast-container > .inventory-toast.toast-warning { --toast-tone: 255,217,74 !important; }
   & #toast-container > .inventory-toast.toast-info { --toast-tone: 106,76,255 !important; }
   & #toast-container > .inventory-toast {
-    --toast-badge-fill: .92;
-    --toast-badge-border-alpha: 1;
+    --toast-badge-bg: rgba(255,255,255,.92);
+    --toast-badge-border: var(--pp-ink);
     --toast-badge-text: var(--pp-ink);
-    background: var(--pp-ink) !important;
+    background: #60a5fa !important; /* biru dashboard */
     background-image: none !important;
     border: 1.5px solid var(--pp-ink) !important;
     border-radius: 12px !important;
-    box-shadow: 0 4px 0 var(--pp-violet) !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 4px 0 var(--pp-ink) !important;
+    color: var(--pp-ink) !important;
+    -webkit-text-fill-color: var(--pp-ink) !important;
   }
   & #toast-container > .inventory-toast::before, & #toast-container > .inventory-toast::after { display: none !important; }
   & #toast-container > .inventory-toast > .inventory-toast-icon {
-    background: rgba(var(--toast-tone),.18) !important;
-    border: 1.5px solid rgb(var(--toast-tone)) !important;
+    background: rgba(255,255,255,.90) !important;
+    border: 1.5px solid var(--pp-ink) !important;
     border-radius: 12px !important;
     box-shadow: none !important;
     color: rgb(var(--toast-tone)) !important;
     -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
   }
+  & #toast-container > .inventory-toast > .inventory-toast-close {
+    border-color: var(--pp-ink) !important;
+    background: rgba(255,255,255,.82) !important;
+    color: var(--pp-ink) !important;
+    -webkit-text-fill-color: var(--pp-ink) !important;
+  }
   & #toast-container > .inventory-toast .inventory-toast-copy,
   & #toast-container > .inventory-toast .inventory-toast-copy strong {
+    color: var(--pp-ink) !important;
+    -webkit-text-fill-color: var(--pp-ink) !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-copy > span {
+    color: rgba(21,18,46,.72) !important;
+    -webkit-text-fill-color: rgba(21,18,46,.72) !important;
+  }
+  & #toast-container > .inventory-toast .toast-title-accent {
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
   }
-  & #toast-container > .inventory-toast .inventory-toast-copy > span {
-    color: rgba(255,255,255,.78) !important;
-    -webkit-text-fill-color: rgba(255,255,255,.78) !important;
-  }
-  & #toast-container > .inventory-toast .toast-title-accent {
-    color: rgb(var(--toast-tone)) !important;
-    -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
-  }
   & #toast-container > .inventory-toast .inventory-toast-badge {
-    border-color: rgba(var(--toast-tone), var(--toast-badge-border-alpha, .55)) !important;
-    background: rgba(var(--toast-tone), var(--toast-badge-fill, .18)) !important;
+    border-color: var(--toast-badge-border, rgba(var(--toast-tone), .55)) !important;
+    background: var(--toast-badge-bg, rgba(var(--toast-tone), .18)) !important;
     color: var(--toast-badge-text, rgb(var(--toast-tone))) !important;
     -webkit-text-fill-color: var(--toast-badge-text, rgb(var(--toast-tone))) !important;
   }
   & #toast-container > .inventory-toast > .inventory-toast-progress {
-    background: rgb(var(--toast-tone)) !important;
+    background: var(--pp-ink) !important;
     box-shadow: none !important;
   }
   & .appearance-overlay, & .login-glass-overlay, & [id$="-modal"].fixed { background: rgba(21,18,46,.55) !important; }

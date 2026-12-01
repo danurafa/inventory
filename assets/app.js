@@ -1848,7 +1848,7 @@
                 badge.className = 'inventory-toast-badge';
                 badge.textContent = String(options.badge);
                 if (isWelcome) {
-                    badge.style.cssText = 'display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:0 0 7px!important;padding:3px 8px!important;border:1px solid rgba(var(--toast-tone),var(--toast-badge-border-alpha,.45))!important;border-radius:999px!important;background:rgba(var(--toast-tone),var(--toast-badge-fill,.14))!important;color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;-webkit-text-fill-color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:.1em!important;text-transform:uppercase!important;';
+                    badge.style.cssText = 'display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:0 0 7px!important;padding:3px 8px!important;border:1px solid var(--toast-badge-border,rgba(var(--toast-tone),var(--toast-badge-border-alpha,.45)))!important;border-radius:999px!important;background:var(--toast-badge-bg,rgba(var(--toast-tone),var(--toast-badge-fill,.14)))!important;color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;-webkit-text-fill-color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:.1em!important;text-transform:uppercase!important;';
                 }
                 copy.appendChild(badge);
             }
