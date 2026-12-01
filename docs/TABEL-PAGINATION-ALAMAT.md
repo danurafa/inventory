@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `aa78112`
+HEAD `a8c88b5`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-master-border-off-v2-20261201
-assets/app.js?v=ui6-master-border-off-v2-20261201
+assets/styles.css?v=ui6-focus-ring-brass-20261201
+assets/app.js?v=ui6-focus-ring-brass-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+a8c88b5  style: ganti outline focus-within kartu UI 6 ke brass
 aa78112  fix: hilangkan border blink sisa di kolom stok Master Barang
 7ba08f9  fix: hilangkan border blink stok rendah khusus Master Barang
 b722902  fix: hilangkan blink border stok rendah di Master Barang
