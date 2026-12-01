@@ -20817,6 +20817,7 @@ html body.theme-glass.theme-light.theme-pop:not(#zz0):not(#zz1):not(#zz2):not(#z
 /* <<< UI 5 FIXES (end) */
 
 /* >>> TEMP UI5 header-right: kartu jam & user rapi, ala Color Pop (revertible) */
+@media (min-width: 768px) {
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header > div:has(> #live-clock) {
   background: transparent !important;
   background-image: none !important;
@@ -20825,6 +20826,7 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   box-shadow: none !important;
   padding: 0 !important;
   gap: 8px !important;
+}
 }
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #live-clock,
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #current-user-banner {
@@ -20906,7 +20908,7 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 /* TEMP UI5: tombol download CSV di header mobile disamakan dengan ikon
    toolbar lain (transparan, ikon violet), bukan blok ungu solid. */
 @media (max-width: 767px) {
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header#inventory-top-header #header-export-csv#header-export-csv:not(:disabled) {
     background: transparent !important;
     background-image: none !important;
     border: 0 !important;
@@ -20914,13 +20916,13 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     color: var(--pp-violet) !important;
     -webkit-text-fill-color: var(--pp-violet) !important;
   }
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled) :is(svg,i,path,span) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header#inventory-top-header #header-export-csv#header-export-csv:not(:disabled) :is(svg,i,path,span) {
     color: var(--pp-violet) !important;
     -webkit-text-fill-color: var(--pp-violet) !important;
     stroke: currentColor !important;
   }
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled):hover,
-  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-top-header #header-export-csv:not(:disabled):active {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header#inventory-top-header #header-export-csv#header-export-csv:not(:disabled):hover,
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header#inventory-top-header #header-export-csv#header-export-csv:not(:disabled):active {
     background: var(--pp-violet-soft) !important;
   }
 }
