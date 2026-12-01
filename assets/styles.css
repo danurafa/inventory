@@ -20956,4 +20956,22 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   transition-duration: .12s !important;
   transition-timing-function: ease !important;
 }
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button :is(i, svg, path, span),
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar button:hover :is(i, svg, path, span) {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar .sidebar-toggle-btn,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar .sidebar-toggle-btn:hover,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar .appearance-open-btn,
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-sidebar .appearance-open-btn:hover {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  transition: background-color .12s ease, color .12s ease, border-color .12s ease !important;
+  animation: none !important;
+}
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
