@@ -20572,6 +20572,9 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #toast-container > .inventory-toast.toast-warning { --toast-tone: 255,217,74 !important; }
   & #toast-container > .inventory-toast.toast-info { --toast-tone: 106,76,255 !important; }
   & #toast-container > .inventory-toast {
+    --toast-badge-fill: .92;
+    --toast-badge-border-alpha: 1;
+    --toast-badge-text: var(--pp-ink);
     background: var(--pp-ink) !important;
     background-image: none !important;
     border: 1.5px solid var(--pp-ink) !important;
@@ -20598,14 +20601,15 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     color: rgba(255,255,255,.78) !important;
     -webkit-text-fill-color: rgba(255,255,255,.78) !important;
   }
-  & #toast-container > .inventory-toast .toast-title-accent,
-  & #toast-container > .inventory-toast .inventory-toast-badge {
+  & #toast-container > .inventory-toast .toast-title-accent {
     color: rgb(var(--toast-tone)) !important;
     -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
   }
   & #toast-container > .inventory-toast .inventory-toast-badge {
-    border-color: rgba(var(--toast-tone),.55) !important;
-    background: rgba(var(--toast-tone),.18) !important;
+    border-color: rgba(var(--toast-tone), var(--toast-badge-border-alpha, .55)) !important;
+    background: rgba(var(--toast-tone), var(--toast-badge-fill, .18)) !important;
+    color: var(--toast-badge-text, rgb(var(--toast-tone))) !important;
+    -webkit-text-fill-color: var(--toast-badge-text, rgb(var(--toast-tone))) !important;
   }
   & #toast-container > .inventory-toast > .inventory-toast-progress {
     background: rgb(var(--toast-tone)) !important;
