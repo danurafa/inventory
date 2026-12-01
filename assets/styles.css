@@ -2475,6 +2475,14 @@ input,button,select,textarea{font:inherit}
             }
         }
 
+        /* Master Barang: border blink dimatikan, warna teks tetap berkedip/static sesuai kelas. */
+        html body.theme-glass #tab-master .blink-low-stock-red::after,
+        html body.theme-glass #tab-master .blink-low-stock-orange::after {
+            border-color: transparent !important;
+            box-shadow: none !important;
+            animation: none !important;
+        }
+
         .role-badge-admin { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.4); }
         .role-badge-staff { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
         .role-badge-viewer { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }

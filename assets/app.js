@@ -2205,7 +2205,9 @@
                 const isLow = i.stok < i.min;
                 const isCritical = isLow && i.stok < (i.min * 0.5);
                 const stokAlertClass = isLow
-                    ? (isCritical ? 'text-rose-400 font-bold' : 'text-amber-400 font-bold')
+                    ? (isCritical
+                        ? 'blink-low-stock-red text-rose-400 font-bold'
+                        : 'blink-low-stock-orange text-amber-400 font-bold')
                     : '';
                 const safeId = esc(i.id);
                 const safeIdAttr = esc(String(i.id)).replace(/'/g, '&#39;');
