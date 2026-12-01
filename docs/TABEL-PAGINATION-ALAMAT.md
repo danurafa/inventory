@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `c8de177`
+HEAD `94bc323`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-color-pop-redesign-20261201
-assets/app.js?v=ui5-color-pop-redesign-20261201
+assets/styles.css?v=ui6-placeholder-readability-20261201
+assets/app.js?v=ui6-placeholder-readability-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+94bc323  fix: tambahkan aturan placeholder terbaca UI 6 dari styles (1)
 c8de177  feat: gabungkan desain ulang UI 5 Color Pop dari styles-2.css
 e228c41  fix: cuaca mengikuti Kabupaten Bandung (Rancaekek)
 3daebd5  fix: sambung garis kartu SJ dan Barang Keluar UI 6 di mobile
