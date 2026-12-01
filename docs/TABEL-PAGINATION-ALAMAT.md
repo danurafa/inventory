@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `ad5f515`
+HEAD `42d3bac`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-print-keluar-20261201
-assets/app.js?v=ui5-print-keluar-20261201
+assets/styles.css?v=ui5-print-masuk-20261201
+assets/app.js?v=ui5-print-masuk-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+42d3bac  style: tombol print Barang Keluar mengikuti Barang Masuk UI 5
 ad5f515  style: warna font dan ikon tombol print Barang Keluar UI 5
 25a0e40  fix: tombol Batal UI 5 menang specificity dan detail keluar tidak dobel
 d0b49a9  style: tombol Batal UI 5 merah saat mode edit aktif
