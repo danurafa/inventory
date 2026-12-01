@@ -1,4 +1,4 @@
-﻿# Dokumentasi Tabel, Pagination, dan Alamat PO
+# Dokumentasi Tabel, Pagination, dan Alamat PO
 
 Dibuat: 2026-11-24 · Diperbarui: 2026-11-30 · Commit terakhir: `d633c22` · Remote: `origin/main`
 
@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `a6b1f48`
+HEAD `13021e5`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-ui2-order-20261201
-assets/app.js?v=ui5-ui2-order-20261201
+assets/styles.css?v=ui5-ui2-content-20261201
+assets/app.js?v=ui5-ui2-content-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+13021e5  style: padding dan isi konten mobile UI 5 mengikuti UI 2
 a6b1f48  fix: posisi toolbar kanan mobile UI 5 setelah greeting flex
 6997c7e  style: dimensi mobile UI 5 mengikuti UI 2
 b799988  revert: layout mobile UI 5 kembali ke sebelum perubahan
