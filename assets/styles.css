@@ -19028,9 +19028,9 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   & input:hover, & select:hover, & textarea:hover { border-color: #4d6c61 !important; }
   & input:focus, & select:focus, & textarea:focus,
   & .theme-focus:focus {
-    border-color: var(--ink-brass) !important;
+    border-color: var(--ink-brass-hi) !important;
     background: #0a1210 !important;
-    box-shadow: 0 0 0 3px rgba(201,168,99,.16) !important;
+    box-shadow: 0 0 0 3px rgba(220,191,126,.28) !important;
     outline: none !important;
   }
   & select option,
@@ -19115,8 +19115,8 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
   & label.dashboard-search-field input#dashboard-global-search {
     border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none !important;
   }
-  & .dashboard-search-field:focus-within { border-color: var(--ink-brass) !important; box-shadow: 0 0 0 3px rgba(201,168,99,.16) !important; }
-  & .app-card:focus-within, & .dashboard-glow-card:focus-within { outline-color: rgba(201,168,99,.40) !important; }
+  & .dashboard-search-field:focus-within { border-color: var(--ink-brass-hi) !important; box-shadow: 0 0 0 3px rgba(220,191,126,.28) !important; }
+  & .app-card:focus-within, & .dashboard-glow-card:focus-within { outline: 2px solid rgba(220,191,126,.65) !important; outline-offset: 2px !important; }
 
   /* ---------- tombol ---------- */
   & .theme-accent-bg:not(.sidebar-btn),
