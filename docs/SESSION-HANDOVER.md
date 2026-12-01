@@ -349,8 +349,8 @@ scripts/install_doc_sync_hook.ps1
 
 Cache-buster saat ini:
 HEAD `d70d702`
-- `index.html` → `assets/app.js?v=ui5-hero-badges-20261201`
-- `index.html` → `assets/styles.css?v=ui5-hero-badges-20261201`
+- `index.html` → `assets/app.js?v=ui5-header-size-20261201`
+- `index.html` → `assets/styles.css?v=ui5-header-size-20261201`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`

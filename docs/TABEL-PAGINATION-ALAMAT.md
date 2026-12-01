@@ -282,8 +282,8 @@ HEAD `d70d702`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-hero-badges-20261201
-assets/app.js?v=ui5-hero-badges-20261201
+assets/styles.css?v=ui5-header-size-20261201
+assets/app.js?v=ui5-header-size-20261201
 ```
 
 Commit terkait (terbaru di atas):
