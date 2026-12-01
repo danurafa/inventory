@@ -21014,7 +21014,7 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   stroke: currentColor !important;
   animation: none !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) {
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) {
   background: var(--pp-coral) !important;
   background-image: none !important;
   border: 1.5px solid var(--pp-ink) !important;
@@ -21027,18 +21027,26 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   font-weight: 700 !important;
   transition: transform .1s ease, box-shadow .1s ease, background-color .1s ease !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) :is(span, i, svg, path) {
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled) :is(span, i, svg, path) {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   stroke: currentColor !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):hover {
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):hover {
   background: var(--pp-coral-d) !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 4px 0 var(--pp-ink) !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):active {
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content [id^="tab-"] button[data-reset-form].reset-form-batal:not(:disabled):active {
   transform: translateY(3px) !important;
   box-shadow: 0 0 0 var(--pp-ink) !important;
 }
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
+/* TEMP UI5: tombol Detail dobel di desktop. Badge global memaksa
+   .keluar-detail-mobile tampil (display:inline-flex !important), jadi
+   sembunyikan lagi khusus desktop. Mobile tetap dapat tombol Detail. */
+@media (min-width:768px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content #tab-keluar #keluar-table-body button.keluar-detail-mobile:not(:disabled):not([hidden]) {
+    display:none !important;
+  }
+}
