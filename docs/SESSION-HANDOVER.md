@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `62f67c2`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `d0b49a9`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `62f67c2`
-- `index.html` → `assets/app.js?v=ui5-edit-press-red-20261201`
-- `index.html` → `assets/styles.css?v=ui5-edit-press-red-20261201`
+HEAD `d0b49a9`
+- `index.html` → `assets/app.js?v=ui5-batal-edit-red-20261201`
+- `index.html` → `assets/styles.css?v=ui5-batal-edit-red-20261201`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `d0b49a9` — style: tombol Batal UI 5 merah saat mode edit aktif
 - `62f67c2` — style: tombol edit UI 5 merah saat ditekan
 - `570b6ca` — style: efek tekan tombol sidebar tenggelam UI 5
 - `39cbe0b` — style: animasi hover sidebar mengikuti tombol content UI 5

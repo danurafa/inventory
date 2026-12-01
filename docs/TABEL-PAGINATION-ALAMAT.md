@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `62f67c2`
+HEAD `d0b49a9`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-edit-press-red-20261201
-assets/app.js?v=ui5-edit-press-red-20261201
+assets/styles.css?v=ui5-batal-edit-red-20261201
+assets/app.js?v=ui5-batal-edit-red-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+d0b49a9  style: tombol Batal UI 5 merah saat mode edit aktif
 62f67c2  style: tombol edit UI 5 merah saat ditekan
 570b6ca  style: efek tekan tombol sidebar tenggelam UI 5
 39cbe0b  style: animasi hover sidebar mengikuti tombol content UI 5
