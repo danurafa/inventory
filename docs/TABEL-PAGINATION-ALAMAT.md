@@ -278,17 +278,19 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `d70d702`
+HEAD `c23202a`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-header-size-20261201
-assets/app.js?v=ui5-header-size-20261201
+assets/styles.css?v=ui5-number-size-20261201
+assets/app.js?v=ui5-number-size-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+c23202a  style: rapikan badge hero dan perkecil angka kartu UI 5 mobile
+c55e034  style: samakan ukuran header mobile UI 5 dengan UI 6
 d70d702  style: badge Status Sistem dan Workspace UI 5 mobile berdampingan
 13021e5  style: padding dan isi konten mobile UI 5 mengikuti UI 2
 a6b1f48  fix: posisi toolbar kanan mobile UI 5 setelah greeting flex
