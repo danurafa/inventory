@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `0abbb00`
+HEAD `f15f9e1`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-dashboard-range-gold-20261201
-assets/app.js?v=ui6-dashboard-range-gold-20261201
+assets/styles.css?v=ui6-topsku-arrow-fix-20261201
+assets/app.js?v=ui6-topsku-arrow-fix-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+f15f9e1  fix: tukar ikon panah Top 5 Barang Masuk/Keluar di dashboard
 0abbb00  style: jadikan tombol periode dashboard emas saat aktif di UI 6
 0660fb8  style: ubah judul Dashboard Realtime jadi emas di UI 6
 8137687  style: pertegas ring fokus brass UI 6

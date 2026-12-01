@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `0abbb00`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `f15f9e1`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `0abbb00`
-- `index.html` → `assets/app.js?v=ui6-dashboard-range-gold-20261201`
-- `index.html` → `assets/styles.css?v=ui6-dashboard-range-gold-20261201`
+HEAD `f15f9e1`
+- `index.html` → `assets/app.js?v=ui6-topsku-arrow-fix-20261201`
+- `index.html` → `assets/styles.css?v=ui6-topsku-arrow-fix-20261201`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `f15f9e1` — fix: tukar ikon panah Top 5 Barang Masuk/Keluar di dashboard
 - `0abbb00` — style: jadikan tombol periode dashboard emas saat aktif di UI 6
 - `0660fb8` — style: ubah judul Dashboard Realtime jadi emas di UI 6
 - `8137687` — style: pertegas ring fokus brass UI 6
