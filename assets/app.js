@@ -2204,10 +2204,8 @@
             const renderedMasterRows = filtered.map((i, index) => {
                 const isLow = i.stok < i.min;
                 const isCritical = isLow && i.stok < (i.min * 0.5);
-                const blinkClass = isLow
-                    ? (isCritical
-                        ? 'blink-low-stock-red text-rose-400 font-bold'
-                        : 'blink-low-stock-orange text-amber-400 font-bold')
+                const stokAlertClass = isLow
+                    ? (isCritical ? 'text-rose-400 font-bold' : 'text-amber-400 font-bold')
                     : '';
                 const safeId = esc(i.id);
                 const safeIdAttr = esc(String(i.id)).replace(/'/g, '&#39;');
@@ -2222,7 +2220,7 @@
                         <td class="py-3 px-2 opacity-80">${esc(i.ukuran || '-')}</td>
                         <td class="py-3 px-2 opacity-80 font-mono">${esc(i.berat || 0)} gr</td>
                         <td class="py-3 px-2 opacity-80">${esc(i.satuan)}</td>
-                        <td class="py-3 px-3 text-right font-mono ${blinkClass}">${Number(i.stok||0).toLocaleString('id-ID')}</td>
+                        <td class="py-3 px-3 text-right font-mono ${stokAlertClass}">${Number(i.stok||0).toLocaleString('id-ID')}</td>
                         <td class="py-3 px-3 text-right font-mono opacity-70">${Number(i.min||0).toLocaleString('id-ID')}</td>
                         ${!isViewer ? `
                             <td class="py-3 px-3 text-center flex items-center justify-center gap-1.5">
