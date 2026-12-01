@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `e228c41`
+HEAD `c8de177`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=weather-kab-bandung-20261201
-assets/app.js?v=weather-kab-bandung-20261201
+assets/styles.css?v=ui5-color-pop-redesign-20261201
+assets/app.js?v=ui5-color-pop-redesign-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+c8de177  feat: gabungkan desain ulang UI 5 Color Pop dari styles-2.css
 e228c41  fix: cuaca mengikuti Kabupaten Bandung (Rancaekek)
 3daebd5  fix: sambung garis kartu SJ dan Barang Keluar UI 6 di mobile
 c5573cc  revert: samakan ukuran popup simpan UI 6 ke bawaan UI 1-5
