@@ -20997,4 +20997,21 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   transition: transform .06s ease, box-shadow .06s ease, background-color .08s ease !important;
   animation: none !important;
 }
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] :is(button[data-action^="edit-"], button.po-edit-alamat):not(:disabled):active {
+  background: var(--pp-coral) !important;
+  background-image: none !important;
+  border-color: var(--pp-ink) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: none !important;
+  transform: translateY(2px) !important;
+  transition: background-color .08s ease, transform .06s ease, box-shadow .06s ease !important;
+  animation: none !important;
+}
+html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"] :is(button[data-action^="edit-"], button.po-edit-alamat):not(:disabled):active :is(span, i, svg, path) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  stroke: currentColor !important;
+  animation: none !important;
+}
 /* <<< TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
