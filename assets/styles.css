@@ -20978,6 +20978,21 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content [id^="tab-"]:not(#tab-dashboard):not(#tab-backup) :is(#form-master,#form-po,#form-masuk,#form-keluar,#form-sampel,#form-retur,#form-user) > .pt-2 {
     gap: 8px !important;
   }
+  /* Badge Status Sistem + Workspace tetap berdampingan (kanan-kiri) seperti UI 2.
+     Hero memakai padding 19px seperti UI 2 agar ruang badge cukup. */
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero {
+    padding: 19px !important;
+    border-radius: 20px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero .flex.flex-wrap.items-center.gap-3 {
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content #dashboard-hero .flex.flex-wrap.items-center.gap-3 > div {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
 }
 @media (max-width: 640px) {
   html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
