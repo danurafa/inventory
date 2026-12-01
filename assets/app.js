@@ -1814,8 +1814,8 @@
             const heading = document.createElement('div');
             heading.className = 'inventory-toast-title';
             heading.style.cssText = isWelcome
-                ? 'display:block!important;width:100%!important;margin:0 0 6px 0!important;line-height:1.3!important;font-size:16px!important;font-weight:800!important;'
-                : 'display:block!important;width:100%!important;margin:0 0 4px 0!important;line-height:1.2!important;font-size:12px!important;font-weight:750!important;';
+                ? 'display:block!important;width:100%!important;margin:0 0 6px 0!important;line-height:1.3!important;font-size:var(--toast-welcome-title-size,16px)!important;font-weight:var(--toast-title-weight,800)!important;'
+                : 'display:block!important;width:100%!important;margin:0 0 4px 0!important;line-height:1.2!important;font-size:var(--toast-title-size,12px)!important;font-weight:var(--toast-title-weight,750)!important;';
             if (options.titlePrefix != null || options.titleAccent != null) {
                 if (options.titlePrefix) {
                     const prefix = document.createElement('span');
@@ -1827,8 +1827,8 @@
                     const accent = document.createElement('span');
                     accent.className = 'toast-title-accent';
                     accent.textContent = String(options.titleAccent);
-                    accent.style.setProperty('color', 'rgb(var(--toast-tone))', 'important');
-                    accent.style.setProperty('-webkit-text-fill-color', 'rgb(var(--toast-tone))', 'important');
+                    accent.style.setProperty('color', 'var(--toast-title-accent,rgb(var(--toast-tone)))', 'important');
+                    accent.style.setProperty('-webkit-text-fill-color', 'var(--toast-title-accent,rgb(var(--toast-tone)))', 'important');
                     heading.appendChild(accent);
                 }
             } else {
@@ -1839,8 +1839,8 @@
             message.className = 'inventory-toast-message';
             message.textContent = messageText;
             message.style.cssText = isWelcome
-                ? 'display:block!important;width:100%!important;margin:0!important;line-height:1.5!important;font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere!important;'
-                : 'display:block!important;width:100%!important;margin:0!important;line-height:1.4!important;font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important;';
+                ? 'display:block!important;width:100%!important;margin:0!important;line-height:1.5!important;font-size:var(--toast-welcome-message-size,12px)!important;white-space:normal!important;overflow-wrap:anywhere!important;'
+                : 'display:block!important;width:100%!important;margin:0!important;line-height:1.4!important;font-size:var(--toast-message-size,11px)!important;white-space:normal!important;overflow-wrap:anywhere!important;';
 
             copy.appendChild(heading);
             if (options.badge) {
@@ -1848,7 +1848,7 @@
                 badge.className = 'inventory-toast-badge';
                 badge.textContent = String(options.badge);
                 if (isWelcome) {
-                    badge.style.cssText = 'display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:0 0 7px!important;padding:3px 8px!important;border:1px solid var(--toast-badge-border,rgba(var(--toast-tone),var(--toast-badge-border-alpha,.45)))!important;border-radius:999px!important;background:var(--toast-badge-bg,rgba(var(--toast-tone),var(--toast-badge-fill,.14)))!important;color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;-webkit-text-fill-color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:.1em!important;text-transform:uppercase!important;';
+                    badge.style.cssText = 'display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:0 0 7px!important;padding:3px 8px!important;border:1px solid var(--toast-badge-border,rgba(var(--toast-tone),var(--toast-badge-border-alpha,.45)))!important;border-radius:var(--toast-badge-radius,999px)!important;background:var(--toast-badge-bg,rgba(var(--toast-tone),var(--toast-badge-fill,.14)))!important;color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;-webkit-text-fill-color:var(--toast-badge-text,rgb(var(--toast-tone)))!important;font-size:var(--toast-badge-size,9px)!important;font-weight:var(--toast-badge-weight,800)!important;line-height:1.2!important;letter-spacing:var(--toast-badge-tracking,.1em)!important;text-transform:var(--toast-badge-transform,uppercase)!important;';
                 }
                 copy.appendChild(badge);
             }

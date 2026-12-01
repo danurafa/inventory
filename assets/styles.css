@@ -20572,6 +20572,17 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #toast-container > .inventory-toast.toast-warning { --toast-tone: 255,217,74 !important; }
   & #toast-container > .inventory-toast.toast-info { --toast-tone: 106,76,255 !important; }
   & #toast-container > .inventory-toast {
+    --toast-title-size: 13px;
+    --toast-welcome-title-size: 18px;
+    --toast-title-weight: 800;
+    --toast-message-size: 12px;
+    --toast-welcome-message-size: 13px;
+    --toast-title-accent: #fff;
+    --toast-badge-size: 10px;
+    --toast-badge-weight: 700;
+    --toast-badge-tracking: .04em;
+    --toast-badge-transform: none;
+    --toast-badge-radius: 8px;
     --toast-badge-bg: var(--pp-lemon);
     --toast-badge-border: var(--pp-ink);
     --toast-badge-text: var(--pp-ink);
@@ -20589,8 +20600,22 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     border: 1.5px solid var(--pp-ink) !important;
     border-radius: 12px !important;
     box-shadow: none !important;
-    color: rgb(var(--toast-tone)) !important;
-    -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
+    color: var(--pp-ink) !important;
+    -webkit-text-fill-color: var(--pp-ink) !important;
+  }
+  & #toast-container > .inventory-toast > .inventory-toast-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke-width: 2.4 !important;
+    color: var(--pp-ink) !important;
+    stroke: currentColor !important;
+  }
+  & #toast-container > .inventory-toast > .inventory-toast-icon svg :is(path,circle,line,polyline,rect) {
+    stroke: var(--pp-ink) !important;
+  }
+  & #toast-container > .inventory-toast.toast-welcome > .inventory-toast-icon svg {
+    width: 28px !important;
+    height: 28px !important;
   }
   & #toast-container > .inventory-toast > .inventory-toast-close {
     border-color: var(--pp-ink) !important;
@@ -20598,20 +20623,47 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     color: var(--pp-ink) !important;
     -webkit-text-fill-color: var(--pp-ink) !important;
   }
-  & #toast-container > .inventory-toast .inventory-toast-copy,
-  & #toast-container > .inventory-toast .inventory-toast-copy strong {
+  & #toast-container > .inventory-toast > .inventory-toast-close svg {
+    stroke-width: 2.2 !important;
+    color: var(--pp-ink) !important;
+    stroke: currentColor !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-copy {
+    font-family: var(--pp-sans) !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
   }
+  & #toast-container > .inventory-toast .inventory-toast-title,
+  & #toast-container > .inventory-toast .inventory-toast-copy strong {
+    font-family: var(--pp-display) !important;
+    font-weight: var(--toast-title-weight, 800) !important;
+    letter-spacing: -.02em !important;
+    text-transform: none !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-message,
   & #toast-container > .inventory-toast .inventory-toast-copy > span {
+    font-family: var(--pp-sans) !important;
+    font-weight: 600 !important;
     color: rgba(255,255,255,.82) !important;
     -webkit-text-fill-color: rgba(255,255,255,.82) !important;
   }
+  & #toast-container > .inventory-toast .toast-title-prefix {
+    font-family: var(--pp-display) !important;
+  }
   & #toast-container > .inventory-toast .toast-title-accent {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
+    font-family: var(--pp-display) !important;
+    color: var(--toast-title-accent, #fff) !important;
+    -webkit-text-fill-color: var(--toast-title-accent, #fff) !important;
   }
   & #toast-container > .inventory-toast .inventory-toast-badge {
+    font-family: var(--pp-sans) !important;
+    font-size: var(--toast-badge-size, 9px) !important;
+    font-weight: var(--toast-badge-weight, 800) !important;
+    letter-spacing: var(--toast-badge-tracking, .1em) !important;
+    text-transform: var(--toast-badge-transform, uppercase) !important;
+    border-radius: var(--toast-badge-radius, 999px) !important;
     border-color: var(--toast-badge-border, rgba(var(--toast-tone), .55)) !important;
     background: var(--toast-badge-bg, rgba(var(--toast-tone), .18)) !important;
     color: var(--toast-badge-text, rgb(var(--toast-tone))) !important;
