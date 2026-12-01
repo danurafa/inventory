@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-11-30 (HEAD app `d633c22`, worker live `bd0bff2f`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `c22e46a`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -489,7 +489,7 @@ dan isi Console especially response `/api/sj/audit`.
   Repo sekarang punya `wrangler.jsonc` (name `inventory-backend-test`, `main` `assets/worker/worker.js`, `compatibility_date` `2026-11-23`, `preview_urls=false`) dan `.gitignore` yang mengabaikan `.wrangler/`, `.dev.vars*`, `node_modules/`.
   Secret Worker disimpan via `wrangler secret put` di Cloudflare (`FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`, `SETUP_SECRET`); jangan commit nilai secret. `.wrangler/` adalah cache lokal, jangan di-commit.
   Patch hardening timeout/OAuth/paralel di `assets/worker/worker.js` sudah di-deploy live (version ID `bd0bff2f-d6cb-4681-9128-98005ca7277e`, 2026-11-27).
-  Guard reset Super Admin (`33f2610`) sudah masuk repo tapi live masih `bd0bff2f` sampai Worker di-deploy ulang; sementara itu tombol dan handler frontend sudah aktif setelah hard refresh.
+  Worker di-deploy ulang 2026-12-01: version ID `f88fc99d-1f16-4065-b35b-070a39449849`; guard reset Super Admin (`33f2610`) sekarang aktif di live.
 - Frontend di-deploy otomatis lewat **GitHub Pages** (`https://danurafa.github.io/inventory/`).
   Setiap perubahan `app.js`/`styles.css` wajib mengganti `?v=` di `index.html` + **hard refresh**.
   Halaman GitHub Pages memakai HTTPS, jadi status login yang muncul adalah `secure`, bukan `insecure`.
