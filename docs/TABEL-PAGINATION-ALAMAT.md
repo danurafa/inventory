@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `c5573cc`
+HEAD `3daebd5`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-save-popup-default-size-20261201
-assets/app.js?v=ui6-save-popup-default-size-20261201
+assets/styles.css?v=ui6-mobile-card-line-fix-20261201
+assets/app.js?v=ui6-mobile-card-line-fix-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+3daebd5  fix: sambung garis kartu SJ dan Barang Keluar UI 6 di mobile
 c5573cc  revert: samakan ukuran popup simpan UI 6 ke bawaan UI 1-5
 99c523d  style: rapikan tinggi popup simpan UI 6 di mobile
 a99e4ba  style: pertegas border emas kolom input fokus UI 6
