@@ -1,7 +1,7 @@
 ﻿# Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `af3b19a`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `418e667`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `af3b19a`
-- `index.html` → `assets/app.js?v=ui5-header-user-lemon-20261201`
-- `index.html` → `assets/styles.css?v=ui5-header-user-lemon-20261201`
+HEAD `418e667`
+- `index.html` → `assets/app.js?v=ui5-header-cards-sized-20261201`
+- `index.html` → `assets/styles.css?v=ui5-header-cards-sized-20261201`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `418e667` — style: rapikan lebar kartu header kanan UI 5
 - `af3b19a` — style: kartu identitas user header UI 5 pakai kuning lembut
 - `62aa5c4` — style: pisahkan kartu jam dan identitas user header UI 5
 - `b51918d` — style: backdrop header kanan UI 5 ala Color Pop
