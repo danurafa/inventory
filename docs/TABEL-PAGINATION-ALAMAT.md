@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `0aa8ad8`
+HEAD `18f0ee2`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-toast-font-icon-20261201
-assets/app.js?v=ui5-toast-font-icon-20261201
+assets/styles.css?v=ui5-header-clock-no-shadow-20261201
+assets/app.js?v=ui5-header-clock-no-shadow-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+18f0ee2  style: matikan sementara bayangan kotak cerah kartu jam header UI 5
 0aa8ad8  style: sesuaikan font dan ikon toast UI 5
 6842b4e  style: samakan toast UI 5 ke ungu hero dashboard
 32c9edc  style: samakan permukaan toast UI 5 ke biru dashboard
