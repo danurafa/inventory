@@ -20209,6 +20209,19 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #inventory-sidebar nav > div:first-child {
     color: #9d98c4 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; font-weight: 600 !important;
   }
+  /* ---------- sidebar collapse: "Menu Utama" ikut hilang ---------- */
+  & #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav > div:first-child {
+    font-size: 0 !important;
+    height: 8px !important;
+    min-height: 8px !important;
+    max-height: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    text-indent: -9999px !important;
+    white-space: nowrap !important;
+  }
   & #inventory-sidebar .sidebar-btn {
     position: relative;
     background: transparent !important;
@@ -20552,6 +20565,51 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   & #toast-container > * {
     background: var(--pp-ink) !important; border: 1.5px solid var(--pp-ink) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
     border-radius: 12px !important; box-shadow: 0 4px 0 var(--pp-violet) !important;
+  }
+  /* toast: ganti tone bawaan ke palet Color Pop */
+  & #toast-container > .inventory-toast.toast-success { --toast-tone: 47,217,168 !important; }
+  & #toast-container > .inventory-toast.toast-error { --toast-tone: 255,97,89 !important; }
+  & #toast-container > .inventory-toast.toast-warning { --toast-tone: 255,217,74 !important; }
+  & #toast-container > .inventory-toast.toast-info { --toast-tone: 106,76,255 !important; }
+  & #toast-container > .inventory-toast {
+    background: var(--pp-ink) !important;
+    background-image: none !important;
+    border: 1.5px solid var(--pp-ink) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 0 var(--pp-violet) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & #toast-container > .inventory-toast::before, & #toast-container > .inventory-toast::after { display: none !important; }
+  & #toast-container > .inventory-toast > .inventory-toast-icon {
+    background: rgba(var(--toast-tone),.18) !important;
+    border: 1.5px solid rgb(var(--toast-tone)) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    color: rgb(var(--toast-tone)) !important;
+    -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-copy,
+  & #toast-container > .inventory-toast .inventory-toast-copy strong {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-copy > span {
+    color: rgba(255,255,255,.78) !important;
+    -webkit-text-fill-color: rgba(255,255,255,.78) !important;
+  }
+  & #toast-container > .inventory-toast .toast-title-accent,
+  & #toast-container > .inventory-toast .inventory-toast-badge {
+    color: rgb(var(--toast-tone)) !important;
+    -webkit-text-fill-color: rgb(var(--toast-tone)) !important;
+  }
+  & #toast-container > .inventory-toast .inventory-toast-badge {
+    border-color: rgba(var(--toast-tone),.55) !important;
+    background: rgba(var(--toast-tone),.18) !important;
+  }
+  & #toast-container > .inventory-toast > .inventory-toast-progress {
+    background: rgb(var(--toast-tone)) !important;
+    box-shadow: none !important;
   }
   & .appearance-overlay, & .login-glass-overlay, & [id$="-modal"].fixed { background: rgba(21,18,46,.55) !important; }
   & .appearance-dialog, & [id$="-modal"] > div:not(.login-glass-card) {
