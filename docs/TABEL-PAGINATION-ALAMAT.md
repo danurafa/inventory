@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `05351e3`
+HEAD `c841db0`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui5-mobile-download-20261201
-assets/app.js?v=ui5-mobile-download-20261201
+assets/styles.css?v=ui5-mobile-download2-20261201
+assets/app.js?v=ui5-mobile-download2-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+c841db0  fix: selector tombol download mobile UI 5 dan lebar toolbar header
 05351e3  style: tombol download CSV mobile UI 5 transparan ikon violet
 6684805  style: scrollbar UI 5 memakai violet Color Pop
 b105687  style: teks pesan toast UI 5 lebih solid
