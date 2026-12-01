@@ -1337,7 +1337,7 @@
             else title.textContent = name ? `${greeting}, ${name}!` : `${greeting}!`;
         };
 
-        // Ikon cuaca aktual Bandung dari Open-Meteo (tanpa API key).
+        // Ikon cuaca aktual Kabupaten Bandung (Rancaekek) dari Open-Meteo (tanpa API key).
         // Data diperbarui berkala; bila koneksi gagal, sapaan tetap berjalan normal.
         window.updateInventoryWeather = async function() {
             const iconEl = document.getElementById('inventory-weather-icon');
@@ -1360,26 +1360,26 @@
             };
 
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.9175&longitude=107.6191&current=temperature_2m,weather_code,is_day&timezone=Asia%2FBangkok';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.96028&longitude=107.7575&current=temperature_2m,weather_code,is_day&timezone=Asia%2FJakarta';
                 const response = await fetch(url, { cache: 'no-store' });
                 if (!response.ok) throw new Error('Weather request failed');
                 const data = await response.json();
                 const current = data.current || {};
                 const code = Number(current.weather_code);
-                let weather = weatherMap[code] || ['🌤️', 'Cuaca Bandung'];
+                let weather = weatherMap[code] || ['🌤️', 'Cuaca Kab. Bandung'];
                 if (code === 0 && Number(current.is_day) === 0) weather = ['🌙', 'Cerah malam'];
                 iconEl.textContent = weather[0];
-                iconEl.title = `Cuaca Bandung: ${weather[1]}`;
-                iconEl.setAttribute('aria-label', `Cuaca Bandung: ${weather[1]}`);
+                iconEl.title = `Cuaca Kabupaten Bandung: ${weather[1]}`;
+                iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${weather[1]}`);
                 if (descEl) descEl.textContent = weather[1];
                 if (tempEl && Number.isFinite(Number(current.temperature_2m))) {
                     tempEl.textContent = `${Math.round(Number(current.temperature_2m))}°C`;
-                    tempEl.title = `Suhu saat ini di Bandung: ${current.temperature_2m}°C`;
+                    tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`;
                 }
             } catch (error) {
                 iconEl.textContent = '🌤️';
-                iconEl.title = 'Cuaca Bandung belum dapat dimuat';
-                iconEl.setAttribute('aria-label', 'Cuaca Bandung belum dapat dimuat');
+                iconEl.title = 'Cuaca Kabupaten Bandung belum dapat dimuat';
+                iconEl.setAttribute('aria-label', 'Cuaca Kabupaten Bandung belum dapat dimuat');
                 if (descEl) descEl.textContent = 'Cuaca tidak tersedia';
                 if (tempEl) tempEl.textContent = '';
             }
