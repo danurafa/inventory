@@ -1345,18 +1345,26 @@
             const descEl = document.getElementById('inventory-weather-desc');
             if (!iconEl) return;
 
+            // Nama ikon memakai slug Lucide (data-lucide) supaya konsisten dengan
+            // ikon lain dan warnanya mengikuti tema. Kunci `izzle` yang lama
+            // dibuang; kode 95/96/99 tetap memakai ikon petir.
             const weatherMap = {
-                0: ['☀️', 'Cerah'], 1: ['🌤️', 'Cerah berawan'], 2: ['⛅', 'Berawan sebagian'],
-                3: ['☁️', 'Mendung'], 45: ['🌫️', 'Berkabut'], 48: ['🌫️', 'Kabut tebal'],
-                51: ['🌦️', 'Gerimis ringan'], 53: ['🌦️', 'Gerimis'], 55: ['🌧️', 'Gerimis lebat'],
-                56: ['🌧️', 'Gerimis beku'], 57: ['🌧️', 'Gerimis beku lebat'],
-                61: ['🌦️', 'Hujan ringan'], 63: ['🌧️', 'Hujan sedang'], 65: ['🌧️', 'Hujan lebat'],
-                66: ['🌧️', 'Hujan beku'], 67: ['🌧️', 'Hujan beku lebat'],
-                71: ['🌨️', 'Salju ringan'], 73: ['🌨️', 'Salju'], 75: ['❄️', 'Salju lebat'],
-                77: ['🌨️', 'Butiran salju'], 80: ['🌦️', 'Hujan lokal'], 81: ['🌧️', 'Hujan lokal sedang'],
-                82: ['🌧️', 'Hujan lokal lebat'], 85: ['🌨️', 'Hujan salju lokal'], 86: ['🌨️', 'Hujan salju lebat'],
-                izzle: ['⛈️', 'Badai petir'], 95: ['⛈️', 'Badai petir'], 96: ['⛈️', 'Petir dan hujan es'],
-                99: ['⛈️', 'Badai petir kuat']
+                0: ['sun', 'Cerah'], 1: ['cloud-sun', 'Cerah berawan'], 2: ['cloud-sun', 'Berawan sebagian'],
+                3: ['cloud', 'Mendung'], 45: ['cloud-fog', 'Berkabut'], 48: ['cloud-fog', 'Kabut tebal'],
+                51: ['cloud-drizzle', 'Gerimis ringan'], 53: ['cloud-drizzle', 'Gerimis'], 55: ['cloud-rain', 'Gerimis lebat'],
+                56: ['cloud-drizzle', 'Gerimis beku'], 57: ['cloud-rain', 'Gerimis beku lebat'],
+                61: ['cloud-drizzle', 'Hujan ringan'], 63: ['cloud-rain', 'Hujan sedang'], 65: ['cloud-rain', 'Hujan lebat'],
+                66: ['cloud-rain', 'Hujan beku'], 67: ['cloud-rain', 'Hujan beku lebat'],
+                71: ['cloud-snow', 'Salju ringan'], 73: ['cloud-snow', 'Salju'], 75: ['snowflake', 'Salju lebat'],
+                77: ['cloud-snow', 'Butiran salju'], 80: ['cloud-sun-rain', 'Hujan lokal'], 81: ['cloud-rain', 'Hujan lokal sedang'],
+                82: ['cloud-rain', 'Hujan lokal lebat'], 85: ['cloud-snow', 'Hujan salju lokal'], 86: ['cloud-snow', 'Hujan salju lebat'],
+                95: ['cloud-lightning', 'Badai petir'], 96: ['cloud-lightning', 'Petir dan hujan es'],
+                99: ['cloud-lightning', 'Badai petir kuat']
+            };
+            const nightWeatherIcon = { 0: 'moon', 1: 'cloud-moon', 2: 'cloud-moon' };
+            const setWeatherIcon = (name) => {
+                iconEl.innerHTML = `<i data-lucide="${name}" class="w-6 h-6 shrink-0" aria-hidden="true"></i>`;
+                if (window.lucide?.createIcons) window.lucide.createIcons({ attrs: { 'stroke-width': 2.2 } });
             };
 
             try {
@@ -1366,9 +1374,10 @@
                 const data = await response.json();
                 const current = data.current || {};
                 const code = Number(current.weather_code);
-                let weather = weatherMap[code] || ['🌤️', 'Cuaca Kab. Bandung'];
-                if (code === 0 && Number(current.is_day) === 0) weather = ['🌙', 'Cerah malam'];
-                iconEl.textContent = weather[0];
+                const isNight = Number(current.is_day) === 0;
+                let weather = weatherMap[code] || ['cloud', 'Cuaca Kab. Bandung'];
+                if (code === 0 && isNight) weather = ['moon', 'Cerah malam'];
+                setWeatherIcon(isNight ? (nightWeatherIcon[code] || weather[0]) : weather[0]);
                 iconEl.title = `Cuaca Kabupaten Bandung: ${weather[1]}`;
                 iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${weather[1]}`);
                 if (descEl) descEl.textContent = weather[1];
@@ -1377,7 +1386,7 @@
                     tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`;
                 }
             } catch (error) {
-                iconEl.textContent = '🌤️';
+                setWeatherIcon('cloud-off');
                 iconEl.title = 'Cuaca Kabupaten Bandung belum dapat dimuat';
                 iconEl.setAttribute('aria-label', 'Cuaca Kabupaten Bandung belum dapat dimuat');
                 if (descEl) descEl.textContent = 'Cuaca tidak tersedia';
