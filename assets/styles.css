@@ -20927,6 +20927,39 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   }
 }
 
+/* TEMP UI5: dimensi mobile mengikuti UI 2 (Crystal).
+   Greeting jadi flow biasa (flex 1), padding konten 18/14 lalu 14/10,
+   toolbar tetap 112x40 dengan tombol 34x32 seperti UI 2. */
+@media (max-width: 767px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #v156-mobile-greeting {
+    display: flex !important;
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-top-header #v156-mobile-greeting-text {
+    font-size: 11px !important;
+    font-weight: 750 !important;
+  }
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
+    padding: 18px 14px !important;
+  }
+}
+@media (max-width: 640px) {
+  html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content {
+    padding: 14px 10px !important;
+  }
+}
+
 /* >>> TEMP UI5 hover/bounce: matikan pulse merah, hover Color Pop (revertible) */
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content button:not(:disabled):hover,
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-main-content button:not(:disabled):hover *,
