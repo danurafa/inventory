@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `8137687`
+HEAD `0660fb8`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui6-focus-ring-brass-strong-20261201
-assets/app.js?v=ui6-focus-ring-brass-strong-20261201
+assets/styles.css?v=ui6-dashboard-title-gold-20261201
+assets/app.js?v=ui6-dashboard-title-gold-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+0660fb8  style: ubah judul Dashboard Realtime jadi emas di UI 6
 8137687  style: pertegas ring fokus brass UI 6
 a8c88b5  style: ganti outline focus-within kartu UI 6 ke brass
 aa78112  fix: hilangkan border blink sisa di kolom stok Master Barang
