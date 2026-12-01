@@ -19294,6 +19294,12 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     background: transparent !important; border: 1px solid var(--ink-line-strong) !important; color: var(--ink-text) !important;
     border-radius: 6px !important; box-shadow: none !important;
   }
+  & .movement-range-btn.is-active, & [data-movement-range].is-active, & .movement-range button.is-active {
+    background: var(--ink-brass) !important;
+    border-color: var(--ink-brass) !important;
+    color: var(--ink-brass-ink) !important;
+    -webkit-text-fill-color: var(--ink-brass-ink) !important;
+  }
   & .movement-slide-dot { background: var(--ink-line-strong) !important; border: 0 !important; box-shadow: none !important; }
   & .movement-slide-dot.is-active { background: var(--ink-brass) !important; }
   & .movement-topsku-panel { background: transparent !important; border: 1px solid var(--ink-line) !important; border-radius: 8px !important; box-shadow: none !important; }
