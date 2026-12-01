@@ -5854,6 +5854,43 @@ input,button,select,textarea{font:inherit}
         box-sizing: border-box !important;
         font-size: 16px !important;
     }
+
+    /* Input tanggal disamakan dengan input teks di HP.
+       iOS Safari merender input[type=date] sebagai kontrol native (inline-flex)
+       sehingga width:100% diabaikan dan lebar/tingginya beda dari input lain.
+       appearance:none membuatnya ikut box model biasa; picker tanggal native
+       tetap terbuka saat field diketuk. Bagian shadow DOM date input ikut
+       dinormalisasi supaya tinggi kotaknya sama di iOS/Android. */
+    #inventory-main-content input[type="date"],
+    #inventory-main-content input[type="datetime-local"],
+    #inventory-main-content input[type="month"],
+    #inventory-main-content input[type="time"],
+    #inventory-main-content input[type="week"] {
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    #inventory-main-content input[type="date"]::-webkit-date-and-time-value,
+    #inventory-main-content input[type="datetime-local"]::-webkit-date-and-time-value,
+    #inventory-main-content input[type="month"]::-webkit-date-and-time-value,
+    #inventory-main-content input[type="time"]::-webkit-date-and-time-value,
+    #inventory-main-content input[type="week"]::-webkit-date-and-time-value {
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+    }
+    #inventory-main-content input[type="date"]::-webkit-datetime-edit,
+    #inventory-main-content input[type="datetime-local"]::-webkit-datetime-edit,
+    #inventory-main-content input[type="month"]::-webkit-datetime-edit,
+    #inventory-main-content input[type="time"]::-webkit-datetime-edit,
+    #inventory-main-content input[type="week"]::-webkit-datetime-edit {
+        display: block;
+        padding: 0;
+    }
     #inventory-main-content button,
     #inventory-main-content [role="button"] {
         min-height: 38px;
