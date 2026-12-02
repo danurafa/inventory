@@ -1322,14 +1322,6 @@
             return 'moon-star';
         };
 
-        // Judul halaman di header (dipakai tampilan UI 3): mengikuti nama menu sidebar yang aktif.
-        window.updateHeaderPageTitle = function(tabId) {
-            const el = document.getElementById('header-page-title');
-            if (!el) return;
-            const label = document.getElementById(`nav-${tabId}`)?.getAttribute('title');
-            if (label) el.textContent = label;
-        };
-
         // Sapaan header otomatis mengikuti waktu lokal dan nama pengguna yang login.
         window.updateHeaderGreeting = function() {
             const title = document.getElementById('inventory-greeting-title');
@@ -1608,7 +1600,6 @@
                 users: window.renderUserTable
             };
             renderers[tabId]?.();
-            window.updateHeaderPageTitle?.(tabId);
             lucide.createIcons();
         };
 
