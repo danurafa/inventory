@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `0e9e073`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `07bfc1e`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `0e9e073`
-- `index.html` → `assets/app.js?v=weather-svg-anim-20261201`
-- `index.html` → `assets/styles.css?v=weather-svg-anim-20261201`
+HEAD `07bfc1e`
+- `index.html` → `assets/app.js?v=header-ui3-20261202`
+- `index.html` → `assets/styles.css?v=header-ui3-20261202`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `07bfc1e` — style: header desktop UI 3 dengan judul halaman dinamis
 - `0e9e073` — fix: rapikan ikon cuaca desktop (SVG animatif + font emoji)
 - `0f8b762` — fix: ganti ikon cuaca desktop ke Lucide yang mengikuti tema
 - `b0463ff` — fix: samakan lebar input tanggal dengan input lain di mobile
