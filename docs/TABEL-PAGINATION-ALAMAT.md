@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `07bfc1e`
+HEAD `4e2f302`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=header-ui3-20261202
-assets/app.js?v=header-ui3-20261202
+assets/styles.css?v=weather-svg-anim-20261201
+assets/app.js?v=weather-svg-anim-20261201
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+4e2f302  revert: header desktop UI 3 kembali ke sebelum perubahan
 07bfc1e  style: header desktop UI 3 dengan judul halaman dinamis
 0e9e073  fix: rapikan ikon cuaca desktop (SVG animatif + font emoji)
 0f8b762  fix: ganti ikon cuaca desktop ke Lucide yang mengikuti tema
