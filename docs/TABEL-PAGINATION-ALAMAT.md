@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `7531a76`
+HEAD `48c0c33`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-chart-font-20261203
-assets/app.js?v=ui3-chart-font-20261203
+assets/styles.css?v=ui3-hero-abstrak-20261203
+assets/app.js?v=ui3-hero-abstrak-20261203
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+48c0c33  style: tambah latar abstrak hero dashboard UI 3
 7531a76  style: perbaiki warna font grafik batang UI 3
 d082640  style: terangkan header dan total popup simpan UI 3
 4e8f48e  fix: hindari promise OAuth lintas request yang bikin Worker 500
