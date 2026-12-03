@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-03 (HEAD app `d082640`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-03 (HEAD app `7531a76`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `d082640`
-- `index.html` → `assets/app.js?v=ui3-popup-simpan-20261203`
-- `index.html` → `assets/styles.css?v=ui3-popup-simpan-20261203`
+HEAD `7531a76`
+- `index.html` → `assets/app.js?v=ui3-chart-font-20261203`
+- `index.html` → `assets/styles.css?v=ui3-chart-font-20261203`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `7531a76` — style: perbaiki warna font grafik batang UI 3
 - `d082640` — style: terangkan header dan total popup simpan UI 3
 - `4e8f48e` — fix: hindari promise OAuth lintas request yang bikin Worker 500
 - `b3cccde` — style: jadikan desain Pelabuhan sebagai tampilan UI 3 tunggal

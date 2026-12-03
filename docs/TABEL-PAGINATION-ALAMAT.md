@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `d082640`
+HEAD `7531a76`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-popup-simpan-20261203
-assets/app.js?v=ui3-popup-simpan-20261203
+assets/styles.css?v=ui3-chart-font-20261203
+assets/app.js?v=ui3-chart-font-20261203
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+7531a76  style: perbaiki warna font grafik batang UI 3
 d082640  style: terangkan header dan total popup simpan UI 3
 4e8f48e  fix: hindari promise OAuth lintas request yang bikin Worker 500
 b3cccde  style: jadikan desain Pelabuhan sebagai tampilan UI 3 tunggal
