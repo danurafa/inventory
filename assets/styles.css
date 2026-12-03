@@ -21833,6 +21833,41 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #tab-dashboard > #dashboard-hero { background: #12343b !important; border: 0 !important; border-radius: 10px !important; }
   & #tab-dashboard > #dashboard-hero :is(h1, h2, h3, p, span, div) { color: #e8f3f2 !important; -webkit-text-fill-color: #e8f3f2 !important; }
   & #tab-dashboard > #dashboard-hero h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; font-family: var(--sf-display) !important; }
+  /* >>> UI 3 PELABUHAN — HERO: latar abstrak (peta pelabuhan) */
+  & #tab-dashboard > #dashboard-hero {
+    position: relative !important;
+    isolation: isolate;
+    background:
+      radial-gradient(95% 150% at 88% -8%, rgba(24,112,103,.62) 0%, rgba(18,52,59,0) 58%),
+      radial-gradient(75% 130% at 4% 108%, rgba(15,107,99,.34) 0%, rgba(18,52,59,0) 62%),
+      linear-gradient(116deg, #0c282e 0%, #12343b 54%, #0b2a30 100%) !important;
+    border: 1px solid rgba(140,206,196,.20) !important;
+    box-shadow: inset 0 1px 0 rgba(232,243,242,.10), 0 18px 40px rgba(8,34,38,.18) !important;
+  }
+  & #tab-dashboard > #dashboard-hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      repeating-radial-gradient(circle at 86% 18%, rgba(126,214,201,.22) 0 1px, rgba(126,214,201,0) 1px 34px),
+      repeating-linear-gradient(0deg, rgba(232,243,242,.04) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(90deg, rgba(232,243,242,.04) 0 1px, transparent 1px 54px);
+    -webkit-mask-image: radial-gradient(125% 135% at 84% 16%, #000 0%, rgba(0,0,0,.6) 40%, transparent 76%);
+    mask-image: radial-gradient(125% 135% at 84% 16%, #000 0%, rgba(0,0,0,.6) 40%, transparent 76%);
+    opacity: .9;
+  }
+  & #tab-dashboard > #dashboard-hero::after {
+    content: ""; position: absolute; z-index: 0; right: -86px; bottom: -168px; width: 340px; height: 340px;
+    border-radius: 50%; pointer-events: none; transform: rotate(-14deg);
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 57%, rgba(217,164,65,.30) 57.4% 58.2%, transparent 58.6% 71%, rgba(126,214,201,.16) 71.4% 72.2%, transparent 72.6%);
+    border: 1px solid rgba(126,214,201,.12);
+  }
+  & #tab-dashboard > #dashboard-hero > .relative { position: relative; z-index: 2; }
+  & #tab-dashboard > #dashboard-hero p.uppercase {
+    color: #d9b26a !important;
+    -webkit-text-fill-color: #d9b26a !important;
+    letter-spacing: .2em !important;
+  }
+  /* <<< UI 3 PELABUHAN — HERO: latar abstrak */
 
   /* ===== POP-UP: mengikuti identitas Pelabuhan (teal, amber, Bricolage) ===== */
   & .appearance-overlay, & [id$="-modal"].fixed, & #inventory-print-options { background: rgba(10,38,43,.66) !important; }
