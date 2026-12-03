@@ -21896,6 +21896,50 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
     color: #1f6a92 !important;
     -webkit-text-fill-color: #1f6a92 !important;
   }
+  /* >>> UI 3 PELABUHAN — GRAFIK BATANG: kontras font */
+  & #tab-dashboard .movement-topsku-panel { color: var(--sf-ink) !important; }
+  & #tab-dashboard .movement-topsku-heading h4,
+  & #tab-dashboard .movement-topsku-value {
+    color: var(--sf-ink) !important;
+    -webkit-text-fill-color: var(--sf-ink) !important;
+  }
+  & #tab-dashboard .movement-topsku-heading p,
+  & #tab-dashboard .movement-topsku-name {
+    color: var(--sf-mu) !important;
+    -webkit-text-fill-color: var(--sf-mu) !important;
+  }
+  & #tab-dashboard .movement-topsku-track { background: rgba(16,32,31,.08) !important; }
+  & #tab-dashboard .movement-topsku-tag {
+    color: var(--sf-forest) !important;
+    -webkit-text-fill-color: var(--sf-forest) !important;
+    background: var(--sf-forest-soft) !important;
+    border-color: rgba(15,107,99,.35) !important;
+  }
+  & #tab-dashboard .movement-topsku-out .movement-topsku-tag {
+    color: #8a5a0c !important;
+    -webkit-text-fill-color: #8a5a0c !important;
+    background: #fdf1dc !important;
+    border-color: rgba(217,119,6,.5) !important;
+  }
+  & #tab-dashboard .movement-chart-empty,
+  & #tab-dashboard .movement-premium-legend,
+  & #tab-dashboard .movement-premium-legend span,
+  & #tab-dashboard #movement-slide-count {
+    color: var(--sf-mu) !important;
+    -webkit-text-fill-color: var(--sf-mu) !important;
+  }
+  & #tab-dashboard #movement-trend-card .movement-trend-chart svg text.movement-axis-value,
+  & #tab-dashboard #movement-trend-card .movement-trend-chart svg text.movement-axis-date {
+    fill: var(--sf-faint) !important;
+    color: var(--sf-faint) !important;
+    opacity: 1 !important;
+  }
+  & #tab-dashboard .movement-slide-arrow {
+    color: var(--sf-forest) !important;
+    background: #fff !important;
+    border-color: var(--sf-line-2) !important;
+  }
+  /* <<< UI 3 PELABUHAN — GRAFIK BATANG */
   & #confirm-modal #confirm-details {
     background: #f2f5f4 !important;
     border-color: var(--sf-line-2) !important;
