@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `9b18d28`
+HEAD `b3cccde`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-variants-20261203
-assets/app.js?v=ui3-variants-20261203
+assets/styles.css?v=ui3-pelabuhan-20261203
+assets/app.js?v=ui3-pelabuhan-20261203
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+b3cccde  style: jadikan desain Pelabuhan sebagai tampilan UI 3 tunggal
 9b18d28  style: tambah varian tampilan UI 3 (sage, kertas, tower, pelabuhan)
 50cd4ad  revert: UI 3 Soft Neutral v2 kembali ke versi sebelumnya
 1639914  style: UI 3 Soft Neutral v2 lembar kerja gudang
