@@ -21851,6 +21851,65 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #detail-save-yes, & #print-continue, & #sj-password-modal button:last-child, & #confirm-modal button:last-child, & #auto-logout-modal button:last-child { background: #0f6b63 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; border-radius: 6px !important; }
   & #detail-save-yes:hover, & #print-continue:hover { background: #0b524c !important; }
   & #detail-save-back, & #print-cancel { background: #fff !important; color: #10201f !important; -webkit-text-fill-color: #10201f !important; border: 1px solid #b9c7c6 !important; border-radius: 6px !important; }
+  /* >>> UI 3 PELABUHAN — POPUP SIMPAN: header & total terang */
+  & #detail-save-modal > .app-card > div:first-child {
+    background: #f7faf9 !important;
+    border-bottom: 1px solid #b9c7c6 !important;
+  }
+  & #detail-save-content [class*="bg-sky-"] {
+    background: #e8f2f8 !important;
+    border-color: #b9d3e2 !important;
+    color: #1f6a92 !important;
+    -webkit-text-fill-color: #1f6a92 !important;
+  }
+  & #detail-save-content [class*="bg-sky-"] * {
+    color: #1f6a92 !important;
+    -webkit-text-fill-color: #1f6a92 !important;
+  }
+  & #detail-save-content [class*="bg-emerald-"] {
+    background: #e6f3ec !important;
+    border-color: #b9d8c8 !important;
+    color: #1f7a4d !important;
+    -webkit-text-fill-color: #1f7a4d !important;
+  }
+  & #detail-save-content [class*="bg-emerald-"] * {
+    color: #1f7a4d !important;
+    -webkit-text-fill-color: #1f7a4d !important;
+  }
+  & #detail-save-content [class*="bg-amber-"] {
+    background: #fdf1dc !important;
+    border-color: rgba(217,119,6,.5) !important;
+    color: #8a5a0c !important;
+    -webkit-text-fill-color: #8a5a0c !important;
+  }
+  & #detail-save-content [class*="bg-amber-"] * {
+    color: #8a5a0c !important;
+    -webkit-text-fill-color: #8a5a0c !important;
+  }
+  & #detail-save-content [class*="bg-blue-"] {
+    background: #e8f2f8 !important;
+    border-color: #b9d3e2 !important;
+    color: #1f6a92 !important;
+    -webkit-text-fill-color: #1f6a92 !important;
+  }
+  & #detail-save-content [class*="bg-blue-"] * {
+    color: #1f6a92 !important;
+    -webkit-text-fill-color: #1f6a92 !important;
+  }
+  & #confirm-modal #confirm-details {
+    background: #f2f5f4 !important;
+    border-color: var(--sf-line-2) !important;
+    color: var(--sf-mu) !important;
+  }
+  & #confirm-modal #confirm-details :is(.text-gray-100, .text-gray-200, .font-semibold) {
+    color: var(--sf-ink) !important;
+    -webkit-text-fill-color: var(--sf-ink) !important;
+  }
+  & #confirm-modal #confirm-details :is(.text-gray-300, .text-gray-400, .text-gray-500) {
+    color: var(--sf-mu) !important;
+    -webkit-text-fill-color: var(--sf-mu) !important;
+  }
+  /* <<< UI 3 PELABUHAN — POPUP SIMPAN */
   /* pilihan di dialog cetak */
   & #inventory-print-options > div > label:hover, & #inventory-print-options > div > label:has(input:checked) { background: #d9ece9 !important; border-color: #0f6b63 !important; }
   & #inventory-print-options input[type="radio"] { accent-color: #0f6b63; }
