@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `1639914`
+HEAD `50cd4ad`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-sheet-20261203
-assets/app.js?v=ui3-sheet-20261203
+assets/styles.css?v=ui3-redesign-20261203
+assets/app.js?v=ui3-redesign-20261203
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+50cd4ad  revert: UI 3 Soft Neutral v2 kembali ke versi sebelumnya
 1639914  style: UI 3 Soft Neutral v2 lembar kerja gudang
 b899c7c  style: desain ulang UI 3 Soft Neutral dan header baru
 4e2f302  revert: header desktop UI 3 kembali ke sebelum perubahan
