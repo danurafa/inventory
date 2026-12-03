@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `b3cccde`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-03 (HEAD app `4e8f48e`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,7 +348,7 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `b3cccde`
+HEAD `4e8f48e`
 - `index.html` → `assets/app.js?v=ui3-pelabuhan-20261203`
 - `index.html` → `assets/styles.css?v=ui3-pelabuhan-20261203`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
@@ -357,6 +357,7 @@ HEAD `b3cccde`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `4e8f48e` — fix: hindari promise OAuth lintas request yang bikin Worker 500
 - `b3cccde` — style: jadikan desain Pelabuhan sebagai tampilan UI 3 tunggal
 - `9b18d28` — style: tambah varian tampilan UI 3 (sage, kertas, tower, pelabuhan)
 - `50cd4ad` — revert: UI 3 Soft Neutral v2 kembali ke versi sebelumnya
@@ -552,6 +553,7 @@ dan isi Console especially response `/api/sj/audit`.
   Secret Worker disimpan via `wrangler secret put` di Cloudflare (`FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`, `SETUP_SECRET`); jangan commit nilai secret. `.wrangler/` adalah cache lokal, jangan di-commit.
   Patch hardening timeout/OAuth/paralel di `assets/worker/worker.js` sudah di-deploy live (version ID `bd0bff2f-d6cb-4681-9128-98005ca7277e`, 2026-11-27).
   Worker di-deploy ulang 2026-12-01: version ID `f88fc99d-1f16-4065-b35b-070a39449849`; guard reset Super Admin (`33f2610`) sekarang aktif di live.
+  Deploy 2026-12-03: version ID `2c618e6a-2c15-4204-998d-ab3583818b9f`; memperbaiki 500 "Kesalahan server" akibat promise OAuth lintas request (`pendingGoogleToken`) yang tidak bisa settle setelah request pembuatnya selesai. Sekarang token di-refresh di dalam request berjalan dan hanya nilai token yang di-cache.
 - Frontend di-deploy otomatis lewat **GitHub Pages** (`https://danurafa.github.io/inventory/`).
   Setiap perubahan `app.js`/`styles.css` wajib mengganti `?v=` di `index.html` + **hard refresh**.
   Halaman GitHub Pages memakai HTTPS, jadi status login yang muncul adalah `secure`, bukan `insecure`.

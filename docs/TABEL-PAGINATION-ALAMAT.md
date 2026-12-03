@@ -278,7 +278,7 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `b3cccde`
+HEAD `4e8f48e`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
@@ -289,6 +289,7 @@ assets/app.js?v=ui3-pelabuhan-20261203
 Commit terkait (terbaru di atas):
 
 ```
+4e8f48e  fix: hindari promise OAuth lintas request yang bikin Worker 500
 b3cccde  style: jadikan desain Pelabuhan sebagai tampilan UI 3 tunggal
 9b18d28  style: tambah varian tampilan UI 3 (sage, kertas, tower, pelabuhan)
 50cd4ad  revert: UI 3 Soft Neutral v2 kembali ke versi sebelumnya
