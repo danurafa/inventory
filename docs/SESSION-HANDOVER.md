@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `50cd4ad`, worker live `f88fc99d`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-01 (HEAD app `9b18d28`, worker live `f88fc99d`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `50cd4ad`
-- `index.html` → `assets/app.js?v=ui3-redesign-20261203`
-- `index.html` → `assets/styles.css?v=ui3-redesign-20261203`
+HEAD `9b18d28`
+- `index.html` → `assets/app.js?v=ui3-variants-20261203`
+- `index.html` → `assets/styles.css?v=ui3-variants-20261203`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `9b18d28` — style: tambah varian tampilan UI 3 (sage, kertas, tower, pelabuhan)
 - `50cd4ad` — revert: UI 3 Soft Neutral v2 kembali ke versi sebelumnya
 - `1639914` — style: UI 3 Soft Neutral v2 lembar kerja gudang
 - `b899c7c` — style: desain ulang UI 3 Soft Neutral dan header baru
