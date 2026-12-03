@@ -39,7 +39,6 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = FIRESTORE_TIMEOUT
 }
 
 let cachedGoogleToken = null;
-let pendingGoogleToken = null;
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -166,20 +165,14 @@ async function googleAccessToken(env) {
     return cachedGoogleToken.token;
   }
 
-  // Beberapa endpoint dipanggil paralel; cukup satu refresh OAuth yang
-  // dipakai bersama supaya tidak ada request token bertumpuk.
-  if (!pendingGoogleToken) {
-    pendingGoogleToken = refreshGoogleToken(env)
-      .then((result) => {
-        cachedGoogleToken = result;
-        return result.token;
-      })
-      .finally(() => {
-        pendingGoogleToken = null;
-      });
-  }
-
-  return pendingGoogleToken;
+  // Jangan simpan promise refresh OAuth di variabel module. Promise yang
+  // dibuat oleh request yang sudah selesai tidak bisa settle di request lain
+  // (handle_cross_request_promise_resolution), sehingga request berikutnya
+  // ikut menunggu promise mati dan berakhir 500 "Kesalahan server."
+  // Cukup cache token hasilnya; kalau belum ada, refresh di dalam request ini.
+  const result = await refreshGoogleToken(env);
+  cachedGoogleToken = result;
+  return result.token;
 }
 
 async function refreshGoogleToken(env) {
