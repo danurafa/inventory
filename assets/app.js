@@ -1351,6 +1351,7 @@
             const iconEl = document.getElementById('inventory-weather-icon');
             const tempEl = document.getElementById('inventory-weather-temp');
             const descEl = document.getElementById('inventory-weather-desc');
+            const widgetEl = document.getElementById('inventory-weather-widget');
             if (!iconEl) return;
 
             // Emoji cuaca dipilih yang paling konsisten di iOS/Android/Windows
@@ -1409,9 +1410,14 @@
                 const isNight = Number(current.is_day) === 0;
                 let weather = weatherMap[code] || ['🌤️', 'Cuaca Kab. Bandung'];
                 if (code === 0 && isNight) weather = ['🌙', 'Cerah malam'];
-                iconEl.innerHTML = wxIcons[wxKey(code, isNight)];
+                const currentWx = wxKey(code, isNight);
+                iconEl.innerHTML = wxIcons[currentWx];
                 iconEl.title = `Cuaca Kabupaten Bandung: ${weather[1]}`;
                 iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${weather[1]}`);
+                if (widgetEl) {
+                    widgetEl.dataset.wx = currentWx;
+                    widgetEl.title = `Rancaekek, Kabupaten Bandung: ${weather[1]}`;
+                }
                 if (descEl) descEl.textContent = weather[1];
                 if (tempEl && Number.isFinite(Number(current.temperature_2m))) {
                     tempEl.textContent = `${Math.round(Number(current.temperature_2m))}°C`;
@@ -1421,6 +1427,7 @@
                 iconEl.innerHTML = wxIcons.error;
                 iconEl.title = 'Cuaca Kabupaten Bandung belum dapat dimuat';
                 iconEl.setAttribute('aria-label', 'Cuaca Kabupaten Bandung belum dapat dimuat');
+                if (widgetEl) widgetEl.dataset.wx = 'error';
                 if (descEl) descEl.textContent = 'Cuaca tidak tersedia';
                 if (tempEl) tempEl.textContent = '';
             }

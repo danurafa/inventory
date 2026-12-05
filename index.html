@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui3-hero-abstrak-20261203">
+    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui3-weather-ios-20261205">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,9 +67,16 @@
                     <span id="header-page-title" class="header-page-title" aria-live="polite">Dashboard Realtime</span>
                     <h1 id="inventory-greeting-title" class="font-bold text-base md:text-lg tracking-wide flex items-center gap-2 text-gray-100 whitespace-nowrap">
                         <span id="inventory-greeting-text">Selamat Datang!</span>
-                        <span id="inventory-weather-icon" class="inline-flex items-center justify-center text-2xl leading-none shrink-0" title="Memuat cuaca Kabupaten Bandung" aria-label="Cuaca Kabupaten Bandung">🌤️</span>
-                        <span id="inventory-weather-desc" class="text-xs font-medium opacity-85 whitespace-nowrap">Memuat cuaca...</span>
-                        <span id="inventory-weather-temp" class="text-xs font-semibold opacity-80 whitespace-nowrap"></span>
+                        <span id="inventory-weather-widget" class="inventory-weather-widget" role="group" aria-label="Cuaca Rancaekek, Kabupaten Bandung" data-wx="sebagian">
+                            <span id="inventory-weather-icon" class="inline-flex items-center justify-center text-2xl leading-none shrink-0" title="Memuat cuaca Kabupaten Bandung" aria-label="Cuaca Kabupaten Bandung">🌤️</span>
+                            <span class="inventory-weather-copy">
+                                <span id="inventory-weather-location" class="inventory-weather-location">Rancaekek</span>
+                                <span class="inventory-weather-line">
+                                    <span id="inventory-weather-desc" class="text-xs font-medium opacity-85 whitespace-nowrap">Memuat cuaca...</span>
+                                    <span id="inventory-weather-temp" class="text-xs font-semibold opacity-80 whitespace-nowrap"></span>
+                                </span>
+                            </span>
+                        </span>
                     </h1>
                     <div class="flex items-center gap-2 min-w-0">
                         <p class="header-motivation-ticker" role="note">
@@ -1549,6 +1556,6 @@
 
 
 
-    <script src="assets/app.js?v=ui3-hero-abstrak-20261203"></script>
+    <script src="assets/app.js?v=ui3-weather-ios-20261205"></script>
 </body>
 </html>
