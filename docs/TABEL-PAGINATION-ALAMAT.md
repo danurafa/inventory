@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `d10a8c6`
+HEAD `3b87a75`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-batal-popup-20261207
-assets/app.js?v=ui3-batal-popup-20261207
+assets/styles.css?v=ui3-nobounce-20261207
+assets/app.js?v=ui3-nobounce-20261207
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+3b87a75  style: hilangkan bounce tombol dan hover toggle/pilihan tampilan UI 3
 d10a8c6  style: tombol Batal popup konfirmasi UI 3 jadi merah
 8d84364  reapply: kembalikan gaya tombol Batal edit merah UI 3
 9e009f6  revert: batalkan gaya tombol Batal edit merah UI 3
