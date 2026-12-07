@@ -21541,14 +21541,14 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
     box-shadow: 0 2px 5px rgba(15,107,99,.20) !important;
     transform: translateY(0) scale(.99) !important;
   }
-  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not([class*="bg-rose"]):not([class*="bg-sky"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-amber"]):not(.reset-form-batal):not(:disabled),
+  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not([class*="bg-rose"]):not([class*="bg-sky"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-amber"]):not(:disabled),
   & [id$="-modal"] button:not(.theme-accent-bg):not(.login-glass-submit):not([class*="bg-rose"]) {
     background: #fff !important; background-image: none !important; border: 1px solid var(--sf-line-2) !important;
     color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; border-radius: 6px !important; box-shadow: none !important;
     font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important;
     transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
-  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(.reset-form-batal):not(:disabled):hover {
+  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(:disabled):hover {
     background: #eef4f3 !important;
     border-color: #9fb2b0 !important;
     color: #0b524c !important;
@@ -21556,7 +21556,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
     box-shadow: 0 2px 6px rgba(16,32,31,.07) !important;
     transform: translateY(-1px) !important;
   }
-  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(.reset-form-batal):not(:disabled):active {
+  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(:disabled):active {
     background: #e4ecea !important;
     box-shadow: none !important;
     transform: translateY(0) scale(.99) !important;
@@ -21597,29 +21597,6 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
     outline: 2px solid var(--sf-forest) !important;
     outline-offset: 2px !important;
   }
-  /* >>> UI 3 PELABUHAN — TOMBOL BATAL MODE EDIT: merah solid seperti UI lain */
-  & #inventory-main-content button[data-reset-form].reset-form-batal,
-  & #inventory-main-content button[data-reset-form].reset-form-batal:not(:disabled) {
-    background: var(--sf-bad) !important;
-    background-image: none !important;
-    border: 1px solid #8f2f26 !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    box-shadow: 0 4px 12px rgba(179,55,43,.22) !important;
-    font-weight: 650 !important;
-  }
-  & #inventory-main-content button[data-reset-form].reset-form-batal:not(:disabled):hover {
-    background: #8f2f26 !important;
-    border-color: #7a261f !important;
-    box-shadow: 0 6px 16px rgba(179,55,43,.30) !important;
-    transform: translateY(-1px) !important;
-  }
-  & #inventory-main-content button[data-reset-form].reset-form-batal:not(:disabled):active {
-    background: #7a261f !important;
-    box-shadow: none !important;
-    transform: translateY(0) scale(.99) !important;
-  }
-  /* <<< UI 3 PELABUHAN — TOMBOL BATAL MODE EDIT */
 
   /* ---------- tabel: buku besar, garis ganda di bawah kepala kolom ---------- */
   & table { border-collapse: separate; border-spacing: 0; }
