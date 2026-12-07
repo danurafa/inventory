@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `38b0469`
+HEAD `35f1b26`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-hover-20261207
-assets/app.js?v=ui3-hover-20261207
+assets/styles.css?v=ui3-dropdown-20261207
+assets/app.js?v=ui3-dropdown-20261207
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+35f1b26  style: perbaiki kontras teks dropdown terpilih UI 3
 38b0469  style: perhalus hover tombol konten UI 3
 082c5a7  style: ubah cuaca header UI 3 jadi widget ala iOS
 48c0c33  style: tambah latar abstrak hero dashboard UI 3
