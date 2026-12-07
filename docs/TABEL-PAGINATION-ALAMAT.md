@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `ba9eb26`
+HEAD `9e009f6`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-batal-20261207
-assets/app.js?v=ui3-batal-20261207
+assets/styles.css?v=ui3-dropdown-value-20261207
+assets/app.js?v=ui3-dropdown-value-20261207
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+9e009f6  revert: batalkan gaya tombol Batal edit merah UI 3
 ba9eb26  style: tampilkan tombol Batal edit merah di UI 3
 bf3d38c  style: teks nilai dropdown terpilih UI 3 jadi gelap
 35f1b26  style: perbaiki kontras teks dropdown terpilih UI 3
