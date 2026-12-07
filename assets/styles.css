@@ -21486,18 +21486,40 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & .theme-accent-bg:not(.sidebar-btn),
   & #inventory-main-content [id^="tab-"] form button.theme-accent-bg {
     background: var(--sf-forest) !important; background-image: none !important; border: 0 !important; border-radius: 6px !important; box-shadow: none !important;
-    font-weight: 600 !important; font-size: 13.5px !important; letter-spacing: 0 !important; text-transform: none !important; transition: background-color .12s ease;
+    font-weight: 600 !important; font-size: 13.5px !important; letter-spacing: 0 !important; text-transform: none !important;
+    transition: background-color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
   & .theme-accent-bg:not(.sidebar-btn), & .theme-accent-bg:not(.sidebar-btn) * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-  & .theme-accent-bg:not(.sidebar-btn):hover { background: var(--sf-forest-h) !important; transform: none !important; }
-  & .theme-accent-bg:not(.sidebar-btn):active { transform: translateY(1px) !important; }
+  & .theme-accent-bg:not(.sidebar-btn):hover {
+    background: var(--sf-forest-h) !important;
+    box-shadow: 0 6px 14px rgba(15,107,99,.24) !important;
+    transform: translateY(-1px) !important;
+  }
+  & .theme-accent-bg:not(.sidebar-btn):active {
+    background: #0a4a44 !important;
+    box-shadow: 0 2px 5px rgba(15,107,99,.20) !important;
+    transform: translateY(0) scale(.99) !important;
+  }
   & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not([class*="bg-rose"]):not([class*="bg-sky"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-amber"]):not(:disabled),
   & [id$="-modal"] button:not(.theme-accent-bg):not(.login-glass-submit):not([class*="bg-rose"]) {
     background: #fff !important; background-image: none !important; border: 1px solid var(--sf-line-2) !important;
     color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; border-radius: 6px !important; box-shadow: none !important;
-    font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; transition: background-color .12s ease;
+    font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
-  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(:disabled):hover { background: var(--sf-forest-soft) !important; border-color: #8aa0a0 !important; transform: none !important; }
+  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(:disabled):hover {
+    background: #eef4f3 !important;
+    border-color: #9fb2b0 !important;
+    color: #0b524c !important;
+    -webkit-text-fill-color: #0b524c !important;
+    box-shadow: 0 2px 6px rgba(16,32,31,.07) !important;
+    transform: translateY(-1px) !important;
+  }
+  & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(:disabled):active {
+    background: #e4ecea !important;
+    box-shadow: none !important;
+    transform: translateY(0) scale(.99) !important;
+  }
   & #inventory-main-content [id^="tab-"] button:disabled, & #inventory-main-content button:disabled {
     background: transparent !important; border: 1px dashed var(--sf-line-2) !important; color: var(--sf-faint) !important; -webkit-text-fill-color: var(--sf-faint) !important;
     box-shadow: none !important; opacity: 1 !important; cursor: not-allowed;
@@ -21505,13 +21527,35 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #inventory-main-content [id^="tab-"] button[class*="bg-sky-500"], & #inventory-main-content [id^="tab-"] button[class*="bg-blue-500"] {
     background: #fff !important; border: 1px solid rgba(31,106,146,.5) !important; color: var(--sf-info) !important; -webkit-text-fill-color: var(--sf-info) !important;
     box-shadow: none !important; font-weight: 600 !important; font-size: 13px !important; white-space: nowrap; border-radius: 6px !important;
+    transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
   & #inventory-main-content [id^="tab-"] button[class*="bg-rose-500"] {
     background: #fff !important; border: 1px solid rgba(168,58,58,.5) !important; color: var(--sf-bad) !important; -webkit-text-fill-color: var(--sf-bad) !important;
     box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; border-radius: 6px !important;
+    transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
-  & #inventory-main-content [id^="tab-"] button[class*="bg-sky-500"]:hover { background: rgba(31,106,146,.08) !important; }
-  & #inventory-main-content [id^="tab-"] button[class*="bg-rose-500"]:hover { background: rgba(168,58,58,.08) !important; }
+  & #inventory-main-content [id^="tab-"] button[class*="bg-sky-500"]:hover {
+    background: #e8f2f8 !important;
+    border-color: #1f6a92 !important;
+    box-shadow: 0 3px 8px rgba(31,106,146,.16) !important;
+    transform: translateY(-1px) !important;
+  }
+  & #inventory-main-content [id^="tab-"] button[class*="bg-rose-500"]:hover {
+    background: #f7e7e7 !important;
+    border-color: #a83a3a !important;
+    box-shadow: 0 3px 8px rgba(168,58,58,.15) !important;
+    transform: translateY(-1px) !important;
+  }
+  & #inventory-main-content [id^="tab-"] button[class*="bg-sky-500"]:active,
+  & #inventory-main-content [id^="tab-"] button[class*="bg-rose-500"]:active {
+    box-shadow: none !important;
+    transform: translateY(0) scale(.99) !important;
+  }
+  & #inventory-main-content [id^="tab-"] button:not(:disabled):focus-visible,
+  & [id$="-modal"] button:not(:disabled):focus-visible {
+    outline: 2px solid var(--sf-forest) !important;
+    outline-offset: 2px !important;
+  }
 
   /* ---------- tabel: buku besar, garis ganda di bawah kepala kolom ---------- */
   & table { border-collapse: separate; border-spacing: 0; }
