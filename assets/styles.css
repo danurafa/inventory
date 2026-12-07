@@ -21475,6 +21475,34 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & .inventory-item-select-panel * { color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; }
   & .inventory-item-select-panel input { background: #f2f5f4 !important; }
   & .inventory-item-select-panel [role="option"]:hover, & .inventory-item-select-option:hover { background: var(--sf-forest-soft) !important; }
+  /* >>> UI 3 PELABUHAN — DROPDOWN TERPILIH: kontras teks */
+  & .inventory-item-select-option[aria-selected="true"],
+  & .inventory-item-select-panel [role="option"][aria-selected="true"] {
+    background: var(--sf-forest-soft) !important;
+    color: #0b524c !important;
+    -webkit-text-fill-color: #0b524c !important;
+    font-weight: 650 !important;
+    box-shadow: inset 3px 0 0 var(--sf-forest) !important;
+  }
+  & .inventory-item-select-option[aria-selected="true"]:hover,
+  & .inventory-item-select-panel [role="option"][aria-selected="true"]:hover {
+    background: #cfe6e2 !important;
+    color: #0b524c !important;
+    -webkit-text-fill-color: #0b524c !important;
+  }
+  & select option,
+  & select option:checked {
+    background-color: #fff !important;
+    color: var(--sf-ink) !important;
+    -webkit-text-fill-color: var(--sf-ink) !important;
+  }
+  & select option:checked {
+    background-color: var(--sf-forest-soft) !important;
+    color: #0b524c !important;
+    -webkit-text-fill-color: #0b524c !important;
+    font-weight: 650 !important;
+  }
+  /* <<< UI 3 PELABUHAN — DROPDOWN TERPILIH */
   & label.dashboard-search-field { background: var(--sf-field) !important; border: 1px solid var(--sf-line-2) !important; border-radius: 6px !important; box-shadow: none !important; }
   & label.dashboard-search-field:focus-within { border-color: var(--sf-forest) !important; box-shadow: 0 0 0 3px rgba(15,107,99,.2) !important; }
   & #inventory-main-content label.dashboard-search-field input#dashboard-global-search,
