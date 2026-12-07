@@ -21471,6 +21471,19 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
     color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; font-weight: 400 !important; font-size: 14px !important;
   }
   & .inventory-item-select-trigger:hover { border-color: #8aa0a0 !important; background: var(--sf-field) !important; transform: none !important; }
+  /* >>> UI 3 PELABUHAN — NILAI DROPDOWN TERPILIH: teks gelap */
+  & .inventory-item-select-trigger .inventory-item-select-value,
+  & .inventory-item-select-trigger:hover .inventory-item-select-value {
+    color: var(--sf-ink) !important;
+    -webkit-text-fill-color: var(--sf-ink) !important;
+    opacity: 1 !important;
+  }
+  & .inventory-item-select-trigger[aria-label^="-- Pilih"] .inventory-item-select-value,
+  & .inventory-item-select-trigger[aria-label^="-- Pilih"]:hover .inventory-item-select-value {
+    color: var(--sf-faint) !important;
+    -webkit-text-fill-color: var(--sf-faint) !important;
+  }
+  /* <<< UI 3 PELABUHAN — NILAI DROPDOWN TERPILIH */
   & .inventory-item-select-panel { background: #fff !important; border: 1px solid var(--sf-line-2) !important; border-top: 1px solid var(--sf-line-2) !important; border-radius: 8px !important; box-shadow: 0 14px 30px rgba(16,32,31,.18) !important; color: var(--sf-ink) !important; }
   & .inventory-item-select-panel * { color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; }
   & .inventory-item-select-panel input { background: #f2f5f4 !important; }
