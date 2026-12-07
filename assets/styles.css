@@ -21423,11 +21423,12 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #inventory-sidebar .sidebar-btn.theme-accent-bg svg, & #inventory-sidebar .sidebar-btn.active svg { color: #b6d4be !important; }
   & #inventory-sidebar > div:last-child, & #inventory-sidebar .border-t { background: transparent !important; border-color: var(--sf-line-2) !important; }
   & .sidebar-toggle-btn { background: var(--sf-sheet) !important; border: 1px solid var(--sf-line-2) !important; color: var(--sf-ink) !important; border-radius: 5px !important; box-shadow: none !important; width: 30px !important; height: 30px !important; }
-  & .sidebar-toggle-btn:hover { background: #fff !important; }
+  & .sidebar-toggle-btn:hover { background: #eef4f3 !important; border-color: #9fb2b0 !important; color: #0b524c !important; }
   & .appearance-open-btn { background: var(--sf-sheet) !important; border: 1px solid var(--sf-line-2) !important; border-radius: 5px !important; box-shadow: none !important; }
   & .appearance-open-btn, & .appearance-open-btn * { color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; }
   & .appearance-open-btn small { color: var(--sf-faint) !important; -webkit-text-fill-color: var(--sf-faint) !important; }
-  & .appearance-open-btn:hover { background: #fff !important; }
+  & .appearance-open-btn:hover { background: #eef4f3 !important; border-color: #9fb2b0 !important; }
+  & .appearance-open-btn:hover, & .appearance-open-btn:hover * { color: #0b524c !important; -webkit-text-fill-color: #0b524c !important; }
   & #reset-btn-wrapper button { background: transparent !important; background-image: none !important; border: 1px solid rgba(168,58,58,.45) !important; border-radius: 5px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 600 !important; }
   & #reset-btn-wrapper button, & #reset-btn-wrapper button * { color: var(--sf-bad) !important; -webkit-text-fill-color: var(--sf-bad) !important; }
   & #reset-btn-wrapper button:hover { background: rgba(168,58,58,.08) !important; }
@@ -21539,7 +21540,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & .theme-accent-bg:not(.sidebar-btn):active {
     background: #0a4a44 !important;
     box-shadow: 0 2px 5px rgba(15,107,99,.20) !important;
-    transform: translateY(0) scale(.99) !important;
+    transform: translateY(-1px) !important;
   }
   & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not([class*="bg-rose"]):not([class*="bg-sky"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-amber"]):not(.reset-form-batal):not(:disabled),
   & [id$="-modal"] button:not(.theme-accent-bg):not(.login-glass-submit):not([class*="bg-rose"]) {
@@ -21559,7 +21560,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #inventory-main-content [id^="tab-"] button:not(.theme-accent-bg):not(.sidebar-btn):not(.reset-form-batal):not(:disabled):active {
     background: #e4ecea !important;
     box-shadow: none !important;
-    transform: translateY(0) scale(.99) !important;
+    transform: translateY(-1px) !important;
   }
   & #inventory-main-content [id^="tab-"] button:disabled, & #inventory-main-content button:disabled {
     background: transparent !important; border: 1px dashed var(--sf-line-2) !important; color: var(--sf-faint) !important; -webkit-text-fill-color: var(--sf-faint) !important;
@@ -21590,7 +21591,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #inventory-main-content [id^="tab-"] button[class*="bg-sky-500"]:active,
   & #inventory-main-content [id^="tab-"] button[class*="bg-rose-500"]:active {
     box-shadow: none !important;
-    transform: translateY(0) scale(.99) !important;
+    transform: translateY(-1px) !important;
   }
   & #inventory-main-content [id^="tab-"] button:not(:disabled):focus-visible,
   & [id$="-modal"] button:not(:disabled):focus-visible {
@@ -21617,7 +21618,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #inventory-main-content button[data-reset-form].reset-form-batal:not(:disabled):active {
     background: #7a261f !important;
     box-shadow: none !important;
-    transform: translateY(0) scale(.99) !important;
+    transform: translateY(-1px) !important;
   }
   /* <<< UI 3 PELABUHAN — TOMBOL BATAL MODE EDIT */
   /* >>> UI 3 PELABUHAN — TOMBOL BATAL POPUP KONFIRMASI: merah solid */
@@ -21639,7 +21640,7 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & #confirm-modal #confirm-cancel-btn:not(:disabled):active {
     background: #7a261f !important;
     box-shadow: none !important;
-    transform: translateY(0) scale(.99) !important;
+    transform: translateY(-1px) !important;
   }
   /* <<< UI 3 PELABUHAN — TOMBOL BATAL POPUP KONFIRMASI */
 
@@ -21792,7 +21793,9 @@ html body.theme-glass.theme-light.theme-soft:not(#s1):not(#s2):not(#s3):not(#s4)
   & .appearance-dialog-header h2 { font-family: var(--sf-display) !important; font-weight: 600 !important; font-size: 1.5rem !important; text-transform: none !important; letter-spacing: -.015em !important; color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; }
   & .v129-appearance-icon { background: var(--sf-forest-soft) !important; border: 1px solid rgba(15,107,99,.35) !important; border-radius: 6px !important; box-shadow: none !important; color: var(--sf-forest) !important; }
   & .appearance-theme-card { background: #fff !important; border: 1px solid var(--sf-line-2) !important; border-radius: 6px !important; box-shadow: none !important; }
+  & .appearance-theme-card:hover { background: #eef4f3 !important; border-color: #9fb2b0 !important; box-shadow: 0 2px 6px rgba(16,32,31,.07) !important; }
   & .appearance-theme-card.active { background: var(--sf-forest-soft) !important; border-color: var(--sf-forest) !important; box-shadow: inset 0 0 0 1px var(--sf-forest) !important; }
+  & .appearance-theme-card.active:hover { background: #cfe6e2 !important; border-color: var(--sf-forest) !important; }
   & #appearance-panel :is(.appearance-card-top, .appearance-theme-name, .appearance-card-description, .appearance-card-action, .appearance-selected-mark) { color: var(--sf-ink) !important; -webkit-text-fill-color: var(--sf-ink) !important; }
   & .appearance-card-description { color: var(--sf-mu) !important; -webkit-text-fill-color: var(--sf-mu) !important; }
   & .appearance-theme-name { font-weight: 650 !important; font-size: 1rem !important; }
