@@ -22669,7 +22669,8 @@ html body.theme-glass.theme-light.theme-industrial #inventory-main-content .move
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(table,thead,tbody,tr,th,td) { border-color:#ded9cd !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content thead { background:#e9e5db !important; color:#56574f !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content th { color:#55564f !important; font-size:10px !important; letter-spacing:.08em !important; text-transform:uppercase; }
-html body.theme-glass.theme-light.theme-industrial #inventory-main-content tbody tr:nth-child(even) { background:#f5f3ec !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content tbody tr:nth-child(even),
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content tbody tr:nth-child(odd) { background:transparent !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content tbody tr:hover { background:#f1e7dc !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(input,select,textarea) { color:#292b26 !important; background:#fffefa !important; border:1px solid #c9c3b7 !important; border-radius:3px !important; box-shadow:none !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(input,select,textarea):focus { border-color:#b84f2d !important; box-shadow:0 0 0 3px rgba(184,79,45,.13) !important; }
