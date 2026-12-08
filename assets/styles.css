@@ -22950,7 +22950,7 @@ html body.theme-glass.theme-light.theme-industrial #toast-container > * button {
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar { display:flex !important; flex-direction:column !important; justify-content:flex-start !important; gap:0 !important; overflow:visible !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-mid-toggle { top:15px !important; right:13px !important; }
 html body.theme-glass.theme-light.theme-industrial .industrial-sidebar-brand { display:flex; align-items:center; gap:11px; min-height:67px; margin:0 3px 12px; padding:5px 44px 15px 7px; border-bottom:1px solid #45473f; }
-html body.theme-glass.theme-light.theme-industrial .industrial-brand-mark { display:grid; width:37px; height:37px; flex:0 0 37px; place-items:center; color:#302b24; background:#e6d9c5; border:1px solid #c4a98c; border-radius:3px; font:700 13px/1 "Newsreader",Georgia,serif; letter-spacing:-.04em; }
+html body.theme-glass.theme-light.theme-industrial .industrial-brand-mark { display:grid; width:28px; height:28px; flex:0 0 28px; place-items:center; color:#302b24; background:#e6d9c5; border:1px solid #c4a98c; border-radius:3px; font:700 11px/1 "Newsreader",Georgia,serif; letter-spacing:-.04em; }
 html body.theme-glass.theme-light.theme-industrial .industrial-brand-copy { display:flex; min-width:0; flex-direction:column; gap:4px; }
 html body.theme-glass.theme-light.theme-industrial .industrial-brand-copy strong { overflow:hidden; color:#f0ede4; font:700 10px/1.1 "Instrument Sans",Inter,system-ui,sans-serif; letter-spacing:.12em; text-overflow:ellipsis; white-space:nowrap; }
 html body.theme-glass.theme-light.theme-industrial .industrial-brand-copy small { color:#b58c74; font:700 8px/1 ui-monospace,Consolas,monospace; letter-spacing:.12em; }
@@ -22970,7 +22970,7 @@ html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn-wrapper button { width:100%; min-height:34px; justify-content:flex-start !important; padding:6px 9px !important; font-size:10px !important; }
 html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-sidebar-brand { justify-content:center; margin-left:0; margin-right:0; padding:3px 0 13px; }
 html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-copy { display:none !important; }
-html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark { width:34px; height:34px; flex-basis:34px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark { width:22px; height:22px; flex-basis:22px; font-size:9px; }
 @media(max-width:767px) {
   html body.theme-glass.theme-light.theme-industrial #inventory-sidebar { padding:14px 12px 12px !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-sidebar-brand { min-height:58px; margin-bottom:8px; }
@@ -23115,7 +23115,7 @@ html body.theme-glass.theme-light.theme-industrial #toast-container .inventory-t
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-mid-toggle { top:15px !important; right:-20px !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-sidebar-brand { justify-content:center !important; margin:0 0 10px !important; padding:4px 0 12px !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-copy { display:none !important; }
-  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark { width:34px; height:34px; flex-basis:34px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark { width:22px; height:22px; flex-basis:22px; font-size:9px; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav { padding:0 0 10px !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav > div:first-child { height:8px; margin:0 !important; padding:0 !important; overflow:hidden; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-btn { justify-content:center !important; gap:0 !important; padding:5px 0 !important; background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
@@ -23142,4 +23142,52 @@ html body.theme-glass.theme-light.theme-industrial #toast-container .inventory-t
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar nav > div:first-child { padding:3px 11px 4px !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar .industrial-nav-heading { margin:4px 0 1px; padding:3px 11px 2px; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar > div:last-child { padding:8px 2px 0 !important; }
+}
+
+/* UI 7 sidebar contrast and warehouse identity mark. */
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-brand-mark {
+  color:#f3e8d8 !important;
+  background:#3c332d !important;
+  border:1px solid #8d6148 !important;
+  box-shadow:inset 0 0 0 3px rgba(210,122,87,.08),0 3px 9px rgba(0,0,0,.18);
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-brand-mark svg {
+  display:block;
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:#e2a083;
+  stroke-width:1.45;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-brand-copy strong { color:#f1eee5 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-brand-copy small { color:#d0a287 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-nav-heading {
+  color:#b2ad9f !important;
+  border-color:#515148 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar nav > div:first-child {
+  color:#c1bbaa !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn {
+  color:#d5d2c8 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn > :is(i,svg) {
+  color:#c9c7bb !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn:hover {
+  color:#fffaf0 !important;
+  background:#353830 !important;
+  border-color:#57584e !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn:hover > :is(i,svg) { color:#edb095 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn:is(.active,.theme-accent-bg) {
+  color:#fff8ee !important;
+  background:#3b3c34 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn strong { color:#f1eee5 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn small { color:#d0a287 !important; }
+@media (min-width:901px) {
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark svg { width:15px; height:15px; }
 }
