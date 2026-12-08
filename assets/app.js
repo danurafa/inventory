@@ -3049,33 +3049,30 @@
             const select = row.querySelector('[data-po-field="barangId"]'); if (values.barangId) select.value = values.barangId;
             // Kolom Warna dan info Stok di baris PO mengikuti Master Barang.
             // Dulu Warna kosong saat barang dipilih, dan stok harus dicek manual.
-            const syncPoRowFromMaster = () => {
+            const updatePoRowStok = (item, hasItem) => {
+                const stokField = row.querySelector('[data-po-field="stok"]');
+                if (!stokField) return;
+                const stok = hasItem ? Number(item.stok || 0) : 0;
+                stokField.textContent = hasItem ? `Stok: ${stok.toLocaleString('id-ID')}` : 'Stok: -';
+                stokField.title = hasItem
+                    ? `Stok Master Barang: ${stok.toLocaleString('id-ID')} ${item.satuan || ''}`.trim()
+                    : 'Pilih barang untuk melihat stok';
+                // Sama seperti Barang Keluar: berkedip halus hanya saat stok ada.
+                stokField.classList.toggle('po-stock-available', hasItem && stok > 0);
+                stokField.classList.toggle('po-stock-empty', !hasItem || stok <= 0);
+            };
+            const syncPoRowFromMaster = (overwriteWarna) => {
                 const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
                 const warnaField = row.querySelector('[data-po-field="warna"]');
-                const stokField = row.querySelector('[data-po-field="stok"]');
-                if (stokField) {
-                    const stok = item ? Number(item.stok || 0) : 0;
-                    stokField.textContent = item ? `Stok: ${stok.toLocaleString('id-ID')}` : 'Stok: -';
-                    stokField.title = item ? `Stok Master Barang: ${stok.toLocaleString('id-ID')} ${item.satuan || ''}`.trim() : 'Pilih barang untuk melihat stok';
-                }
+                updatePoRowStok(item, !!item);
                 if (!warnaField) return;
                 // Saat edit PO lama yang belum punya warna, isi otomatis dari Master.
-                if (!warnaField.value.trim()) {
+                if (overwriteWarna || !warnaField.value.trim()) {
                     warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
                 }
             };
-            syncPoRowFromMaster();
-            select.addEventListener('change', () => {
-                const warnaField = row.querySelector('[data-po-field="warna"]');
-                const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
-                if (warnaField) warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
-                const stokField = row.querySelector('[data-po-field="stok"]');
-                if (stokField) {
-                    const stok = item ? Number(item.stok || 0) : 0;
-                    stokField.textContent = item ? `Stok: ${stok.toLocaleString('id-ID')}` : 'Stok: -';
-                    stokField.title = item ? `Stok Master Barang: ${stok.toLocaleString('id-ID')} ${item.satuan || ''}`.trim() : 'Pilih barang untuk melihat stok';
-                }
-            });
+            syncPoRowFromMaster(false);
+            select.addEventListener('change', () => syncPoRowFromMaster(true));
             refreshPoItemRowIds();
         };
         window.refreshPoItemRowIds = function() {

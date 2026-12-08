@@ -22322,3 +22322,37 @@ html body:not(.theme-soft) #inventory-top-header .header-motivation-ticker {
   display: none !important;
 }
 /* <<< HAPUS TULISAN BERJALAN (semua UI kecuali UI 3) (end) */
+
+/* >>> STOK PO MASUK BERKEDIP (begin)
+   Menyamakan info "Stok: N" di form PO Masuk dengan Barang Keluar:
+   berkedip halus selama stok tersedia, abu-abu diam saat kosong.
+   Berlaku semua tema; warna disesuaikan terang/gelap. Mudah di-revert. */
+@keyframes poStokTersedia {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; }
+}
+html body #tab-po #po-items-container [data-po-field="stok"].po-stock-available {
+  font-weight: 700 !important;
+  animation: poStokTersedia 1.4s ease-in-out infinite !important;
+}
+html body.theme-light #tab-po #po-items-container [data-po-field="stok"].po-stock-available {
+  color: #0f7a63 !important;
+  -webkit-text-fill-color: #0f7a63 !important;
+}
+html body.theme-dark #tab-po #po-items-container [data-po-field="stok"].po-stock-available {
+  color: #6ee7b7 !important;
+  -webkit-text-fill-color: #6ee7b7 !important;
+}
+html body #tab-po #po-items-container [data-po-field="stok"].po-stock-empty {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  font-weight: 600 !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #tab-po #po-items-container [data-po-field="stok"].po-stock-available {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+/* <<< STOK PO MASUK BERKEDIP (end) */
