@@ -1679,16 +1679,61 @@
         // klik Edit), konfirmasi dulu supaya form tidak hilang saat pindah menu.
         // Berlaku sama di desktop dan drawer mobile karena tombol menu memakai
         // window.switchTab yang sama.
+        // Peta form transaksi -> status mode edit + fungsi reset. Dipakai tombol
+        // Reset/Batal dan juga reset otomatis saat user pindah menu.
+        const RESET_FORM_META = {
+            master: { mode:'master-edit-mode', fn:()=>window.resetMasterForm?.(), label:'Master Barang' },
+            po:     { mode:'po-edit-mode',     fn:()=>window.resetPoForm?.(),     label:'PO Customer' },
+            masuk:  { mode:'masuk-edit-mode',  fn:()=>window.resetMasukForm?.(),  label:'Barang Masuk' },
+            keluar: { mode:'keluar-edit-mode', fn:()=>window.resetKeluarForm?.(), label:'Barang Keluar' },
+            sampel: { mode:'sampel-edit-mode', fn:()=>window.resetSampelForm?.(), label:'Sampel' },
+            retur:  { mode:'retur-edit-mode',  fn:()=>window.resetReturForm?.(),  label:'Retur' }
+        };
+        // Dipakai saat user memilih "Ya, Lanjutkan" pada peringatan pindah menu:
+        // form yang masih terisi (belum disimpan) atau sedang mode edit otomatis
+        // di-reset, jadi saat kembali ke menu itu form sudah bersih dan tidak
+        // perlu klik Reset manual lagi.
+        function resetFormsOnLeave() {
+            let resetCount = 0;
+            Object.keys(RESET_FORM_META).forEach(key => {
+                const meta = RESET_FORM_META[key];
+                const editing = document.getElementById(meta.mode)?.value === 'true';
+                const dirty = unsavedFormIds.has(`form-${key}`);
+                if (!editing && !dirty) return;
+                try {
+                    meta.fn?.();
+                    resetCount += 1;
+                } catch (err) {
+                    console.warn('[Reset on leave]', key, err);
+                }
+                clearUnsavedForm(`form-${key}`);
+            });
+            // Form User belum punya helper reset tersendiri, reset langsung.
+            if (unsavedFormIds.has('form-user')) {
+                document.getElementById('form-user')?.reset();
+                clearUnsavedForm('form-user');
+                resetCount += 1;
+            }
+            window.syncResetButtons?.();
+            if (resetCount > 0) {
+                showToast('Isian form yang belum disimpan otomatis dikosongkan.', 'info');
+            }
+        }
         window.switchTab = function(tabId) {
             const editing = isEditingTransactionForm();
             const hasUnsavedInput = hasUnsavedFormInput();
             if (editing || hasUnsavedInput) {
                 const title = editing ? 'Mode Edit Aktif' : 'Form Belum Disimpan';
                 const message = editing
-                    ? 'Mode edit transaksi masih aktif. Klik Ya, Lanjutkan untuk beralih ke menu ini, atau Batal untuk tetap melengkapi form terlebih dahulu.'
-                    : 'Isian form sudah ada perubahan yang belum disimpan. Klik Ya, Lanjutkan untuk beralih ke menu ini, atau Batal untuk tetap melengkapi form terlebih dahulu.';
+                    ? 'Mode edit transaksi masih aktif. Klik Ya, Lanjutkan untuk beralih ke menu ini — perubahan yang belum disimpan akan dibuang dan form otomatis direset. Atau Batal untuk tetap melengkapi form terlebih dahulu.'
+                    : 'Isian form sudah ada perubahan yang belum disimpan. Klik Ya, Lanjutkan untuk beralih ke menu ini — isian akan otomatis direset. Atau Batal untuk tetap melengkapi form terlebih dahulu.';
                 showConfirm(title, message,
-                    () => switchTabInternal(tabId),
+                    () => {
+                        // Pilihan "Ya" = lanjut pindah menu sekaligus buang isian
+                        // yang belum disimpan (reset otomatis).
+                        resetFormsOnLeave();
+                        switchTabInternal(tabId);
+                    },
                     { confirmLabel: 'Ya, Lanjutkan' });
                 return;
             }
@@ -2462,14 +2507,6 @@
         }
         // Tombol Reset otomatis berubah label jadi "Batal" saat mode edit aktif,
         // dan memberi toast supaya user sadar perubahan belum disimpan dibuang.
-        const RESET_FORM_META = {
-            master: { mode:'master-edit-mode', fn:()=>window.resetMasterForm?.(), label:'Master Barang' },
-            po:     { mode:'po-edit-mode',     fn:()=>window.resetPoForm?.(),     label:'PO Customer' },
-            masuk:  { mode:'masuk-edit-mode',  fn:()=>window.resetMasukForm?.(),  label:'Barang Masuk' },
-            keluar: { mode:'keluar-edit-mode', fn:()=>window.resetKeluarForm?.(), label:'Barang Keluar' },
-            sampel: { mode:'sampel-edit-mode', fn:()=>window.resetSampelForm?.(), label:'Sampel' },
-            retur:  { mode:'retur-edit-mode',  fn:()=>window.resetReturForm?.(),  label:'Retur' }
-        };
         window.syncResetButtons = function() {
             document.querySelectorAll('button[data-reset-form]').forEach(btn => {
                 const meta = RESET_FORM_META[btn.dataset.resetForm];
