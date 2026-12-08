@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `5afc2fe`
+HEAD `706a22f`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-noticker-20261208
-assets/app.js?v=ui3-noticker-20261208
+assets/styles.css?v=ui3-perf-20261208
+assets/app.js?v=ui3-perf-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+706a22f  perf: kurangi forced reflow pada pindah tab, grafik, tabel, dropdown
 5afc2fe  style: sembunyikan tulisan berjalan header di semua UI kecuali UI 3
 976cbb7  fix: rapikan mode mobile UI 3 (KPI, panel tampilan, sidebar)
 58858d8  feat: cuaca ikuti lokasi PC dengan fallback Rancaekek
