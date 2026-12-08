@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `387a8bb`
+HEAD `453660c`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=po-warna-20261208
-assets/app.js?v=po-warna-20261208
+assets/styles.css?v=po-stok-20261208
+assets/app.js?v=po-stok-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+453660c  feat: tampilkan stok master di samping label Qty Siap PO Masuk
 387a8bb  fix: isi otomatis warna barang PO Masuk dari master
 706a22f  perf: kurangi forced reflow pada pindah tab, grafik, tabel, dropdown
 5afc2fe  style: sembunyikan tulisan berjalan header di semua UI kecuali UI 3
