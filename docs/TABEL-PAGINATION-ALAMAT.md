@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `6209278`
+HEAD `abf8279`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-keluar-detail-qty-20261208
-assets/app.js?v=ui7-keluar-detail-qty-20261208
+assets/styles.css?v=ui7-dropdown-20261208
+assets/app.js?v=ui7-dropdown-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+abf8279  style: sesuaikan warna dropdown UI 7
 6209278  style: samakan qty keluar dan tombol detail UI 7
 1a7a7b1  style: rapikan popup cetak dan scrollbar UI 7
 f38a8a3  style: perbaiki warna teks Tampilan Aplikasi sidebar UI 7

@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `6209278`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `abf8279`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -359,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `6209278`
-- `index.html` → `assets/app.js?v=ui7-keluar-detail-qty-20261208`
-- `index.html` → `assets/styles.css?v=ui7-keluar-detail-qty-20261208`
+HEAD `abf8279`
+- `index.html` → `assets/app.js?v=ui7-dropdown-20261208`
+- `index.html` → `assets/styles.css?v=ui7-dropdown-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `abf8279` — style: sesuaikan warna dropdown UI 7
 - `6209278` — style: samakan qty keluar dan tombol detail UI 7
 - `1a7a7b1` — style: rapikan popup cetak dan scrollbar UI 7
 - `f38a8a3` — style: perbaiki warna teks Tampilan Aplikasi sidebar UI 7
