@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `c0ceb61`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `9511845`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -359,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `c0ceb61`
-- `index.html` → `assets/app.js?v=ui7-form-compact-20261208`
-- `index.html` → `assets/styles.css?v=ui7-form-compact-20261208`
+HEAD `9511845`
+- `index.html` → `assets/app.js?v=ui7-add-po-btn-20261208`
+- `index.html` → `assets/styles.css?v=ui7-add-po-btn-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `9511845` — style: kecilkan font tombol tambah barang PO UI 7 agar tidak patah
 - `c0ceb61` — style: padatkan form master dan PO UI 7 agar register 10 baris tanpa ruang kosong
 - `b94f339` — style: seragamkan pagination 10 baris dan hapus zebra tabel UI 7
 - `40768df` — style: perbaiki warna kategori barang masuk UI 7
