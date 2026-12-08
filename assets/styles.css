@@ -23614,3 +23614,8 @@ html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-
   width:11px !important;
   height:11px !important;
 }
+/* UI 7 — label bantu "Dari Master" di samping field Warna Barang pada baris
+   item PO dihapus. Info stok (data-po-field="stok") tetap tampil. */
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #po-items-container [data-po-item-row] > div > div > label + span:not([data-po-field]) {
+  display:none !important;
+}
