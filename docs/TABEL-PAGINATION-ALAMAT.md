@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `3b87a75`
+HEAD `5696c3f`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-nobounce-20261207
-assets/app.js?v=ui3-nobounce-20261207
+assets/styles.css?v=ui3-weather-20261208
+assets/app.js?v=ui3-weather-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+5696c3f  fix: cuaca UI 3 sesuaikan kondisi dengan endapan dan tutupan awan
 3b87a75  style: hilangkan bounce tombol dan hover toggle/pilihan tampilan UI 3
 d10a8c6  style: tombol Batal popup konfirmasi UI 3 jadi merah
 8d84364  reapply: kembalikan gaya tombol Batal edit merah UI 3

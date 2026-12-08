@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-07 (HEAD app `3b87a75`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `5696c3f`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `3b87a75`
-- `index.html` → `assets/app.js?v=ui3-nobounce-20261207`
-- `index.html` → `assets/styles.css?v=ui3-nobounce-20261207`
+HEAD `5696c3f`
+- `index.html` → `assets/app.js?v=ui3-weather-20261208`
+- `index.html` → `assets/styles.css?v=ui3-weather-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `5696c3f` — fix: cuaca UI 3 sesuaikan kondisi dengan endapan dan tutupan awan
 - `3b87a75` — style: hilangkan bounce tombol dan hover toggle/pilihan tampilan UI 3
 - `d10a8c6` — style: tombol Batal popup konfirmasi UI 3 jadi merah
 - `8d84364` — reapply: kembalikan gaya tombol Batal edit merah UI 3
