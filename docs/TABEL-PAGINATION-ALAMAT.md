@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `706a22f`
+HEAD `387a8bb`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui3-perf-20261208
-assets/app.js?v=ui3-perf-20261208
+assets/styles.css?v=po-warna-20261208
+assets/app.js?v=po-warna-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+387a8bb  fix: isi otomatis warna barang PO Masuk dari master
 706a22f  perf: kurangi forced reflow pada pindah tab, grafik, tabel, dropdown
 5afc2fe  style: sembunyikan tulisan berjalan header di semua UI kecuali UI 3
 976cbb7  fix: rapikan mode mobile UI 3 (KPI, panel tampilan, sidebar)
