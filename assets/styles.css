@@ -23601,3 +23601,16 @@ html body.theme-glass.theme-light.theme-industrial #inventory-main-content #form
   height:54px !important;
   min-height:54px !important;
 }
+/* UI 7 — tombol "Tambah Barang" di form PO: font dikecilkan + nowrap supaya
+   teksnya tidak patah dua baris di kolom form yang sempit. */
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-po [data-action="add-po-item-row"] {
+  font-size:10px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  padding:5px 8px !important;
+  flex:0 0 auto;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-po [data-action="add-po-item-row"] :is(i,svg) {
+  width:11px !important;
+  height:11px !important;
+}
