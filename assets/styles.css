@@ -22314,3 +22314,11 @@ html body.theme-glass.theme-light.theme-soft:not(#v1):not(#v2):not(#v3):not(#v4)
   }
 }
 /* <<< UI 3 MOBILE (end) */
+
+/* >>> HAPUS TULISAN BERJALAN (semua UI kecuali UI 3) (begin)
+   Teks motivasi berjalan di header disembunyikan di semua tema selain
+   UI 3 (theme-soft). Tampilan UI 3 tidak berubah. Mudah di-revert. */
+html body:not(.theme-soft) #inventory-top-header .header-motivation-ticker {
+  display: none !important;
+}
+/* <<< HAPUS TULISAN BERJALAN (semua UI kecuali UI 3) (end) */
