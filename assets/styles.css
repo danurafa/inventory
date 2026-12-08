@@ -23574,3 +23574,30 @@ html body.theme-glass.theme-light.theme-industrial #tab-masuk #masuk-table-body 
   color:#55564f !important;
   -webkit-text-fill-color:#55564f !important;
 }
+
+/* UI 7 — Master Barang & PO Customer: form input dipadatkan supaya tinggi
+   kolom kiri mendekati register 10 baris, dan kartu register tidak lagi
+   dipaksa setinggi form (min-height:100%), sehingga tidak ada ruang kosong
+   di bawah baris ke-10. */
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-master > .grid:first-child > .app-card.flex:last-child,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-po > .grid:first-child > .app-card.flex:last-child {
+  min-height:0 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(#form-master,#form-po) {
+  gap:10px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(#form-master,#form-po) > * {
+  margin-block-start:0 !important;
+  margin-block-end:0 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(#form-master,#form-po) label {
+  margin-bottom:2px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content :is(#form-master,#form-po) :is(input,select,textarea):not([type="hidden"]) {
+  padding-top:5px !important;
+  padding-bottom:5px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #form-po #po-alamat {
+  height:54px !important;
+  min-height:54px !important;
+}
