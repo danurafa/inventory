@@ -3042,25 +3042,39 @@
             row.innerHTML = `
                 <div class="col-span-2"><label class="text-[10px] text-gray-400">Barang</label><select ${n===1?'id="po-barang"':''} data-po-field="barangId" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"><option value="">-- Pilih Barang --</option>${itemOptions}</select></div>
                 <div><label class="text-[10px] text-gray-400">Qty PO</label><input ${n===1?'id="po-qty"':''} data-po-field="qty" type="number" min="1" step="1" value="${esc(values.qty ?? 1)}" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"></div>
-                <div><label class="text-[10px] text-gray-400">Qty Siap</label><input ${n===1?'id="po-siap"':''} data-po-field="siapKirim" type="number" min="0" step="1" value="${esc(values.siapKirim ?? 0)}" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"></div>
+                <div><div class="flex items-center justify-between gap-1"><label class="text-[10px] text-gray-400">Qty Siap</label><span data-po-field="stok" class="text-[10px] font-semibold text-sky-300 whitespace-nowrap">Stok: -</span></div><input ${n===1?'id="po-siap"':''} data-po-field="siapKirim" type="number" min="0" step="1" value="${esc(values.siapKirim ?? 0)}" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"></div>
                 <div><label class="text-[10px] text-gray-400">Warna Barang</label><input ${n===1?'id="po-warna"':''} data-po-field="warna" type="text" value="${esc(String(values.warna ?? ''))}" class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs uppercase" placeholder="Isi warna barang..."></div>
                 <div class="flex items-end"><button type="button" data-action="remove-po-item-row" class="po-remove-item-btn w-full h-10 rounded-lg border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1" title="Hapus baris">Hapus</button></div>`;
             host.appendChild(row);
             const select = row.querySelector('[data-po-field="barangId"]'); if (values.barangId) select.value = values.barangId;
-            // Saat edit PO lama yang belum punya warna, isi otomatis dari Master
-            // Barang supaya kolom Warna tidak kosong.
-            const warnaFieldInit = row.querySelector('[data-po-field="warna"]');
-            if (warnaFieldInit && !warnaFieldInit.value.trim() && select.value) {
-                const masterItem = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
-                if (masterItem) warnaFieldInit.value = String(masterItem.warna || '').trim().toUpperCase();
-            }
-            // Warna baris PO mengikuti Master Barang. Dulu kolom ini kosong saat
-            // barang dipilih, sehingga pengguna harus mengetik ulang warnanya.
+            // Kolom Warna dan info Stok di baris PO mengikuti Master Barang.
+            // Dulu Warna kosong saat barang dipilih, dan stok harus dicek manual.
+            const syncPoRowFromMaster = () => {
+                const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
+                const warnaField = row.querySelector('[data-po-field="warna"]');
+                const stokField = row.querySelector('[data-po-field="stok"]');
+                if (stokField) {
+                    const stok = item ? Number(item.stok || 0) : 0;
+                    stokField.textContent = item ? `Stok: ${stok.toLocaleString('id-ID')}` : 'Stok: -';
+                    stokField.title = item ? `Stok Master Barang: ${stok.toLocaleString('id-ID')} ${item.satuan || ''}`.trim() : 'Pilih barang untuk melihat stok';
+                }
+                if (!warnaField) return;
+                // Saat edit PO lama yang belum punya warna, isi otomatis dari Master.
+                if (!warnaField.value.trim()) {
+                    warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
+                }
+            };
+            syncPoRowFromMaster();
             select.addEventListener('change', () => {
                 const warnaField = row.querySelector('[data-po-field="warna"]');
-                if (!warnaField) return;
                 const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
-                warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
+                if (warnaField) warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
+                const stokField = row.querySelector('[data-po-field="stok"]');
+                if (stokField) {
+                    const stok = item ? Number(item.stok || 0) : 0;
+                    stokField.textContent = item ? `Stok: ${stok.toLocaleString('id-ID')}` : 'Stok: -';
+                    stokField.title = item ? `Stok Master Barang: ${stok.toLocaleString('id-ID')} ${item.satuan || ''}`.trim() : 'Pilih barang untuk melihat stok';
+                }
             });
             refreshPoItemRowIds();
         };
