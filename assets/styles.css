@@ -23169,6 +23169,7 @@ html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industria
 }
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar nav > div:first-child {
   color:#c1bbaa !important;
+  -webkit-text-fill-color:#c1bbaa !important;
 }
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn {
   color:#d5d2c8 !important;
@@ -23195,8 +23196,8 @@ html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-b
   color:#fff8ee !important;
   background:#3b3c34 !important;
 }
-html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn strong { color:#f1eee5 !important; }
-html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn small { color:#d0a287 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn strong { color:#f1eee5 !important; -webkit-text-fill-color:#f1eee5 !important; }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn small { color:#d0a287 !important; -webkit-text-fill-color:#d0a287 !important; }
 @media (min-width:901px) {
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark svg { width:15px; height:15px; }
 }
