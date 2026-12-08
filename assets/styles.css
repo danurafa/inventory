@@ -23446,3 +23446,105 @@ html body.theme-glass.theme-light.theme-industrial #tab-keluar thead th {
   color:#55564f !important;
   -webkit-text-fill-color:#55564f !important;
 }
+
+/* UI 7 — dropdown kustom (select dibungkus inventory-item-select) memakai
+   kanvas krem editorial. Panel bawaannya gelap navy dan highlight biru,
+   sehingga tidak nyambung dengan tema Industrial. */
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-trigger,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content .inventory-item-select-trigger {
+  background:#fffefa !important;
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  border:1px solid #c9c3b7 !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-trigger > span[aria-hidden="true"],
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content .inventory-item-select-trigger > span[aria-hidden="true"] {
+  color:#b84f2d !important;
+  -webkit-text-fill-color:#b84f2d !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-trigger:focus-visible,
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-wrap.is-open .inventory-item-select-trigger,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content .inventory-item-select-trigger:focus-visible,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content .inventory-item-select-wrap.is-open .inventory-item-select-trigger {
+  border-color:#b84f2d !important;
+  box-shadow:0 0 0 3px rgba(184,79,45,.13) !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-panel {
+  background:#fbfaf6 !important;
+  color:#292b26 !important;
+  border:1px solid #c9c3b7 !important;
+  border-radius:3px !important;
+  box-shadow:0 14px 34px rgba(38,41,35,.18) !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-search {
+  background:#fffefa !important;
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  border:1px solid #d6d0c3 !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-search::placeholder {
+  color:#99958a !important;
+  -webkit-text-fill-color:#99958a !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-option {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  border-radius:2px !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-option:hover,
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-option[aria-selected="true"] {
+  background:#f4e7dd !important;
+  color:#9f472d !important;
+  -webkit-text-fill-color:#9f472d !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-option:focus-visible {
+  outline:2px solid #b84f2d !important;
+  outline-offset:-2px !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-empty {
+  color:#77766e !important;
+  -webkit-text-fill-color:#77766e !important;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-list {
+  scrollbar-width:thin;
+  scrollbar-color:#b8ad9a #e9e5db;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-list::-webkit-scrollbar {
+  width:9px;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-list::-webkit-scrollbar-track {
+  background:#e9e5db;
+  border-radius:9999px;
+}
+html body.theme-glass.theme-light.theme-industrial .inventory-item-select-list::-webkit-scrollbar-thumb {
+  background:#b8ad9a;
+  border:2px solid #e9e5db;
+  border-radius:9999px;
+}
+
+/* UI 7 — daftar option native (fallback select tanpa wrapper kustom). */
+html body.theme-glass.theme-light.theme-industrial select,
+html body.theme-glass.theme-light.theme-industrial select option,
+html body.theme-glass.theme-light.theme-industrial select optgroup {
+  color-scheme:light !important;
+}
+html body.theme-glass.theme-light.theme-industrial select option,
+html body.theme-glass.theme-light.theme-industrial select optgroup {
+  background-color:#fffefa !important;
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+}
+html body.theme-glass.theme-light.theme-industrial select option:checked {
+  background:#b84f2d !important;
+  background-color:#b84f2d !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body.theme-glass.theme-light.theme-industrial select option:disabled {
+  color:#8a877d !important;
+  -webkit-text-fill-color:#8a877d !important;
+}
