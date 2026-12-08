@@ -21266,6 +21266,58 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 }
 #inventory-weather-location { display: none; }
 
+/* >>> CUACA KARTU UI 3 UNTUK UI LAIN (begin)
+   Widget cuaca di kanan header (UI 1-6 kecuali UI 3) dibuat semirip widget
+   iOS Weather milik UI 3: kartu gradien biru, ikon besar, lokasi kecil,
+   suhu tebal, dan kondisi cuaca. UI 3 tetap memakai aturan grid-nya sendiri. */
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget {
+  position: relative; display: inline-flex !important; align-items: center; gap: 9px;
+  margin: 0 2px 0 0; padding: 6px 14px 6px 9px; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.30); border-radius: 14px;
+  background: linear-gradient(135deg, #175b8b 0%, #3a92bd 52%, #9ad7e3 100%);
+  box-shadow: 0 10px 22px rgba(23,86,134,.22), inset 0 1px 0 rgba(255,255,255,.38);
+  color: #fff !important; vertical-align: middle;
+}
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 150% at 86% -20%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 55%);
+}
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="malam"] { background: linear-gradient(135deg, #13294f 0%, #29467c 52%, #5d7fb5 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="cerah"] { background: linear-gradient(135deg, #166a9e 0%, #3f9fc8 52%, #a9e0ee 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="sebagian"] { background: linear-gradient(135deg, #2a6f97 0%, #5a9fbf 52%, #b9dbe4 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="berawan"],
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="kabut"] { background: linear-gradient(135deg, #365369 0%, #5b7c8f 52%, #a3bcc7 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="gerimis"],
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="hujan"] { background: linear-gradient(135deg, #24445d 0%, #406a83 52%, #7ea3b5 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="petir"] { background: linear-gradient(135deg, #1f3247 0%, #3c5268 52%, #6e819a 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="salju"] { background: linear-gradient(135deg, #4a6c86 0%, #7ea6bf 52%, #cfe3ee 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget[data-wx="error"] { background: linear-gradient(135deg, #5a4a3a 0%, #8a7258 52%, #c3ad92 100%); }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget #inventory-weather-icon {
+  position: relative; z-index: 1; margin: 0; font-size: 27px !important;
+  color: #fff !important; -webkit-text-fill-color: #fff !important;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.24));
+}
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget #inventory-weather-icon svg.wx { width: 27px; height: 27px; }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget #inventory-weather-icon svg.wx * { stroke: #fff !important; }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget .inventory-weather-copy { position: relative; z-index: 1; display: grid; gap: 1px; line-height: 1; }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget .inventory-weather-location {
+  display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .13em;
+  max-width: 118px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-transform: uppercase; color: rgba(255,255,255,.74) !important; -webkit-text-fill-color: rgba(255,255,255,.74) !important;
+}
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget .inventory-weather-line { display: flex; align-items: baseline; gap: 6px; }
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget #inventory-weather-temp {
+  order: -1; margin: 0; font-size: 19px !important; line-height: 1.05 !important;
+  font-weight: 700 !important; letter-spacing: -.02em; opacity: 1 !important;
+  color: #fff !important; -webkit-text-fill-color: #fff !important; font-variant-numeric: tabular-nums;
+}
+html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget #inventory-weather-desc {
+  margin: 0; max-width: 94px; font-size: 10.5px !important; line-height: 1.2 !important;
+  font-weight: 500 !important; opacity: 1 !important; color: rgba(255,255,255,.88) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.88) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* <<< CUACA KARTU UI 3 UNTUK UI LAIN (end) */
+
 /* >>> CUACA DI KANAN HEADER (begin)
    UI 1-6 kecuali UI 3: widget cuaca dipindahkan oleh JS ke grup aksi kanan.
    Di layar kecil disembunyikan agar grid tombol header mobile tetap rapi
@@ -21279,9 +21331,10 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 @media screen and (max-width: 1024px) {
   #header-actions-group > #inventory-weather-widget { gap: 0; margin-right: 0; }
   #header-actions-group > #inventory-weather-widget .inventory-weather-copy { display: none !important; }
+  html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget { gap: 0; margin-right: 0; padding: 6px 9px; }
 }
 @media screen and (max-width: 767px) {
-  #header-actions-group > #inventory-weather-widget { display: none !important; }
+  html body.theme-glass:not(.theme-soft) #header-actions-group > #inventory-weather-widget { display: none !important; }
 }
 /* <<< CUACA DI KANAN HEADER (end) */
 
