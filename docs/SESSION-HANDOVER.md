@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `6b6987d`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `6f7b444`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -49,9 +49,10 @@ Fitur yang sudah selesai:
 - Tombol **Batal** saat mode edit memakai dialog konfirmasi `showConfirm` sebelum form di-reset.
   Label tombol Reset → **Batal** langsung muncul di semua form (Master, PO, Masuk, Keluar, Sampel, Retur)
   lewat `syncResetButtons()`; tombol Batal memakai background **merah solid** di semua 4 UI.
-- Widget **cuaca header**: di UI 1-6 **kecuali UI 3** tampil di sisi kanan header (sebelum jam);
-  UI 3 tetap di dalam sapaan karena header-nya memakai grid khusus. Di desktop <=1024px widget
-  diringkas jadi ikon saja; di mobile disembunyikan seperti sebelumnya (2026-12-08).
+- Widget **cuaca header**: di UI 1-6 **kecuali UI 3** tampil di sisi kanan header
+  (sebelum jam) dengan tampilan **kartu gradien ala widget iOS UI 3** (ikon, lokasi,
+  suhu, kondisi). UI 3 tetap memakai widget dan grid-nya sendiri. Di desktop <=1024px
+  widget diringkas jadi kartu ikon saja; di mobile disembunyikan seperti sebelumnya (2026-12-08).
 - **Warna Barang** (input teks bebas, otomatis uppercase) tersedia di Master Barang, PO Customer
   (per baris), Barang Keluar (per kartu), dan Retur. Di **Barang Masuk warna sekarang read-only**
   dari Master (`#info-masuk-warna`), bukan input yang bisa ditimpa manual (perubahan commit `308e017`).
@@ -351,15 +352,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `6b6987d`
-- `index.html` → `assets/app.js?v=header-kanan-20261208`
-- `index.html` → `assets/styles.css?v=header-kanan-20261208`
+HEAD `6f7b444`
+- `index.html` → `assets/app.js?v=cuaca-kartu-20261208`
+- `index.html` → `assets/styles.css?v=cuaca-kartu-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `6f7b444` — style: buat widget cuaca kanan header seperti kartu UI 3
 - `6b6987d` — style: pindahkan widget cuaca ke kanan header di UI 1-6 kecuali UI 3
 - `6269a16` — style: samakan warna tombol Backup JSON dengan tombol utama UI 6
 - `53e1ee7` — style: samakan posisi Warna Barang dengan Qty Siap di PO Masuk

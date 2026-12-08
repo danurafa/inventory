@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `6b6987d`
+HEAD `6f7b444`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=header-kanan-20261208
-assets/app.js?v=header-kanan-20261208
+assets/styles.css?v=cuaca-kartu-20261208
+assets/app.js?v=cuaca-kartu-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+6f7b444  style: buat widget cuaca kanan header seperti kartu UI 3
 6b6987d  style: pindahkan widget cuaca ke kanan header di UI 1-6 kecuali UI 3
 6269a16  style: samakan warna tombol Backup JSON dengan tombol utama UI 6
 53e1ee7  style: samakan posisi Warna Barang dengan Qty Siap di PO Masuk
