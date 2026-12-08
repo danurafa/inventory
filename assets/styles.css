@@ -23241,3 +23241,115 @@ html body.theme-glass.theme-light.theme-industrial #appearance-panel .v129-appea
   stroke:#a64729 !important;
   fill:none !important;
 }
+
+/* UI 7: scrollbar utama disamakan dengan scrollbar tabel Barang Keluar
+   (tan rust di atas track krem) agar tidak ada bilah biru/gelap bawaan tema. */
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content * { scrollbar-color:#b8ad9a #e9e5db; }
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content::-webkit-scrollbar,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content *::-webkit-scrollbar { width:9px; height:9px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content::-webkit-scrollbar-track,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content *::-webkit-scrollbar-track { background:#e9e5db; border-radius:9999px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content::-webkit-scrollbar-thumb,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content *::-webkit-scrollbar-thumb { background:#b8ad9a; border-radius:9999px; border:2px solid #e9e5db; }
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content::-webkit-scrollbar-thumb:hover,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content *::-webkit-scrollbar-thumb:hover { background:#a8917a; }
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .appearance-dialog {
+  scrollbar-color:#b8ad9a #e9e5db;
+  scrollbar-width:thin;
+}
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .appearance-dialog::-webkit-scrollbar { width:9px; height:9px; }
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .appearance-dialog::-webkit-scrollbar-track { background:#e9e5db; border-radius:9999px; }
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .appearance-dialog::-webkit-scrollbar-thumb { background:#b8ad9a; border:2px solid #e9e5db; border-radius:9999px; }
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .appearance-dialog::-webkit-scrollbar-thumb:hover { background:#a8917a; }
+
+/* UI 7: popup cetak (dibuat dinamis oleh app.js) memakai kanvas krem editorial.
+   Tanpa aturan ini teks judul/opsi tetap putih dari gaya inline sehingga hilang
+   di atas latar terang. */
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div {
+  padding:22px !important;
+  scrollbar-color:#b8ad9a #e9e5db;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div::-webkit-scrollbar { width:9px; height:9px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div::-webkit-scrollbar-track { background:#e9e5db; border-radius:9999px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div::-webkit-scrollbar-thumb { background:#b8ad9a; border:2px solid #e9e5db; border-radius:9999px; }
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div::-webkit-scrollbar-thumb:hover { background:#a8917a; }
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div > div {
+  color:#615f56 !important;
+  -webkit-text-fill-color:#615f56 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div > div:first-child {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  font:600 20px/1.15 "Newsreader",Georgia,serif !important;
+  letter-spacing:0 !important;
+  margin-bottom:5px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options > div > div:nth-child(2) {
+  font-size:12px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options label {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  background:#f7f5ee !important;
+  border:1px solid #d6d0c3 !important;
+  border-radius:3px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options label:hover {
+  background:#fbf5ef !important;
+  border-color:#b8ad9a !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options span {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-date-fields label {
+  color:#615f56 !important;
+  -webkit-text-fill-color:#615f56 !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-date-fields label :is(span,input) {
+  color:#615f56 !important;
+  -webkit-text-fill-color:#615f56 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options input[type="radio"] {
+  accent-color:#b84f2d !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-date-fields input[type="date"] {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  background:#fffefa !important;
+  border:1px solid #c9c3b7 !important;
+  border-radius:3px !important;
+  padding:7px 8px !important;
+  font-size:12px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-date-fields input[type="date"]:focus {
+  border-color:#b84f2d !important;
+  box-shadow:0 0 0 3px rgba(184,79,45,.14) !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-cancel {
+  background:#f1eee6 !important;
+  color:#4a4b44 !important;
+  -webkit-text-fill-color:#4a4b44 !important;
+  border:1px solid #d7d0c3 !important;
+  border-radius:3px !important;
+  font-weight:600 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-cancel:hover {
+  background:#e9e4d8 !important;
+  border-color:#b8ad9a !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-continue {
+  background:#b84f2d !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  border:0 !important;
+  border-radius:3px !important;
+  font-weight:700 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-continue:hover {
+  background:#a34627 !important;
+}
