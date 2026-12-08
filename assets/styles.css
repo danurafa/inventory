@@ -16248,6 +16248,14 @@ html body.theme-glass #inventory-main-content #tab-masuk #form-masuk #info-masuk
   vertical-align:baseline !important;
 }
 
+/* UI 5 (Color Pop): warna teks Kategori di info Barang Masuk disamakan dengan
+   Satuan / Warna Barang. Sebelumnya memakai abu-abu terang (#e5e7eb) dari aturan
+   global sehingga pucat di latar krem UI 5. */
+html body.theme-glass.theme-light.theme-pop #inventory-main-content #tab-masuk #form-masuk #info-masuk-jenis {
+  color:#173957 !important;
+  -webkit-text-fill-color:#24415f !important;
+}
+
 /* V204 — UI 3 (Soft Neutral): baris form Barang Masuk dirapikan jadi 3 kolom
    di desktop. Baris 1 ID / Tanggal / Barang, baris 2 Info (Kategori|Satuan) /
    Jumlah Masuk / Divisi, baris 3 tombol penuh. Hanya #tab-masuk UI 3. */
