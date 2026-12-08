@@ -23090,3 +23090,42 @@ html body.theme-glass.theme-light.theme-industrial #toast-container .inventory-t
   }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar > div:last-child { display:block !important; }
 }
+
+/* UI 7 sidebar repair: compact rhythm on short desktop screens so every menu stays visible. */
+@media (min-width:901px) and (max-height:860px) {
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-sidebar-brand { min-height:54px; margin-bottom:8px; padding:3px 44px 10px 7px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar nav { padding-bottom:8px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar nav > div:first-child { padding:4px 11px 5px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .industrial-nav-heading { margin:6px 0 2px; padding:5px 11px 3px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn { min-height:36px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #nav-users-wrapper .sidebar-btn,
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #nav-backup-wrapper .sidebar-btn { min-height:34px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar > div:last-child { padding:8px 2px 0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn { min-height:42px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn-wrapper { margin-top:5px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn-wrapper button { min-height:32px; }
+}
+
+/* UI 7 sidebar repair: the collapse toggle must produce a true icon rail, not a wide empty panel. */
+@media (min-width:901px) {
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar {
+    width:80px !important; min-width:80px !important; max-width:80px !important;
+    flex:0 0 80px !important; padding:18px 10px 14px !important;
+  }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-mid-toggle { top:15px !important; right:-20px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-sidebar-brand { justify-content:center !important; margin:0 0 10px !important; padding:4px 0 12px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-copy { display:none !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark { width:34px; height:34px; flex-basis:34px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav { padding:0 0 10px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar nav > div:first-child { height:8px; margin:0 !important; padding:0 !important; overflow:hidden; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-btn { justify-content:center !important; gap:0 !important; padding:5px 0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-btn > :is(i,svg) { margin:0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .sidebar-btn:is(.active,.theme-accent-bg)::after { display:none !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar > div:last-child { padding:10px 0 0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #open-appearance-btn { justify-content:center !important; padding:7px 0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #open-appearance-btn > span,
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #open-appearance-btn .appearance-open-arrow { display:none !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #reset-btn-wrapper { margin-top:6px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #reset-btn-wrapper button { justify-content:center !important; padding:6px 0 !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #reset-btn-wrapper button > span { display:none !important; }
+}
