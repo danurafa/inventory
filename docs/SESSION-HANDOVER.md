@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `3463844`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `eb3e4da`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -55,6 +55,9 @@ Fitur yang sudah selesai:
   glow ikut **tema tiap UI** (classic biru, crystal biru abu, neon cyan, pop violet,
   ink kuningan). UI 3 tetap memakai widget dan grid-nya sendiri. Di desktop <=1024px
   widget diringkas jadi kartu ikon saja; di mobile disembunyikan seperti sebelumnya (2026-12-08).
+- Panel **Tampilan Aplikasi** di HP (<=600px): daftar tema jadi **baris ringkas**
+  (thumbnail kecil di kiri + nama/deskripsi di kanan, tanpa baris aksi) supaya
+  6 pilihan muat satu layar tanpa scroll panjang. Desktop tetap 2 kolom kartu besar.
 - **Warna Barang** (input teks bebas, otomatis uppercase) tersedia di Master Barang, PO Customer
   (per baris), Barang Keluar (per kartu), dan Retur. Di **Barang Masuk warna sekarang read-only**
   dari Master (`#info-masuk-warna`), bukan input yang bisa ditimpa manual (perubahan commit `308e017`).
@@ -354,15 +357,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `3463844`
-- `index.html` → `assets/app.js?v=cuaca-border-20261208`
-- `index.html` → `assets/styles.css?v=cuaca-border-20261208`
+HEAD `eb3e4da`
+- `index.html` → `assets/app.js?v=tampilan-mobile-20261208`
+- `index.html` → `assets/styles.css?v=tampilan-mobile-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `eb3e4da` — style: ringkas daftar tema Tampilan Aplikasi di mobile
 - `3463844` — style: warna border kartu cuaca menyesuaikan tema tiap UI
 - `6f7b444` — style: buat widget cuaca kanan header seperti kartu UI 3
 - `6b6987d` — style: pindahkan widget cuaca ke kanan header di UI 1-6 kecuali UI 3
