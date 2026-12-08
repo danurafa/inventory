@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `f38a8a3`
+HEAD `1a7a7b1`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-sidebar-theme-label-20261208
-assets/app.js?v=ui7-sidebar-theme-label-20261208
+assets/styles.css?v=ui7-print-scroll-20261208
+assets/app.js?v=ui7-print-scroll-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+1a7a7b1  style: rapikan popup cetak dan scrollbar UI 7
 f38a8a3  style: perbaiki warna teks Tampilan Aplikasi sidebar UI 7
 2ad78cf  style: terangkan warna font menu sidebar UI 7 saat terbuka
 5aa482d  style: terangkan ikon tema dan label footer sidebar UI 7
