@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `2ad78cf`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `f38a8a3`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -359,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `2ad78cf`
-- `index.html` → `assets/app.js?v=ui7-sidebar-label-20261208`
-- `index.html` → `assets/styles.css?v=ui7-sidebar-label-20261208`
+HEAD `f38a8a3`
+- `index.html` → `assets/app.js?v=ui7-sidebar-theme-label-20261208`
+- `index.html` → `assets/styles.css?v=ui7-sidebar-theme-label-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `f38a8a3` — style: perbaiki warna teks Tampilan Aplikasi sidebar UI 7
 - `2ad78cf` — style: terangkan warna font menu sidebar UI 7 saat terbuka
 - `5aa482d` — style: terangkan ikon tema dan label footer sidebar UI 7
 - `2397451` — style: perkecil logo sidebar UI 7 dan pertajam kontras mark
