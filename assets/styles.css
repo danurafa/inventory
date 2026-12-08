@@ -20285,8 +20285,7 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
     transition: background-color .14s ease, transform .14s ease;
   }
   & #inventory-sidebar .sidebar-btn,
-  & #inventory-sidebar .sidebar-btn :is(span,small,strong),
-  & #inventory-sidebar :is(#nav-users-wrapper, #nav-users-wrapper :is(span,small,strong,button)) { color: #d6d2f2 !important; -webkit-text-fill-color: #d6d2f2 !important; }
+  & #inventory-sidebar .sidebar-btn :is(span,small,strong) { color: #d6d2f2 !important; -webkit-text-fill-color: #d6d2f2 !important; }
   & #inventory-sidebar .sidebar-btn:hover { background: rgba(255,255,255,.08) !important; }
   & #inventory-sidebar .sidebar-btn:hover :is(span,small,strong) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
   & #inventory-sidebar .sidebar-btn.active,
