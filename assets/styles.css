@@ -22504,8 +22504,8 @@ html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not
     grid-template-columns: 82px minmax(0, 1fr) !important;
     grid-template-areas: "preview top" "preview desc" !important;
     align-items: center !important;
-    column-gap: 11px !important; row-gap: 3px !important;
-    padding: 8px 10px !important; border-radius: 13px !important; gap: 0 !important;
+    column-gap: 13px !important; row-gap: 3px !important;
+    padding: 8px 10px !important; border-radius: 13px !important;
   }
   #appearance-panel .appearance-options .appearance-theme-card .appearance-card-top {
     grid-area: top !important; align-self: end !important;
