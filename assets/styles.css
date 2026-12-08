@@ -18183,7 +18183,7 @@ html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not
   border-color:var(--pop-border) !important;
   border-top-color:var(--pop-border) !important;
 }
-html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar :is(#nav-users-wrapper,#nav-users-wrapper *) {
+html body.theme-glass.theme-light.theme-pop:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-sidebar :is(#nav-users-wrapper, #nav-users-wrapper :is(span,small,strong,button)) {
   color:#5a4f6d !important;
   -webkit-text-fill-color:#5a4f6d !important;
 }
@@ -20286,7 +20286,7 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
   }
   & #inventory-sidebar .sidebar-btn,
   & #inventory-sidebar .sidebar-btn :is(span,small,strong),
-  & #inventory-sidebar :is(#nav-users-wrapper, #nav-users-wrapper *) { color: #d6d2f2 !important; -webkit-text-fill-color: #d6d2f2 !important; }
+  & #inventory-sidebar :is(#nav-users-wrapper, #nav-users-wrapper :is(span,small,strong,button)) { color: #d6d2f2 !important; -webkit-text-fill-color: #d6d2f2 !important; }
   & #inventory-sidebar .sidebar-btn:hover { background: rgba(255,255,255,.08) !important; }
   & #inventory-sidebar .sidebar-btn:hover :is(span,small,strong) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
   & #inventory-sidebar .sidebar-btn.active,
