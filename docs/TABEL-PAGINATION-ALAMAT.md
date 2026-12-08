@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `fc6a00f`
+HEAD `2397451`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-rail-bare-20261208
-assets/app.js?v=ui7-rail-bare-20261208
+assets/styles.css?v=ui7-logo-sm-20261208
+assets/app.js?v=ui7-logo-sm-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+2397451  style: perkecil logo sidebar UI 7 dan pertajam kontras mark
 fc6a00f  style: sembunyikan kotak ikon menu sidebar kecil UI 7
 099a397  fix: muat seluruh menu sidebar UI 7 di drawer mobile
 593b5e0  fix: rapikan sidebar UI 7 (rail collapse + menu tetap terlihat)
