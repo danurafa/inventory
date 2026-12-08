@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `eb3e4da`
+HEAD `e5e84dc`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=tampilan-mobile-20261208
-assets/app.js?v=tampilan-mobile-20261208
+assets/styles.css?v=tampilan-rapi-20261208
+assets/app.js?v=tampilan-rapi-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+e5e84dc  style: beri jarak teks dengan thumbnail di daftar tema mobile
 eb3e4da  style: ringkas daftar tema Tampilan Aplikasi di mobile
 3463844  style: warna border kartu cuaca menyesuaikan tema tiap UI
 6f7b444  style: buat widget cuaca kanan header seperti kartu UI 3

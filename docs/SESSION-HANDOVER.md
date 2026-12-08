@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `eb3e4da`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `e5e84dc`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -357,15 +357,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `eb3e4da`
-- `index.html` → `assets/app.js?v=tampilan-mobile-20261208`
-- `index.html` → `assets/styles.css?v=tampilan-mobile-20261208`
+HEAD `e5e84dc`
+- `index.html` → `assets/app.js?v=tampilan-rapi-20261208`
+- `index.html` → `assets/styles.css?v=tampilan-rapi-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `e5e84dc` — style: beri jarak teks dengan thumbnail di daftar tema mobile
 - `eb3e4da` — style: ringkas daftar tema Tampilan Aplikasi di mobile
 - `3463844` — style: warna border kartu cuaca menyesuaikan tema tiap UI
 - `6f7b444` — style: buat widget cuaca kanan header seperti kartu UI 3
