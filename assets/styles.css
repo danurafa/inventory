@@ -23129,3 +23129,13 @@ html body.theme-glass.theme-light.theme-industrial #toast-container .inventory-t
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #reset-btn-wrapper button { justify-content:center !important; padding:6px 0 !important; }
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar #reset-btn-wrapper button > span { display:none !important; }
 }
+
+/* UI 7 sidebar repair: fit the whole menu in the mobile drawer so admin items are not hidden. */
+@media (max-width:900px) {
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar { padding:12px 12px 10px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar .industrial-sidebar-brand { min-height:48px; margin-bottom:6px; padding:4px 44px 8px 7px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar nav { padding-bottom:8px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar nav > div:first-child { padding:3px 11px 4px !important; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar .industrial-nav-heading { margin:4px 0 1px; padding:3px 11px 2px; }
+  html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.mobile-sidebar-open #inventory-sidebar > div:last-child { padding:8px 2px 0 !important; }
+}
