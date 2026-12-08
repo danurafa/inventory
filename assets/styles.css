@@ -23173,6 +23173,15 @@ html body.theme-glass.theme-light.theme-industrial #inventory-sidebar nav > div:
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn {
   color:#d5d2c8 !important;
 }
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn > span {
+  color:#d5d2c8 !important;
+  -webkit-text-fill-color:#d5d2c8 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn:hover > span,
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn:is(.active,.theme-accent-bg) > span {
+  color:#fff8ee !important;
+  -webkit-text-fill-color:#fff8ee !important;
+}
 html body.theme-glass.theme-light.theme-industrial #inventory-sidebar .sidebar-btn > :is(i,svg) {
   color:#c9c7bb !important;
 }
