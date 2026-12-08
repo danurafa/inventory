@@ -23548,3 +23548,28 @@ html body.theme-glass.theme-light.theme-industrial select option:disabled {
   color:#8a877d !important;
   -webkit-text-fill-color:#8a877d !important;
 }
+
+/* UI 7 — Barang Masuk: "Kategori" di panel info form sebelumnya abu terang
+   (#e5e7eb dari override global V203) sehingga nyaris hilang di kanvas krem.
+   Selaraskan nilai info (Kategori/Satuan/Warna) dengan palet editorial. */
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-masuk #form-masuk #masuk-item-info {
+  background:#f7f5ee !important;
+  border-color:#d6d0c3 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-masuk #form-masuk #masuk-item-info span {
+  color:#55564f !important;
+  -webkit-text-fill-color:#55564f !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-masuk #form-masuk #masuk-item-info #info-masuk-jenis,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-masuk #form-masuk #masuk-item-info #info-masuk-satuan,
+html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-masuk #form-masuk #masuk-item-info #info-masuk-warna {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+}
+/* Kolom tabel Barang Masuk yang memakai opacity-80 (Tanggal/ID Barang/Warna/
+   Kategori/Lebar/Ukuran/Satuan) jadi terlalu pudar di kanvas krem UI 7. */
+html body.theme-glass.theme-light.theme-industrial #tab-masuk #masuk-table-body td.opacity-80 {
+  opacity:1 !important;
+  color:#55564f !important;
+  -webkit-text-fill-color:#55564f !important;
+}
