@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `e5e84dc`
+HEAD `acc7287`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=tampilan-rapi-20261208
-assets/app.js?v=tampilan-rapi-20261208
+assets/styles.css?v=kategori-pop-20261208
+assets/app.js?v=kategori-pop-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+acc7287  style: samakan warna Kategori di info Barang Masuk UI 5
 e5e84dc  style: beri jarak teks dengan thumbnail di daftar tema mobile
 eb3e4da  style: ringkas daftar tema Tampilan Aplikasi di mobile
 3463844  style: warna border kartu cuaca menyesuaikan tema tiap UI
