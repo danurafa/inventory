@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `fe28c27`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `2fd5f3d`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -359,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `fe28c27`
-- `index.html` → `assets/app.js?v=sidebar-user-20261208`
-- `index.html` → `assets/styles.css?v=sidebar-user-20261208`
+HEAD `2fd5f3d`
+- `index.html` → `assets/app.js?v=sidebar-hover-20261208`
+- `index.html` → `assets/styles.css?v=sidebar-hover-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `2fd5f3d` — style: samakan hover menu Manajemen User dengan menu sidebar lain UI 5
 - `fe28c27` — style: samakan warna ikon Manajemen User di sidebar UI 5
 - `15482cc` — feat: reset otomatis isian form saat pindah menu
 - `acc7287` — style: samakan warna Kategori di info Barang Masuk UI 5
