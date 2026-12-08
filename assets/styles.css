@@ -23353,3 +23353,96 @@ html body.theme-glass.theme-light.theme-industrial #inventory-print-options #pri
 html body.theme-glass.theme-light.theme-industrial #inventory-print-options #print-continue:hover {
   background:#a34627 !important;
 }
+
+/* UI 7 — Barang Keluar: satu tombol Detail saja di desktop.
+   Tombol cadangan ".keluar-detail-mobile" hanya dipakai oleh kartu mobile. */
+@media (min-width:768px) {
+  html body.theme-glass.theme-light.theme-industrial:not(#lg2a):not(#lg2b):not(#lg2c):not(#lg2d):not(#lg2e):not(#lg2f) #inventory-main-content #keluar-table-body .keluar-detail-mobile {
+    display:none !important;
+  }
+}
+
+/* UI 7 — Barang Keluar: panel & kartu item PO memakai kanvas krem editorial.
+   Aturan V124 mewarnai kartu dan input Qty jadi gelap untuk semua tema;
+   di UI 7 teks navy di atas latar gelap itu nyaris tidak terbaca. */
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-panel {
+  background:#f7f5ee !important;
+  border:1px solid #d6d0c3 !important;
+  border-radius:3px !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-panel #keluar-total-qty,
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-panel > div:first-child > span {
+  color:#b84f2d !important;
+  -webkit-text-fill-color:#b84f2d !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-po-ready-info {
+  color:#77766e !important;
+  -webkit-text-fill-color:#77766e !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container > [data-keluar-row] {
+  background:#fffefa !important;
+  border:1px solid #e0dacd !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container [data-keluar-title] {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container [data-keluar-meta] {
+  color:#77766e !important;
+  -webkit-text-fill-color:#77766e !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container [data-keluar-note] {
+  color:#a35235 !important;
+  -webkit-text-fill-color:#a35235 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container label {
+  color:#615f56 !important;
+  -webkit-text-fill-color:#615f56 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container input {
+  color:#292b26 !important;
+  -webkit-text-fill-color:#292b26 !important;
+  background:#fffefa !important;
+  border:1px solid #c9c3b7 !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container input[data-keluar-qty] {
+  font-weight:700 !important;
+  text-align:right;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container input:focus {
+  border-color:#b84f2d !important;
+  box-shadow:0 0 0 3px rgba(184,79,45,.13) !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-items-container input:disabled {
+  color:#8a877d !important;
+  -webkit-text-fill-color:#8a877d !important;
+  background:#f2efe7 !important;
+}
+
+/* UI 7 — Barang Keluar: angka Qty memakai aksen rust, bukan navy bawaan
+   tema terang. Berlaku untuk kolom Total Qty Keluar dan detail per barang. */
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-table-body tr.keluar-card-row > td:nth-child(6) {
+  color:#b84f2d !important;
+  -webkit-text-fill-color:#b84f2d !important;
+  font-weight:700 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-table-body .keluar-detail-item > td:nth-child(10) {
+  color:#b84f2d !important;
+  -webkit-text-fill-color:#b84f2d !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar #keluar-table-body tr.keluar-detail-row tfoot tr > td:nth-child(2) {
+  color:#b84f2d !important;
+  -webkit-text-fill-color:#b84f2d !important;
+}
+html body.theme-glass.theme-light.theme-industrial #tab-keluar thead th {
+  color:#55564f !important;
+  -webkit-text-fill-color:#55564f !important;
+}
