@@ -225,10 +225,16 @@
                 ? `${INVENTORY_UI_PREFERENCE_KEY}:pop:${encodeURIComponent(String(accountId))}`
                 : `${INVENTORY_UI_PREFERENCE_KEY}:pop`;
         }
+        function localIndustrialUiPreferenceKey(user) {
+            const accountId = user?.id || user?.username;
+            return accountId
+                ? `${INVENTORY_UI_PREFERENCE_KEY}:industrial:${encodeURIComponent(String(accountId))}`
+                : `${INVENTORY_UI_PREFERENCE_KEY}:industrial`;
+        }
 
         // Preferensi desain UI disimpan pada akun Worker.
         function normalizeAccountUiPreference(value) {
-            return ['classic', 'crystal', 'soft', 'neon', 'pop', 'ink'].includes(value) ? value : 'classic';
+            return ['classic', 'crystal', 'soft', 'neon', 'pop', 'ink', 'industrial'].includes(value) ? value : 'classic';
         }
 
         function accountPreferenceFromMode(mode) {
@@ -241,7 +247,8 @@
             const localNeonPreference = localStorage.getItem(localNeonUiPreferenceKey(user)) === 'neon';
             const localPopPreference = localStorage.getItem(localPopUiPreferenceKey(user)) === 'pop';
             const localInkPreference = localStorage.getItem(localInkUiPreferenceKey(user)) === 'ink';
-            const preference = localSoftPreference ? 'soft' : localNeonPreference ? 'neon' : localPopPreference ? 'pop' : localInkPreference ? 'ink' : normalizeAccountUiPreference(user.uiPreference);
+            const localIndustrialPreference = localStorage.getItem(localIndustrialUiPreferenceKey(user)) === 'industrial';
+            const preference = localIndustrialPreference ? 'industrial' : localSoftPreference ? 'soft' : localNeonPreference ? 'neon' : localPopPreference ? 'pop' : localInkPreference ? 'ink' : normalizeAccountUiPreference(user.uiPreference);
             user.uiPreference = preference;
             const mode = ['classic','neon','ink'].includes(preference) ? 'dark' : 'light';
             localStorage.setItem(INVENTORY_THEME_KEY, mode);
@@ -254,7 +261,7 @@
         async function saveAccountUiPreference(preference) {
             if (!workerToken || !window.gudangAppDb?.currentUser) return;
             const uiPreference = normalizeAccountUiPreference(preference);
-            if (uiPreference === 'soft' || uiPreference === 'neon' || uiPreference === 'pop' || uiPreference === 'ink') return;
+            if (uiPreference === 'soft' || uiPreference === 'neon' || uiPreference === 'pop' || uiPreference === 'ink' || uiPreference === 'industrial') return;
             try {
                 const result = await workerRequest('/api/me/ui-preference', {
                     method: 'PUT',
@@ -1828,7 +1835,7 @@
             const mode = ['classic','neon','ink'].includes(selected) ? 'dark' : 'light';
             localStorage.setItem(INVENTORY_UI_PREFERENCE_KEY, selected);
             localStorage.setItem(INVENTORY_THEME_KEY, mode);
-            if (selected === 'soft' || selected === 'neon' || selected === 'pop' || selected === 'ink') {
+            if (selected === 'soft' || selected === 'neon' || selected === 'pop' || selected === 'ink' || selected === 'industrial') {
                 localStorage.setItem('gudang_inventory_sidebar_collapsed', 'false');
                 document.getElementById('inventory-app-layout')?.classList.remove('sidebar-collapsed');
             }
@@ -1841,26 +1848,37 @@
                     localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
                     localStorage.removeItem(localPopUiPreferenceKey(currentUser));
                     localStorage.removeItem(localInkUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localIndustrialUiPreferenceKey(currentUser));
                 } else if (selected === 'neon') {
                     localStorage.setItem(localNeonUiPreferenceKey(currentUser), 'neon');
                     localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
                     localStorage.removeItem(localPopUiPreferenceKey(currentUser));
                     localStorage.removeItem(localInkUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localIndustrialUiPreferenceKey(currentUser));
                 } else if (selected === 'pop') {
                     localStorage.setItem(localPopUiPreferenceKey(currentUser), 'pop');
                     localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
                     localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
                     localStorage.removeItem(localInkUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localIndustrialUiPreferenceKey(currentUser));
                 } else if (selected === 'ink') {
                     localStorage.setItem(localInkUiPreferenceKey(currentUser), 'ink');
                     localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
                     localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
                     localStorage.removeItem(localPopUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localIndustrialUiPreferenceKey(currentUser));
+                } else if (selected === 'industrial') {
+                    localStorage.setItem(localIndustrialUiPreferenceKey(currentUser), 'industrial');
+                    localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localPopUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localInkUiPreferenceKey(currentUser));
                 } else {
                     localStorage.removeItem(localSoftUiPreferenceKey(currentUser));
                     localStorage.removeItem(localNeonUiPreferenceKey(currentUser));
                     localStorage.removeItem(localPopUiPreferenceKey(currentUser));
                     localStorage.removeItem(localInkUiPreferenceKey(currentUser));
+                    localStorage.removeItem(localIndustrialUiPreferenceKey(currentUser));
                 }
                 currentUser.uiPreference = selected;
                 window.activeUserSession = currentUser;
@@ -1868,7 +1886,7 @@
                 await saveAccountUiPreference(selected);
             }
             window.closeAppearancePanel();
-            const themeName = selected === 'soft' ? 'Soft Neutral UI 3' : selected === 'neon' ? 'Black Cyan UI 4' : selected === 'pop' ? 'Color Pop UI 5' : selected === 'ink' ? 'Ink & Brass UI 6' : selected === 'crystal' ? 'Liquid Glass UI 2' : 'Classic Glass';
+            const themeName = selected === 'industrial' ? 'Editorial Industrial UI 7' : selected === 'soft' ? 'Soft Neutral UI 3' : selected === 'neon' ? 'Black Cyan UI 4' : selected === 'pop' ? 'Color Pop UI 5' : selected === 'ink' ? 'Ink & Brass UI 6' : selected === 'crystal' ? 'Liquid Glass UI 2' : 'Classic Glass';
             showToast(`${themeName} diaktifkan.`);
         };
 
@@ -1888,7 +1906,7 @@
             // Tanpa ini, pergantian UI menghapus inventory-authenticated
             // sehingga header baru muncul kembali setelah halaman di-reload.
             const isAuthenticated = document.body.classList.contains('inventory-authenticated');
-            const themeClass = selected === 'soft' ? 'theme-light theme-soft' : selected === 'pop' ? 'theme-light theme-pop' : selected === 'neon' ? 'theme-dark theme-neon' : selected === 'ink' ? 'theme-dark theme-ink' : safeMode === 'light' ? 'theme-light theme-crystal' : 'theme-dark theme-classic';
+            const themeClass = selected === 'industrial' ? 'theme-light theme-industrial' : selected === 'soft' ? 'theme-light theme-soft' : selected === 'pop' ? 'theme-light theme-pop' : selected === 'neon' ? 'theme-dark theme-neon' : selected === 'ink' ? 'theme-dark theme-ink' : safeMode === 'light' ? 'theme-light theme-crystal' : 'theme-dark theme-classic';
             document.body.className = `min-h-screen flex flex-col antialiased theme-glass ${themeClass}`;
             if (isAuthenticated) document.body.classList.add('inventory-authenticated');
 
@@ -1898,6 +1916,7 @@
             const neonBtn = document.getElementById('theme-neon-btn');
             const popBtn = document.getElementById('theme-pop-btn');
             const inkBtn = document.getElementById('theme-ink-btn');
+            const industrialBtn = document.getElementById('theme-industrial-btn');
             if (classicBtn) {
                 classicBtn.classList.toggle('active', selected === 'classic');
                 classicBtn.setAttribute('aria-pressed', String(selected === 'classic'));
@@ -1922,25 +1941,32 @@
                 inkBtn.classList.toggle('active', selected === 'ink');
                 inkBtn.setAttribute('aria-pressed', String(selected === 'ink'));
             }
+            if (industrialBtn) {
+                industrialBtn.classList.toggle('active', selected === 'industrial');
+                industrialBtn.setAttribute('aria-pressed', String(selected === 'industrial'));
+            }
             const classicCard = document.getElementById('theme-classic-card');
             const crystalCard = document.getElementById('theme-crystal-card');
             const softCard = document.getElementById('theme-soft-card');
             const neonCard = document.getElementById('theme-neon-card');
             const popCard = document.getElementById('theme-pop-card');
             const inkCard = document.getElementById('theme-ink-card');
+            const industrialCard = document.getElementById('theme-industrial-card');
             if (classicCard) classicCard.classList.toggle('active', selected === 'classic');
             if (crystalCard) crystalCard.classList.toggle('active', selected === 'crystal');
             if (softCard) softCard.classList.toggle('active', selected === 'soft');
             if (neonCard) neonCard.classList.toggle('active', selected === 'neon');
             if (popCard) popCard.classList.toggle('active', selected === 'pop');
             if (inkCard) inkCard.classList.toggle('active', selected === 'ink');
+            if (industrialCard) industrialCard.classList.toggle('active', selected === 'industrial');
             const themeNames = {
                 classic: 'Classic Glass',
                 crystal: 'Liquid Glass',
                 soft: 'Soft Neutral UI 3',
                 neon: 'Black Cyan UI 4',
                 pop: 'Color Pop UI 5',
-                ink: 'Ink & Brass UI 6'
+                ink: 'Ink & Brass UI 6',
+                industrial: 'Editorial Industrial UI 7'
             };
             const appearanceLabel = document.getElementById('appearance-current-label');
             if (appearanceLabel) appearanceLabel.textContent = `${themeNames[selected]} aktif`;
@@ -4099,6 +4125,20 @@
             window.runDashboardSearch();
         };
 
+        window.filterIndustrialLedger = function(event) {
+            const query = String(event?.target?.value || '').trim().toLocaleLowerCase('id-ID');
+            const rows = [...document.querySelectorAll('#industrial-stock-body tr:not(.industrial-empty-row)')];
+            let visible = 0;
+            rows.forEach(row => {
+                row.hidden = Boolean(query) && !row.textContent.toLocaleLowerCase('id-ID').includes(query);
+                if (!row.hidden) visible += 1;
+            });
+            const emptyState = document.getElementById('industrial-search-empty');
+            if (emptyState) emptyState.hidden = !query || visible > 0 || rows.length === 0;
+            const count = document.getElementById('industrial-stock-count');
+            if (count) count.textContent = query ? `${visible} / ${rows.length} SKU COCOK` : `${rows.length} SKU TERDAFTAR`;
+        };
+
         // Render Dashboard & Charts
         window.renderDashboard = function() {
             const totalSku = window.gudangAppDb.items.length;
@@ -4114,6 +4154,54 @@
             document.getElementById('stat-keluar').textContent = totalKeluar.toLocaleString('id-ID');
             document.getElementById('stat-po').textContent = totalPo.toLocaleString('id-ID');
             document.getElementById('stat-retur').textContent = totalRetur.toLocaleString('id-ID');
+
+            const industrialFmt = value => Number(value || 0).toLocaleString('id-ID');
+            const industrialSet = (id, value) => {
+                const target = document.getElementById(id);
+                if (target) target.textContent = value;
+            };
+            industrialSet('industrial-stat-stock', industrialFmt(totalStok));
+            industrialSet('industrial-stat-sku', industrialFmt(totalSku));
+            industrialSet('industrial-stat-po', industrialFmt(totalPo));
+            industrialSet('industrial-stat-in', industrialFmt(totalMasuk));
+            industrialSet('industrial-stat-out', industrialFmt(totalKeluar));
+            industrialSet('industrial-date', new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+            }).format(new Date()).toUpperCase());
+
+            const industrialItems = [...window.gudangAppDb.items].sort((a,b) => String(a.id).localeCompare(String(b.id), 'id'));
+            const industrialLowItems = industrialItems.filter(item => Number(item.stok || 0) < Number(item.min || 0))
+                .sort((a,b) => (Number(a.stok || 0) / Math.max(1, Number(a.min || 0))) - (Number(b.stok || 0) / Math.max(1, Number(b.min || 0))));
+            const industrialStockBody = document.getElementById('industrial-stock-body');
+            if (industrialStockBody) industrialStockBody.innerHTML = industrialItems.map((item,index) => {
+                const stock = Number(item.stok || 0), min = Number(item.min || 0), isLow = stock < min;
+                const stockWidth = Math.max(2, Math.min(100, min > 0 ? stock / min * 100 : 100));
+                return `<tr class="${isLow ? 'is-low' : ''}">
+                    <td class="industrial-row-number">${String(index + 1).padStart(2,'0')}</td>
+                    <td><button type="button" class="industrial-item-link" data-action="switch-tab" data-tab="master"><strong>${esc(window.displayItemName(item.id, item.nama))}</strong><small>${esc(item.id)}</small></button></td>
+                    <td>${esc(item.jenis || '—')}</td>
+                    <td class="industrial-qty"><b>${industrialFmt(stock)}</b><span class="industrial-stock-meter"><i style="width:${stockWidth}%"></i></span></td>
+                    <td>${industrialFmt(min)} <small>${esc(item.satuan || '')}</small></td>
+                    <td><span class="industrial-state ${isLow ? 'is-low' : ''}"><i></i>${isLow ? 'LOW' : 'STABLE'}</span></td>
+                </tr>`;
+            }).join('') || '<tr class="industrial-empty-row"><td colspan="6" class="industrial-empty">Belum ada data barang pada register.</td></tr>';
+            industrialSet('industrial-stock-count', `${industrialFmt(industrialItems.length)} SKU TERDAFTAR`);
+            const industrialSearch = document.getElementById('industrial-search');
+            if (industrialSearch) window.filterIndustrialLedger({ target: industrialSearch });
+            industrialSet('industrial-low-count', String(industrialLowItems.length).padStart(2,'0'));
+            const industrialLowList = document.getElementById('industrial-low-list');
+            if (industrialLowList) industrialLowList.innerHTML = industrialLowItems.slice(0,4).map(item => {
+                const gap = Math.max(0, Number(item.min || 0) - Number(item.stok || 0));
+                return `<button type="button" class="industrial-exception-row" data-action="switch-tab" data-tab="master"><span class="industrial-exception-mark">!</span><span><b>${esc(window.displayItemName(item.id, item.nama))}</b><small>${esc(item.id)} · minimum ${industrialFmt(item.min)}</small></span><strong>−${industrialFmt(gap)}</strong></button>`;
+            }).join('') || '<p class="industrial-clear-state">Tidak ada item di bawah batas minimum.</p>';
+
+            const industrialLogs = [
+                ...window.gudangAppDb.masuk.map(row => ({ date: row.tanggal, verb: 'INBOUND', name: row.nama, qty: Number(row.qty || 0), id: row.id })),
+                ...window.gudangAppDb.keluar.map(row => ({ date: row.tanggal, verb: 'OUTBOUND', name: row.nama, qty: -Number(row.qty || 0), id: row.id })),
+                ...window.gudangAppDb.retur.map(row => ({ date: row.tanggal, verb: 'RETURN', name: row.nama, qty: Number(row.qty || 0), id: row.id }))
+            ].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,4);
+            const industrialActivity = document.getElementById('industrial-activity-list');
+            if (industrialActivity) industrialActivity.innerHTML = industrialLogs.map(log => `<div class="industrial-activity-row"><time>${esc(log.date || '—')}</time><span><b>${esc(log.verb)}</b><small>${esc(log.name || log.id || 'Item')}</small></span><strong class="${log.qty < 0 ? 'is-out' : ''}">${log.qty > 0 ? '+' : ''}${industrialFmt(log.qty)}</strong></div>`).join('') || '<p class="industrial-clear-state">Belum ada pergerakan barang.</p>';
 
             // Top SKU sudah ditampilkan pada slider Analisis Grafik Inventory.
 
@@ -7157,9 +7245,17 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
             function updateToggleIcon() {
                 const mobileOpen = layout.classList.contains('mobile-sidebar-open');
                 const collapsed = layout.classList.contains('sidebar-collapsed');
-                const showOpen = isMobile() ? !mobileOpen : collapsed;
-                button.innerHTML = '<svg class="sidebar-toggle-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
+                const state = isMobile() ? (mobileOpen ? 'mobile-open' : 'mobile-closed') : (collapsed ? 'collapsed' : 'expanded');
+                const icons = {
+                    expanded: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"></rect><path d="M9 4v16M15 9l-3 3 3 3"></path>',
+                    collapsed: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"></rect><path d="M9 4v16M12 9l3 3-3 3"></path>',
+                    'mobile-closed': '<path d="M4 7h16M4 12h16M4 17h16"></path>',
+                    'mobile-open': '<path d="m6 6 12 12M18 6 6 18"></path>'
+                };
+                button.dataset.sidebarState = state;
+                button.innerHTML = `<svg class="sidebar-toggle-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${icons[state]}</svg>`;
                 button.setAttribute('aria-expanded', String(isMobile() ? mobileOpen : !collapsed));
+                button.setAttribute('aria-label', state === 'mobile-open' ? 'Tutup menu' : state === 'mobile-closed' ? 'Buka menu' : state === 'collapsed' ? 'Perbesar menu' : 'Kecilkan menu');
                 button.title = isMobile()
                     ? (mobileOpen ? 'Tutup menu' : 'Buka menu')
                     : (collapsed ? 'Perbesar menu' : 'Kecilkan menu');
