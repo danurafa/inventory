@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `976cbb7`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `5afc2fe`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `976cbb7`
-- `index.html` → `assets/app.js?v=ui3-mobile2-20261208`
-- `index.html` → `assets/styles.css?v=ui3-mobile2-20261208`
+HEAD `5afc2fe`
+- `index.html` → `assets/app.js?v=ui3-noticker-20261208`
+- `index.html` → `assets/styles.css?v=ui3-noticker-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `5afc2fe` — style: sembunyikan tulisan berjalan header di semua UI kecuali UI 3
 - `976cbb7` — fix: rapikan mode mobile UI 3 (KPI, panel tampilan, sidebar)
 - `58858d8` — feat: cuaca ikuti lokasi PC dengan fallback Rancaekek
 - `5696c3f` — fix: cuaca UI 3 sesuaikan kondisi dengan endapan dan tutupan awan
