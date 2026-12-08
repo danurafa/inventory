@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `5aa482d`
+HEAD `2ad78cf`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-theme-icon-bright-20261208
-assets/app.js?v=ui7-theme-icon-bright-20261208
+assets/styles.css?v=ui7-sidebar-label-20261208
+assets/app.js?v=ui7-sidebar-label-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+2ad78cf  style: terangkan warna font menu sidebar UI 7 saat terbuka
 5aa482d  style: terangkan ikon tema dan label footer sidebar UI 7
 2397451  style: perkecil logo sidebar UI 7 dan pertajam kontras mark
 fc6a00f  style: sembunyikan kotak ikon menu sidebar kecil UI 7
