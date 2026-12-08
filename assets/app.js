@@ -1403,6 +1403,24 @@
             return weatherPosition;
         };
 
+        // UI 1-6 (kecuali UI 3): cuaca tampil di sisi kanan header.
+        // UI 3 tetap di dalam sapaan karena header-nya memakai grid khusus.
+        const syncWeatherWidgetPlacement = () => {
+            const widget = document.getElementById('inventory-weather-widget');
+            if (!widget) return;
+            if (document.body.classList.contains('theme-soft')) {
+                const greeting = document.getElementById('inventory-greeting-title');
+                if (greeting && widget.parentElement !== greeting) greeting.appendChild(widget);
+                return;
+            }
+            const actions = document.getElementById('header-actions-group');
+            if (actions && widget.parentElement !== actions) {
+                const clock = document.getElementById('live-clock');
+                actions.insertBefore(widget, clock || actions.firstElementChild || null);
+            }
+        };
+        window.syncWeatherWidgetPlacement = syncWeatherWidgetPlacement;
+
         // Ikon cuaca aktual dari Open-Meteo (tanpa API key) mengikuti lokasi PC.
         // Data diperbarui berkala; bila koneksi gagal, sapaan tetap berjalan normal.
         window.updateInventoryWeather = async function() {
@@ -1885,6 +1903,7 @@
             if (legacyLabel) legacyLabel.textContent = themeNames[selected];
             const legacyToggle = document.getElementById('theme-mode-toggle');
             if (legacyToggle) legacyToggle.setAttribute('aria-label', `${themeNames[selected]} aktif`);
+            window.syncWeatherWidgetPlacement?.();
         };
 
         window.updateClock = function() {

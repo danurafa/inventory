@@ -21266,6 +21266,25 @@ html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):
 }
 #inventory-weather-location { display: none; }
 
+/* >>> CUACA DI KANAN HEADER (begin)
+   UI 1-6 kecuali UI 3: widget cuaca dipindahkan oleh JS ke grup aksi kanan.
+   Di layar kecil disembunyikan agar grid tombol header mobile tetap rapi
+   (perilaku lama: cuaca memang tidak tampil di header mobile). */
+#header-actions-group > #inventory-weather-widget {
+  flex: 0 0 auto;
+  margin-right: 2px;
+}
+/* Di layar sedang widget diringkas jadi ikon saja supaya tombol kanan
+   (jam, user, Export CSV) tidak terdesak. */
+@media screen and (max-width: 1024px) {
+  #header-actions-group > #inventory-weather-widget { gap: 0; margin-right: 0; }
+  #header-actions-group > #inventory-weather-widget .inventory-weather-copy { display: none !important; }
+}
+@media screen and (max-width: 767px) {
+  #header-actions-group > #inventory-weather-widget { display: none !important; }
+}
+/* <<< CUACA DI KANAN HEADER (end) */
+
 /* TEMP UI5: tombol Cetak SJ per baris di Barang Keluar ikut warnanya. */
 html body.theme-glass.theme-light.theme-pop:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14) #inventory-app-layout #inventory-main-content #tab-keluar #keluar-table-body button[data-action="print-sj"]:not(:disabled) {
   background: var(--pp-violet-soft) !important;
