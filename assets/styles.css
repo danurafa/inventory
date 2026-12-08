@@ -22356,3 +22356,36 @@ html body #tab-po #po-items-container [data-po-field="stok"].po-stock-empty {
   }
 }
 /* <<< STOK PO MASUK BERKEDIP (end) */
+
+/* >>> TOMBOL BACKUP JSON UI 6 (begin)
+   Tombol "Download Backup JSON" disamakan dengan tombol utama UI 6
+   (Ink & Brass): latar kuningan, teks gelap, hover lebih terang.
+   Hanya tema UI 6 (theme-ink); tema lain tidak berubah. */
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8)
+  #tab-backup button[data-action="download-inventory-backup"] {
+  background: var(--ink-brass) !important;
+  background-image: none !important;
+  border: 1px solid var(--ink-brass) !important;
+  color: var(--ink-brass-ink) !important;
+  -webkit-text-fill-color: var(--ink-brass-ink) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8)
+  #tab-backup button[data-action="download-inventory-backup"] * {
+  color: var(--ink-brass-ink) !important;
+  -webkit-text-fill-color: var(--ink-brass-ink) !important;
+  stroke: var(--ink-brass-ink) !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8)
+  #tab-backup button[data-action="download-inventory-backup"]:hover {
+  background: var(--ink-brass-hi) !important;
+  border-color: var(--ink-brass-hi) !important;
+}
+html body.theme-glass.theme-ink:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8)
+  #tab-backup button[data-action="download-inventory-backup"]:active {
+  background: #b8954f !important;
+  border-color: #b8954f !important;
+}
+/* <<< TOMBOL BACKUP JSON UI 6 (end) */
