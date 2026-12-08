@@ -23191,3 +23191,43 @@ html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appe
 @media (min-width:901px) {
   html body.theme-glass.theme-light.theme-industrial #inventory-app-layout.sidebar-collapsed #inventory-sidebar .industrial-brand-mark svg { width:15px; height:15px; }
 }
+
+/* UI 7: ikon Tampilan Aplikasi + label Reset Data jangan tertimpa warna gelap
+   dari aturan tema terang global (#123b65 / #173957) sehingga tidak terlihat. */
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn > :is(i,svg),
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn .appearance-open-arrow {
+  color:#f0b79c !important;
+  -webkit-text-fill-color:#f0b79c !important;
+  stroke:#f0b79c !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn > :is(i,svg):first-child {
+  background:#544035 !important;
+  border-color:#7d5a48 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn:hover > :is(i,svg),
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #open-appearance-btn:hover .appearance-open-arrow {
+  color:#ffe0cf !important;
+  -webkit-text-fill-color:#ffe0cf !important;
+  stroke:#ffe0cf !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn-wrapper button :is(span,i,svg) {
+  color:#ecb39c !important;
+  -webkit-text-fill-color:#ecb39c !important;
+  stroke:#ecb39c !important;
+}
+html body.theme-glass.theme-light.theme-industrial #inventory-sidebar #reset-btn-wrapper button:hover :is(span,i,svg) {
+  color:#ffd6c4 !important;
+  -webkit-text-fill-color:#ffd6c4 !important;
+  stroke:#ffd6c4 !important;
+}
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .v129-appearance-icon {
+  color:#a64729 !important;
+  background:#f5e9dd !important;
+  border:1px solid #ddc3ae !important;
+  box-shadow:none !important;
+}
+html body.theme-glass.theme-light.theme-industrial #appearance-panel .v129-appearance-icon svg {
+  color:#a64729 !important;
+  stroke:#a64729 !important;
+  fill:none !important;
+}
