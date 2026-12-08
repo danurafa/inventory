@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `9511845`
+HEAD `8ae5e48`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-add-po-btn-20261208
-assets/app.js?v=ui7-add-po-btn-20261208
+assets/styles.css?v=ui7-hide-dari-master-20261208
+assets/app.js?v=ui7-hide-dari-master-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+8ae5e48  style: hapus label dari master di baris item PO UI 7
 9511845  style: kecilkan font tombol tambah barang PO UI 7 agar tidak patah
 c0ceb61  style: padatkan form master dan PO UI 7 agar register 10 baris tanpa ruang kosong
 b94f339  style: seragamkan pagination 10 baris dan hapus zebra tabel UI 7
