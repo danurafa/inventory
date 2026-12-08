@@ -1345,14 +1345,74 @@
             else title.textContent = name ? `${greeting}, ${name}!` : `${greeting}!`;
         };
 
-        // Ikon cuaca aktual Kabupaten Bandung (Rancaekek) dari Open-Meteo (tanpa API key).
+        // Cuaca: ikuti lokasi PC bila diizinkan, kalau tidak pakai Rancaekek.
+        const WEATHER_FALLBACK = { lat: -6.96028, lon: 107.7575, label: 'Rancaekek' };
+        const WEATHER_POS_KEY = 'inventory-weather-position-v1';
+        let weatherPosition = null;
+
+        const readStoredWeatherPosition = () => {
+            try {
+                const raw = localStorage.getItem(WEATHER_POS_KEY);
+                if (!raw) return null;
+                const pos = JSON.parse(raw);
+                if (Number.isFinite(Number(pos?.lat)) && Number.isFinite(Number(pos?.lon))) {
+                    return { lat: Number(pos.lat), lon: Number(pos.lon), label: String(pos.label || 'Lokasi Anda'), ts: Number(pos.ts) || 0 };
+                }
+            } catch (error) { /* localStorage bisa diblokir */ }
+            return null;
+        };
+        const saveWeatherPosition = (pos) => {
+            try { localStorage.setItem(WEATHER_POS_KEY, JSON.stringify({ ...pos, ts: Date.now() })); } catch (error) {}
+        };
+        const requestWeatherPosition = () => new Promise((resolve) => {
+            if (!navigator.geolocation) { resolve(null); return; }
+            navigator.geolocation.getCurrentPosition(
+                (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
+                () => resolve(null),
+                { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 }
+            );
+        });
+        const describeWeatherPosition = async (pos) => {
+            try {
+                const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.lat}&longitude=${pos.lon}&localityLanguage=id`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) {
+                    const d = await res.json();
+                    const name = d.city || d.locality || d.principalSubdivision || d.countryName || '';
+                    if (name) return name;
+                }
+            } catch (error) { /* abaikan, pakai label umum */ }
+            return 'Lokasi Anda';
+        };
+        const ensureWeatherPosition = async (force = false) => {
+            if (!force) {
+                const stored = weatherPosition || readStoredWeatherPosition();
+                // Lokasi tersimpan dipakai maksimal 12 jam; setelah itu cek ulang
+                // supaya tetap akurat kalau PC dipindah.
+                if (stored && stored.ts && Date.now() - stored.ts < 12 * 60 * 60 * 1000) {
+                    weatherPosition = stored;
+                    return stored;
+                }
+                if (stored) weatherPosition = stored;
+            }
+            const fix = await requestWeatherPosition();
+            if (!fix) return weatherPosition;
+            const label = await describeWeatherPosition(fix);
+            weatherPosition = { ...fix, label, ts: Date.now() };
+            saveWeatherPosition(weatherPosition);
+            return weatherPosition;
+        };
+
+        // Ikon cuaca aktual dari Open-Meteo (tanpa API key) mengikuti lokasi PC.
         // Data diperbarui berkala; bila koneksi gagal, sapaan tetap berjalan normal.
         window.updateInventoryWeather = async function() {
             const iconEl = document.getElementById('inventory-weather-icon');
             const tempEl = document.getElementById('inventory-weather-temp');
             const descEl = document.getElementById('inventory-weather-desc');
             const widgetEl = document.getElementById('inventory-weather-widget');
+            const locEl = document.getElementById('inventory-weather-location');
             if (!iconEl) return;
+            const pos = weatherPosition || readStoredWeatherPosition() || WEATHER_FALLBACK;
 
             // Emoji cuaca dipilih yang paling konsisten di iOS/Android/Windows
             // (memakai variation selector). Kode 0/1/2 punya variasi malam.
@@ -1437,7 +1497,7 @@
             };
 
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.96028&longitude=107.7575&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=Asia%2FJakarta';
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=auto`;
                 const response = await fetch(url, { cache: 'no-store' });
                 if (!response.ok) throw new Error('Weather request failed');
                 const data = await response.json();
@@ -1447,24 +1507,27 @@
                 const resolved = resolveWeather(code, current, isNight);
                 const currentWx = resolved.key;
                 iconEl.innerHTML = wxIcons[currentWx] || wxIcons.sebagian;
-                iconEl.title = `Cuaca Kabupaten Bandung: ${resolved.label}`;
-                iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${resolved.label}`);
+                iconEl.title = `Cuaca ${pos.label}: ${resolved.label}`;
+                iconEl.setAttribute('aria-label', `Cuaca ${pos.label}: ${resolved.label}`);
+                if (locEl) locEl.textContent = pos.label;
                 if (widgetEl) {
                     widgetEl.dataset.wx = currentWx;
-                    widgetEl.title = `Rancaekek, Kabupaten Bandung: ${resolved.label}`;
+                    widgetEl.title = `${pos.label}: ${resolved.label} · Klik untuk perbarui lokasi`;
+                    widgetEl.setAttribute('aria-label', `Cuaca ${pos.label}: ${resolved.label}`);
                 }
                 if (descEl) descEl.textContent = resolved.label;
                 if (tempEl && Number.isFinite(Number(current.temperature_2m))) {
                     const temp = Math.round(Number(current.temperature_2m));
                     tempEl.textContent = `${temp}°C`;
                     const humidity = Number(current.relative_humidity_2m);
-                    tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`
+                    tempEl.title = `Suhu saat ini di ${pos.label}: ${current.temperature_2m}°C`
                         + (Number.isFinite(humidity) ? ` · Kelembapan ${Math.round(humidity)}%` : '');
                 }
             } catch (error) {
                 iconEl.innerHTML = wxIcons.error;
-                iconEl.title = 'Cuaca Kabupaten Bandung belum dapat dimuat';
-                iconEl.setAttribute('aria-label', 'Cuaca Kabupaten Bandung belum dapat dimuat');
+                iconEl.title = `Cuaca ${pos.label} belum dapat dimuat`;
+                iconEl.setAttribute('aria-label', `Cuaca ${pos.label} belum dapat dimuat`);
+                if (locEl) locEl.textContent = pos.label;
                 if (widgetEl) widgetEl.dataset.wx = 'error';
                 if (descEl) descEl.textContent = 'Cuaca tidak tersedia';
                 if (tempEl) tempEl.textContent = '';
@@ -1842,6 +1905,23 @@
         setInterval(updateClock, 1000);
         window.updateHeaderGreeting?.();
         window.updateInventoryWeather?.();
+        // Deteksi lokasi PC sekali; kalau diizinkan, cuaca pindah ke lokasi tersebut.
+        ensureWeatherPosition(false).then((pos) => {
+            if (pos) window.updateInventoryWeather?.();
+        }).catch(() => {});
+        const weatherWidgetEl = document.getElementById('inventory-weather-widget');
+        if (weatherWidgetEl && !weatherWidgetEl.dataset.locationBound) {
+            weatherWidgetEl.dataset.locationBound = '1';
+            const refreshWeatherLocation = async (event) => {
+                if (event) event.preventDefault();
+                const pos = await ensureWeatherPosition(true);
+                if (pos) window.updateInventoryWeather?.();
+            };
+            weatherWidgetEl.addEventListener('click', refreshWeatherLocation);
+            weatherWidgetEl.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') refreshWeatherLocation(event);
+            });
+        }
         setInterval(() => window.updateHeaderGreeting?.(), 60000);
         setInterval(() => window.updateInventoryWeather?.(), 10 * 60 * 1000);
         // Perangkat yang tidur/background bisa melewatkan interval 10 menit;
