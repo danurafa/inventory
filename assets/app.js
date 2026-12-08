@@ -3047,6 +3047,21 @@
                 <div class="flex items-end"><button type="button" data-action="remove-po-item-row" class="po-remove-item-btn w-full h-10 rounded-lg border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1" title="Hapus baris">Hapus</button></div>`;
             host.appendChild(row);
             const select = row.querySelector('[data-po-field="barangId"]'); if (values.barangId) select.value = values.barangId;
+            // Saat edit PO lama yang belum punya warna, isi otomatis dari Master
+            // Barang supaya kolom Warna tidak kosong.
+            const warnaFieldInit = row.querySelector('[data-po-field="warna"]');
+            if (warnaFieldInit && !warnaFieldInit.value.trim() && select.value) {
+                const masterItem = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
+                if (masterItem) warnaFieldInit.value = String(masterItem.warna || '').trim().toUpperCase();
+            }
+            // Warna baris PO mengikuti Master Barang. Dulu kolom ini kosong saat
+            // barang dipilih, sehingga pengguna harus mengetik ulang warnanya.
+            select.addEventListener('change', () => {
+                const warnaField = row.querySelector('[data-po-field="warna"]');
+                if (!warnaField) return;
+                const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
+                warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
+            });
             refreshPoItemRowIds();
         };
         window.refreshPoItemRowIds = function() {
@@ -3087,7 +3102,11 @@
                     if (!item) throw new Error('Barang tidak ditemukan.');
                     await sendOperation('po.update',{id,record:{noPoCustomer,tanggal,customer,alamat,barangId:rows[0].barangId,nama:item.nama,warna:rows[0].warna||item.warna||'',jenis:item.jenis,lebar:item.lebar||'',ukuran:item.ukuran||'',satuan:item.satuan,qty:rows[0].qty,siapKirim:rows[0].siapKirim}});
                 } else {
-                    const items = rows.map((r,i)=>({id:i===0?id:`${id}-${String(i+1).padStart(2,'0')}`, ...r}));
+                    const items = rows.map((r,i)=>{
+                        const masterItem = window.gudangAppDb.items.find(x=>x.id===r.barangId);
+                        return { id:i===0?id:`${id}-${String(i+1).padStart(2,'0')}`, ...r,
+                            warna: r.warna || String(masterItem?.warna || '').trim().toUpperCase() };
+                    });
                     await sendOperation('po.batchCreate',{id,noPoCustomer,tanggal,customer,alamat,items});
                 }
                 window.refreshAllViews?.();
