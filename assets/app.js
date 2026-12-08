@@ -1692,8 +1692,22 @@
             const activeBtn = document.getElementById(`nav-${tabId}`);
             if (activeSec) {
                 activeSec.classList.remove('hidden', 'module-enter');
-                void activeSec.offsetWidth;
-                activeSec.classList.add('module-enter');
+                // Dulu `void activeSec.offsetWidth` dipakai untuk me-restart animasi
+                // masuk. Membaca layout tepat setelah mengubah class memicu forced
+                // reflow (bisa puluhan ms di tabel besar). Web Animations API memberi
+                // efek yang sama tanpa memaksa browser menghitung layout saat itu.
+                const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                if (!reduceMotion && typeof activeSec.animate === 'function') {
+                    activeSec.animate(
+                        [
+                            { opacity: 0, transform: 'translate3d(0, 9px, 0)' },
+                            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+                        ],
+                        { duration: 280, easing: 'ease-out' }
+                    );
+                } else if (!reduceMotion) {
+                    activeSec.classList.add('module-enter');
+                }
             }
             if (activeBtn) {
                 activeBtn.className = "sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-left group theme-accent-bg text-white shadow-lg shadow-orange-500/20";
@@ -3726,9 +3740,27 @@
             const softTheme = document.body.classList.contains('theme-soft');
             // V223: chart mengikuti ukuran kotak aslinya (bukan rasio kaku),
             // supaya tinggi fleksibel tanpa membuat sumbu/label gepeng.
-            const hostRect = host.getBoundingClientRect();
-            const W = Math.max(300, Math.round(hostRect.width || 760));
-            const H = Math.max(130, Math.round(hostRect.height || 170));
+            // Ukuran di-cache lewat ResizeObserver supaya renderDashboard() tiap
+            // Cloud Sync tidak membaca layout (getBoundingClientRect) terus-menerus.
+            if (!host._movementSizeObserver && typeof ResizeObserver === 'function') {
+                host._movementSizeObserver = new ResizeObserver(entries => {
+                    const box = entries[0]?.contentRect;
+                    if (!box) return;
+                    const w = Math.round(box.width), h = Math.round(box.height);
+                    const prev = host._movementSize;
+                    host._movementSize = { w, h };
+                    if (!prev || prev.w !== w || prev.h !== h) requestAnimationFrame(drawMovementTrend);
+                });
+                host._movementSizeObserver.observe(host);
+            }
+            let hostSize = host._movementSize;
+            if (!hostSize || !hostSize.w || !hostSize.h) {
+                const hostRect = host.getBoundingClientRect();
+                hostSize = { w: Math.round(hostRect.width), h: Math.round(hostRect.height) };
+                host._movementSize = hostSize;
+            }
+            const W = Math.max(300, hostSize.w || 760);
+            const H = Math.max(130, hostSize.h || 170);
             const signature = JSON.stringify([days, softTheme, W, H, rows.map(r=>[r.label,r.in,r.out])]);
             if (host.querySelector('svg') && signature === lastMovementSignature) {
                 document.querySelectorAll('.movement-range-btn').forEach(btn=>btn.classList.toggle('is-active',Number(btn.dataset.range)===movementTrendRange));
@@ -7135,6 +7167,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
     select.parentNode.insertBefore(wrap,select); wrap.append(trigger,select); select.classList.add('inventory-item-select-native');
     wrap._inventoryPanel=panel;
     let positionFrame=0;
+    let triggerRectCache=null;
     function schedulePositionPanel(){
       if(panel.hidden || !wrap.classList.contains('is-open') || positionFrame) return;
       positionFrame=requestAnimationFrame(()=>{
@@ -7149,9 +7182,10 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
       trigger.disabled=select.disabled;
       trigger.setAttribute('aria-label',value.textContent);
     }
-    function positionPanel(){
+    function positionPanel(rectOverride){
       if(panel.hidden || !wrap.classList.contains('is-open')) return;
-      const rect=trigger.getBoundingClientRect();
+      const rect=rectOverride || trigger.getBoundingClientRect();
+      triggerRectCache=rect;
       const margin=8, gap=6, viewportH=window.innerHeight;
       const below=viewportH-rect.bottom-gap-margin;
       const above=rect.top-gap-margin;
@@ -7166,8 +7200,13 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
         const options=list.querySelectorAll('.inventory-item-select-option');
         const ref=options[0];
         if(ref){
-          const style=getComputedStyle(ref);
-          measureContext.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          // Ukur font sekali per dropdown; getComputedStyle berikutnya memakai
+          // nilai cache supaya tidak memicu style/layout berulang saat dibuka.
+          if(!wrap._inventoryMeasureFont){
+            const style=getComputedStyle(ref);
+            wrap._inventoryMeasureFont=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          }
+          measureContext.font=wrap._inventoryMeasureFont;
           options.forEach(option=>{
             widestOption=Math.max(widestOption,measureContext.measureText(option.textContent).width);
           });
@@ -7195,6 +7234,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
       trigger.setAttribute('aria-expanded','false');
       panel.style.left=''; panel.style.top=''; panel.style.width='';
       panel.style.maxHeight=''; list.style.maxHeight='';
+      triggerRectCache=null;
     }
     wrap._inventoryClose=close;
     function closeOtherDropdowns(){
@@ -7232,20 +7272,25 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
         empty.textContent='Pilihan tidak ditemukan';
         list.append(empty);
       }
-      positionPanel();
+      positionPanel(triggerRectCache || undefined);
     }
     trigger.addEventListener('click',()=>{
       if(panel.hidden){
+        // Baca posisi trigger SEBELUM mengubah DOM. Dengan begitu panel bisa
+        // diposisikan tanpa memaksa browser menghitung layout ulang setelah
+        // render daftar opsi (sumber warning forced reflow).
+        const rectBeforeOpen=trigger.getBoundingClientRect();
         closeOtherDropdowns();
         document.body.appendChild(panel); // Portal: keluar dari card/overflow ancestor.
         wrap.classList.add('is-open');
         panel.hidden=false;
+        triggerRectCache=rectBeforeOpen;
         window.addEventListener('scroll',schedulePositionPanel,{passive:true,capture:true});
         window.addEventListener('resize',schedulePositionPanel,{passive:true});
         trigger.setAttribute('aria-expanded','true');
         search.value='';
         render();
-        positionPanel();
+        positionPanel(rectBeforeOpen);
         search.focus();
       }else close();
     });
@@ -7363,11 +7408,37 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
     return bar;
   }
 
+  // Cache tinggi baris contoh agar pengisian baris kosong tidak membaca layout
+  // (getBoundingClientRect) di setiap render / Cloud Sync.
+  let genericFillerHeightCache = new WeakMap();
+  let genericFillerCacheBound = false;
+  function invalidateGenericFillerHeightCache() { genericFillerHeightCache = new WeakMap(); }
+  function bindGenericFillerCacheInvalidators() {
+    if (genericFillerCacheBound) return;
+    genericFillerCacheBound = true;
+    window.addEventListener('resize', invalidateGenericFillerHeightCache, { passive: true });
+    if (document.fonts?.ready) document.fonts.ready.then(invalidateGenericFillerHeightCache).catch(() => {});
+  }
+
   function syncGenericFillerRows(tbody, visibleMainCount, sampleRow) {
     const missing = GENERIC_TABLE_PAGE_SIZE - visibleMainCount;
     if (missing <= 0) return;
-    const rowHeight = sampleRow ? Math.ceil(sampleRow.getBoundingClientRect().height) : 0;
     const table = tbody.closest('table');
+    let rowHeight = 0;
+    if (sampleRow && table) {
+      bindGenericFillerCacheInvalidators();
+      const themeKey = document.body.className;
+      const viewportKey = window.innerWidth;
+      const textKey = (sampleRow.textContent || '').trim().length;
+      const cached = genericFillerHeightCache.get(table);
+      if (cached && cached.themeKey === themeKey && cached.viewportKey === viewportKey
+          && cached.textKey === textKey && cached.height > 0) {
+        rowHeight = cached.height;
+      } else {
+        rowHeight = Math.ceil(sampleRow.getBoundingClientRect().height);
+        genericFillerHeightCache.set(table, { themeKey, viewportKey, textKey, height: rowHeight });
+      }
+    }
     const colspan = table?.querySelector('thead tr')?.children.length
       || tbody.querySelector('tr > td')?.colSpan
       || 1;
