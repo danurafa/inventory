@@ -1371,6 +1371,42 @@
             };
             const nightWeatherIcon = { 0: '🌙', 1: '🌙', 2: '🌙' };
 
+            // Ambil kondisi yang benar-benar terasa: kalau kode dari model bilang
+            // gerimis/hujan tetapi endapan hampir nol, tampilkan kondisi berawan
+            // sesuai tutupan awan supaya tidak "hujan" padahal di luar kering.
+            const resolveWeather = (code, current, night) => {
+                const precip = Math.max(
+                    Number(current.precipitation) || 0,
+                    Number(current.rain) || 0,
+                    Number(current.showers) || 0
+                );
+                const cloud = Number(current.cloud_cover);
+                const snow = Number(current.snowfall) || 0;
+                const dryFallback = () => {
+                    if (!Number.isFinite(cloud)) return 2;
+                    if (cloud >= 85) return 3;
+                    if (cloud >= 50) return 2;
+                    if (cloud >= 20) return 1;
+                    return 0;
+                };
+                const wetCodes = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82];
+                const snowCodes = [71, 73, 75, 77, 85, 86];
+                let effective = code;
+                if (wetCodes.includes(code) && precip < 0.1) effective = dryFallback();
+                if (snowCodes.includes(code) && snow <= 0) {
+                    effective = precip >= 0.1 ? 61 : dryFallback();
+                }
+                let label = (weatherMap[effective] || [null, 'Cuaca Kab. Bandung'])[1];
+                if (night) {
+                    const nightLabels = {
+                        0: 'Cerah malam', 1: 'Cerah berawan malam',
+                        2: 'Berawan sebagian malam', 3: 'Mendung malam'
+                    };
+                    if (nightLabels[effective]) label = nightLabels[effective];
+                }
+                return { code: effective, label, key: wxKey(effective, night) };
+            };
+
             // Ikon SVG animatif (garis, mengikuti warna teks tema). Hanya tampilan; data cuaca tetap sama.
             const CLOUD_A = '<g class="wx-cloud"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>';
             const CLOUD_B = '<g class="wx-cloud"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/></g>';
@@ -1401,27 +1437,29 @@
             };
 
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.96028&longitude=107.7575&current=temperature_2m,weather_code,is_day&timezone=Asia%2FJakarta';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.96028&longitude=107.7575&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=Asia%2FJakarta';
                 const response = await fetch(url, { cache: 'no-store' });
                 if (!response.ok) throw new Error('Weather request failed');
                 const data = await response.json();
                 const current = data.current || {};
                 const code = Number(current.weather_code);
                 const isNight = Number(current.is_day) === 0;
-                let weather = weatherMap[code] || ['🌤️', 'Cuaca Kab. Bandung'];
-                if (code === 0 && isNight) weather = ['🌙', 'Cerah malam'];
-                const currentWx = wxKey(code, isNight);
-                iconEl.innerHTML = wxIcons[currentWx];
-                iconEl.title = `Cuaca Kabupaten Bandung: ${weather[1]}`;
-                iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${weather[1]}`);
+                const resolved = resolveWeather(code, current, isNight);
+                const currentWx = resolved.key;
+                iconEl.innerHTML = wxIcons[currentWx] || wxIcons.sebagian;
+                iconEl.title = `Cuaca Kabupaten Bandung: ${resolved.label}`;
+                iconEl.setAttribute('aria-label', `Cuaca Kabupaten Bandung: ${resolved.label}`);
                 if (widgetEl) {
                     widgetEl.dataset.wx = currentWx;
-                    widgetEl.title = `Rancaekek, Kabupaten Bandung: ${weather[1]}`;
+                    widgetEl.title = `Rancaekek, Kabupaten Bandung: ${resolved.label}`;
                 }
-                if (descEl) descEl.textContent = weather[1];
+                if (descEl) descEl.textContent = resolved.label;
                 if (tempEl && Number.isFinite(Number(current.temperature_2m))) {
-                    tempEl.textContent = `${Math.round(Number(current.temperature_2m))}°C`;
-                    tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`;
+                    const temp = Math.round(Number(current.temperature_2m));
+                    tempEl.textContent = `${temp}°C`;
+                    const humidity = Number(current.relative_humidity_2m);
+                    tempEl.title = `Suhu saat ini di Kabupaten Bandung: ${current.temperature_2m}°C`
+                        + (Number.isFinite(humidity) ? ` · Kelembapan ${Math.round(humidity)}%` : '');
                 }
             } catch (error) {
                 iconEl.innerHTML = wxIcons.error;
@@ -1806,6 +1844,11 @@
         window.updateInventoryWeather?.();
         setInterval(() => window.updateHeaderGreeting?.(), 60000);
         setInterval(() => window.updateInventoryWeather?.(), 10 * 60 * 1000);
+        // Perangkat yang tidur/background bisa melewatkan interval 10 menit;
+        // segarkan lagi begitu tab kembali terlihat supaya cuaca tidak basi.
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) window.updateInventoryWeather?.();
+        });
 
         // Opsi title/icon bersifat opsional; semua toast lama tetap memakai
         // judul & ikon bawaan sesuai tipenya.

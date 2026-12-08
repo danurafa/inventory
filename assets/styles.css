@@ -21917,6 +21917,8 @@ html body.theme-glass.theme-light.theme-soft:not(#u3a):not(#u3b):not(#u3c):not(#
     background: radial-gradient(120% 150% at 86% -20%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 55%);
   }
   & #inventory-weather-widget[data-wx="malam"] { background: linear-gradient(135deg, #13294f 0%, #29467c 52%, #5d7fb5 100%); }
+  & #inventory-weather-widget[data-wx="cerah"] { background: linear-gradient(135deg, #166a9e 0%, #3f9fc8 52%, #a9e0ee 100%); }
+  & #inventory-weather-widget[data-wx="sebagian"] { background: linear-gradient(135deg, #2a6f97 0%, #5a9fbf 52%, #b9dbe4 100%); }
   & #inventory-weather-widget[data-wx="berawan"],
   & #inventory-weather-widget[data-wx="kabut"] { background: linear-gradient(135deg, #365369 0%, #5b7c8f 52%, #a3bcc7 100%); }
   & #inventory-weather-widget[data-wx="gerimis"],
