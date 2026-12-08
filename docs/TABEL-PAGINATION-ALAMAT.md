@@ -278,17 +278,18 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `acc7287`
+HEAD `15482cc`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=kategori-pop-20261208
-assets/app.js?v=kategori-pop-20261208
+assets/styles.css?v=reset-otomatis-20261208
+assets/app.js?v=reset-otomatis-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+15482cc  feat: reset otomatis isian form saat pindah menu
 acc7287  style: samakan warna Kategori di info Barang Masuk UI 5
 e5e84dc  style: beri jarak teks dengan thumbnail di daftar tema mobile
 eb3e4da  style: ringkas daftar tema Tampilan Aplikasi di mobile

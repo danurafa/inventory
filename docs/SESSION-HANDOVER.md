@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `acc7287`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `15482cc`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -77,8 +77,10 @@ Fitur yang sudah selesai:
   "Inventory Gudang". GitHub Pages memakai HTTPS → state yang tampil biasanya `secure`.
 - **Guard pindah menu** (`switchTab`): kalau form sedang mode edit **atau** sudah ada perubahan
   belum disimpan, muncul konfirmasi dulu — "Mode Edit Aktif" / "Form Belum Disimpan", tombol
-  **Ya, Lanjutkan**. Flag perubahan dilacak via event `input`/`change` dan dibersihkan
-  `clearUnsavedFormFlag()` saat reset/simpan/edit.
+  **Ya, Lanjutkan**. Memilih **Ya** sekarang **otomatis me-reset** isian form yang belum
+  disimpan (dan mengakhiri mode edit) sebelum pindah menu, jadi tidak perlu klik Reset manual
+  lagi dan peringatan tidak muncul berulang. Flag perubahan dilacak via event `input`/`change`
+  dan dibersihkan `clearUnsavedFormFlag()` saat reset/simpan/edit.
 - Toast biasa (kecuali `toast-welcome`) memakai animasi **bounce halus tapi jelas**: drop + ikon
   pop + teks bertahap + progress glow; otomatis dimatikan kalau `prefers-reduced-motion`. Badge ikon toast
   memakai tampilan **akrilik transparan** (blur + highlight kaca), warna status tetap
@@ -357,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `acc7287`
-- `index.html` → `assets/app.js?v=kategori-pop-20261208`
-- `index.html` → `assets/styles.css?v=kategori-pop-20261208`
+HEAD `15482cc`
+- `index.html` → `assets/app.js?v=reset-otomatis-20261208`
+- `index.html` → `assets/styles.css?v=reset-otomatis-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `15482cc` — feat: reset otomatis isian form saat pindah menu
 - `acc7287` — style: samakan warna Kategori di info Barang Masuk UI 5
 - `e5e84dc` — style: beri jarak teks dengan thumbnail di daftar tema mobile
 - `eb3e4da` — style: ringkas daftar tema Tampilan Aplikasi di mobile
