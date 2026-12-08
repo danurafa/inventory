@@ -278,17 +278,19 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `2fd5f3d`
+HEAD `593b5e0`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=sidebar-hover-20261208
-assets/app.js?v=sidebar-hover-20261208
+assets/styles.css?v=ui7-sidebar-rail-20261208
+assets/app.js?v=ui7-sidebar-rail-20261208
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+593b5e0  fix: rapikan sidebar UI 7 (rail collapse + menu tetap terlihat)
+6dc2688  feat: tambah tema Editorial Industrial UI 7
 2fd5f3d  style: samakan hover menu Manajemen User dengan menu sidebar lain UI 5
 fe28c27  style: samakan warna ikon Manajemen User di sidebar UI 5
 15482cc  feat: reset otomatis isian form saat pindah menu
