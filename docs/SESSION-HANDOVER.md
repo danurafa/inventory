@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `53e1ee7`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `6269a16`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -348,15 +348,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `53e1ee7`
-- `index.html` → `assets/app.js?v=po-simetris-20261208`
-- `index.html` → `assets/styles.css?v=po-simetris-20261208`
+HEAD `6269a16`
+- `index.html` → `assets/app.js?v=ink-backup-20261208`
+- `index.html` → `assets/styles.css?v=ink-backup-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `6269a16` — style: samakan warna tombol Backup JSON dengan tombol utama UI 6
 - `53e1ee7` — style: samakan posisi Warna Barang dengan Qty Siap di PO Masuk
 - `129800c` — style: stok PO Masuk berkedip seperti Barang Keluar
 - `453660c` — feat: tampilkan stok master di samping label Qty Siap PO Masuk
