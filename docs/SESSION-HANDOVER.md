@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `2397451`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `5aa482d`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -359,15 +359,16 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `2397451`
-- `index.html` → `assets/app.js?v=ui7-logo-sm-20261208`
-- `index.html` → `assets/styles.css?v=ui7-logo-sm-20261208`
+HEAD `5aa482d`
+- `index.html` → `assets/app.js?v=ui7-theme-icon-bright-20261208`
+- `index.html` → `assets/styles.css?v=ui7-theme-icon-bright-20261208`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `5aa482d` — style: terangkan ikon tema dan label footer sidebar UI 7
 - `2397451` — style: perkecil logo sidebar UI 7 dan pertajam kontras mark
 - `fc6a00f` — style: sembunyikan kotak ikon menu sidebar kecil UI 7
 - `099a397` — fix: muat seluruh menu sidebar UI 7 di drawer mobile
