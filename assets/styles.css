@@ -23619,3 +23619,22 @@ html body.theme-glass.theme-light.theme-industrial #inventory-main-content #tab-
 html body.theme-glass.theme-light.theme-industrial #inventory-main-content #po-items-container [data-po-item-row] > div > div > label + span:not([data-po-field]) {
   display:none !important;
 }
+
+/* Shared Backup / Restore cancel controls across every account UI theme. */
+html body #inventory-main-content #tab-backup .backup-cancel-btn,
+html body #confirm-modal #confirm-cancel-btn {
+  color:#45443d !important;
+  -webkit-text-fill-color:#45443d !important;
+  background:#f1efe8 !important;
+  border:1px solid #c9c4b8 !important;
+  box-shadow:none !important;
+}
+html body #inventory-main-content #tab-backup .backup-cancel-btn:not(:disabled):hover,
+html body #confirm-modal #confirm-cancel-btn:not(:disabled):hover {
+  color:#302f2a !important;
+  -webkit-text-fill-color:#302f2a !important;
+  background:#e6e2d8 !important;
+  border-color:#aaa393 !important;
+}
+html body #inventory-main-content #tab-backup .backup-cancel-btn:not(:disabled):active,
+html body #confirm-modal #confirm-cancel-btn:not(:disabled):active { transform:translateY(1px); }

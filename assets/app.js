@@ -667,14 +667,31 @@
         }
         window.downloadInventoryBackup = function() {
             if (!isAdminForBackup()) { showToast('Akses backup tidak diizinkan.', 'error'); return; }
-            const payload = makeBackupPayload(window.gudangAppDb);
-            triggerJsonDownload(payload, `BACKUP_INVENTORY_${new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)}.json`);
-            showToast('Backup inventory berhasil diunduh (tanpa kredensial akun).');
+            window.showConfirm('Unduh Backup Data?', 'Aplikasi akan membuat file JSON berisi salinan data inventory saat ini. Data akun dan kredensial tidak disertakan.', () => {
+                const payload = makeBackupPayload(window.gudangAppDb);
+                triggerJsonDownload(payload, `BACKUP_INVENTORY_${new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)}.json`);
+                showToast('Backup inventory berhasil diunduh (tanpa kredensial akun).');
+            }, { confirmLabel:'Unduh Backup' });
+        };
+        window.clearInventoryRestoreSelection = function() {
+            window._pendingInventoryRestore = null;
+            const input = document.getElementById('restore-json-file');
+            const info = document.getElementById('restore-file-info');
+            const restoreButton = document.getElementById('restore-json-btn');
+            const cancelButton = document.getElementById('cancel-restore-json-btn');
+            if (input) input.value = '';
+            if (info) { info.classList.add('hidden'); info.textContent = ''; }
+            if (restoreButton) restoreButton.disabled = true;
+            if (cancelButton) cancelButton.disabled = true;
         };
         window.previewRestoreFile = async function(input) {
             const info = document.getElementById('restore-file-info'), button = document.getElementById('restore-json-btn');
+            const cancelButton = document.getElementById('cancel-restore-json-btn');
+            window._pendingInventoryRestore = null;
             if (button) button.disabled = true;
-            if (!isAdminForRestore()) { showToast('Hanya Admin/Super Admin yang dapat restore.', 'error'); if(input) input.value=''; return; }
+            if (cancelButton) cancelButton.disabled = !input?.files?.length;
+            if (info) { info.classList.add('hidden'); info.textContent = ''; }
+            if (!isAdminForRestore()) { showToast('Hanya Admin/Super Admin yang dapat restore.', 'error'); if(input) input.value=''; if(cancelButton) cancelButton.disabled=true; return; }
             const file = input?.files?.[0]; if (!file) return;
             try {
                 const parsed = JSON.parse(await file.text());
@@ -685,22 +702,21 @@
                 window._pendingInventoryRestore = { data: publicData(data), fileName:file.name };
                 if (info) { info.textContent = `File valid: ${file.name} | Barang ${data.items.length}, Masuk ${data.masuk.length}, Keluar ${data.keluar.length}, PO ${data.po.length}`; info.classList.remove('hidden'); }
                 if (button) button.disabled = false;
-            } catch(e) { window._pendingInventoryRestore=null; showToast('Backup tidak valid: '+e.message,'error'); if(input) input.value=''; }
+            } catch(e) { window._pendingInventoryRestore=null; showToast('Backup tidak valid: '+e.message,'error'); if(input) input.value=''; if(cancelButton) cancelButton.disabled=true; }
         };
         window.restoreInventoryBackup = async function() {
             if (!isAdminForRestore()) { showToast('Hanya Admin/Super Admin yang dapat restore.','error'); return; }
             const pending = window._pendingInventoryRestore;
             if (!pending?.data) { showToast('Pilih file backup valid.','error'); return; }
-            if (prompt('Restore akan mengganti data inventory cloud. Ketik RESTORE untuk melanjutkan:') !== 'RESTORE') return;
-            try {
-                triggerJsonDownload(makeBackupPayload(window.gudangAppDb), `PRE_RESTORE_BACKUP_${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
-                const result = await workerRequest('/api/data/restore', { method:'POST', body:JSON.stringify({data:pending.data}) });
-                applyWorkerData(result.data || (await workerRequest('/api/data',{method:'GET'})).data);
-                window._pendingInventoryRestore = null;
-                const fi=document.getElementById('restore-json-file'); if(fi) fi.value='';
-                const restoreInfo = document.getElementById('restore-file-info'); if (restoreInfo) { restoreInfo.classList.add('hidden'); restoreInfo.textContent=''; }
-                showToast('Restore berhasil dikirim ke cloud.');
-            } catch(e) { showToast('Restore gagal: '+e.message,'error'); }
+            window.showConfirm('Konfirmasi Restore', `File ${pending.fileName} akan mengganti data inventory cloud. Aplikasi mengunduh backup kondisi saat ini sebelum memulihkan file pilihan.`, async () => {
+                try {
+                    triggerJsonDownload(makeBackupPayload(window.gudangAppDb), `PRE_RESTORE_BACKUP_${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
+                    const result = await workerRequest('/api/data/restore', { method:'POST', body:JSON.stringify({data:pending.data}) });
+                    applyWorkerData(result.data || (await workerRequest('/api/data',{method:'GET'})).data);
+                    window.clearInventoryRestoreSelection();
+                    showToast('Restore berhasil dikirim ke cloud.');
+                } catch(e) { showToast('Restore gagal: '+e.message,'error'); }
+            }, { confirmLabel:'Pulihkan Data', warning:'Pastikan file backup yang dipilih benar. Proses ini mengganti data aktif.' });
         };
         initCloud();
 
@@ -7123,6 +7139,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                 'sj-change-page': (el) => window.sjChangePage?.(Number(el.dataset.dir || 0), el),
                 'download-inventory-backup': () => window.downloadInventoryBackup?.(),
                 'restore-inventory-backup': () => window.restoreInventoryBackup?.(),
+                'cancel-inventory-restore': () => window.clearInventoryRestoreSelection?.(),
                 'switch-tab': (el) => window.switchTab?.(el.dataset.tab),
             };
             document.addEventListener('click', (e) => {

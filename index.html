@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui7-hide-dari-master-20261208">
+    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=ui7-backup-cancel-20261210">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1370,7 +1370,10 @@
                         <input id="restore-json-file" type="file" accept=".json,application/json" class="w-full text-xs text-gray-300 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20" data-onchange="previewRestoreFile(this)" autocomplete="off">
                         <div id="restore-file-info" class="hidden bg-white/5 rounded-xl p-3 text-xs text-gray-300"></div>
                         <div class="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 text-xs text-rose-300">Restore menimpa data aktif. Aplikasi akan mengunduh backup kondisi saat ini terlebih dahulu sebelum memulihkan file pilihan.</div>
-                        <button id="restore-json-btn" data-action="restore-inventory-backup" disabled class="w-full py-3 rounded-xl bg-rose-600/40 text-white/50 text-xs font-bold flex items-center justify-center gap-2 cursor-not-allowed"><i data-lucide="database-backup" class="w-4 h-4"></i> RESTORE DATABASE</button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button id="cancel-restore-json-btn" type="button" data-action="cancel-inventory-restore" disabled class="backup-cancel-btn px-4 py-3 rounded-xl border text-xs font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-45">Batal</button>
+                            <button id="restore-json-btn" data-action="restore-inventory-backup" disabled class="w-full py-3 rounded-xl bg-rose-600/40 text-white/50 text-xs font-bold flex items-center justify-center gap-2 cursor-not-allowed"><i data-lucide="database-backup" class="w-4 h-4"></i> RESTORE DATABASE</button>
+                        </div>
                     </div>
                 </div>
                 <div class="app-card p-5 rounded-2xl text-xs text-gray-400 space-y-2">
@@ -1605,6 +1608,6 @@
 
 
 
-    <script src="assets/app.js?v=ui7-hide-dari-master-20261208"></script>
+    <script src="assets/app.js?v=ui7-backup-cancel-20261210"></script>
 </body>
 </html>
