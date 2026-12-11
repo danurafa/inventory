@@ -1,6 +1,6 @@
 # Dokumentasi Tabel, Pagination, dan Alamat PO
 
-Dibuat: 2026-11-24 · Diperbarui: 2026-11-30 · Commit terakhir: `d633c22` · Remote: `origin/main`
+Dibuat: 2026-11-24 · Diperbarui: 2026-12-11 · Commit terakhir: `dbbfac9` · Remote: `origin/main`
 
 Dokumen ini merangkum pekerjaan UI yang paling sering diubah belakangan ini:
 kartu mobile, pagination, scroll horizontal tabel, dan alamat customer di PO.
@@ -265,6 +265,16 @@ juga tepat di tengah tombol (flex center).
   saat ini; **Ya, Lanjutkan** memindah tab tanpa mereset isian form.
 - Berlaku di desktop dan drawer mobile karena keduanya memanggil `switchTab()`.
 
+### 5.4 Polling 7 detik tidak boleh memicu render palsu
+
+- `refreshFromWorkerIfChanged()` membandingkan data Worker dengan `same()`.
+- Worker/Firestore bisa mengembalikan **urutan key objek berbeda** tiap request walau
+  nilainya sama. `JSON.stringify` biasa menganggapnya berubah, sehingga
+  `applyWorkerData()` → `refreshAllViews()` jalan tiap 7 detik dan UI 3 berkedip.
+- `same()` sekarang memakai `stableStringify()` yang mengurutkan key objek secara
+  rekursif, jadi perbandingan bersifat semantik. Data yang benar-benar berubah
+  tetap langsung dirender.
+
 ---
 
 ## 6. File & cache
@@ -278,17 +288,19 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `8ae5e48`
+HEAD `dbbfac9`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=ui7-hide-dari-master-20261208
-assets/app.js?v=ui7-hide-dari-master-20261208
+assets/styles.css?v=stable-poll-compare-20261211
+assets/app.js?v=stable-poll-compare-20261211
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+dbbfac9  fix: bandingkan data worker secara stabil agar UI tidak berkedip
+7fc1897  feat: tambah konfirmasi Batal pada backup dan restore
 8ae5e48  style: hapus label dari master di baris item PO UI 7
 9511845  style: kecilkan font tombol tambah barang PO UI 7 agar tidak patah
 c0ceb61  style: padatkan form master dan PO UI 7 agar register 10 baris tanpa ruang kosong

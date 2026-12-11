@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-08 (HEAD app `8ae5e48`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-11 (HEAD app `dbbfac9`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -72,6 +72,11 @@ Fitur yang sudah selesai:
   7000 ms) ditunda saat user sedang mengedit form transaksi (`isEditingTransactionForm()`),
   dropdown Barang/PO/Retur di-refresh saat fokus dan saat klik Edit, dan Warna di kartu Keluar
   diisi langsung saat kartu dibuat (tidak menunggu poll).
+- **Blink 7 detik UI 3 diperbaiki (2026-12-11)**: Worker/Firestore kadang mengembalikan
+  **urutan key objek berbeda** tiap request walau nilainya sama. `same()` sekarang memakai
+  `stableStringify()` (key diurutkan rekursif), jadi `refreshFromWorkerIfChanged()` tidak
+  menganggap data berubah dan tidak memicu `refreshAllViews()` tiap poll. Perubahan data
+  nyata tetap dirender seperti biasa.
 - Status koneksi di modal login UI 3 (Soft Neutral) dibuat kontras untuk semua state:
   `secure` (hijau), `checking` (biru), `insecure`/`offline` (merah), termasuk teks
   "Inventory Gudang". GitHub Pages memakai HTTPS → state yang tampil biasanya `secure`.
@@ -359,15 +364,17 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `8ae5e48`
-- `index.html` → `assets/app.js?v=ui7-hide-dari-master-20261208`
-- `index.html` → `assets/styles.css?v=ui7-hide-dari-master-20261208`
+HEAD `dbbfac9`
+- `index.html` → `assets/app.js?v=stable-poll-compare-20261211`
+- `index.html` → `assets/styles.css?v=stable-poll-compare-20261211`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `dbbfac9` — fix: bandingkan data worker secara stabil agar UI tidak berkedip
+- `7fc1897` — feat: tambah konfirmasi Batal pada backup dan restore
 - `8ae5e48` — style: hapus label dari master di baris item PO UI 7
 - `9511845` — style: kecilkan font tombol tambah barang PO UI 7 agar tidak patah
 - `c0ceb61` — style: padatkan form master dan PO UI 7 agar register 10 baris tanpa ruang kosong
