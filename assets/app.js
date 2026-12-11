@@ -304,7 +304,21 @@
                 saveLocalDB();
             }
         }
-        function same(a,b) { return JSON.stringify(a) === JSON.stringify(b); }
+        // Bandingkan isi data secara stabil. Worker/Firestore bisa mengembalikan
+        // urutan key objek yang berbeda antar request; JSON.stringify biasa
+        // menganggapnya "berubah" sehingga polling 7 detik memicu render ulang
+        // penuh (UI berkedip). Urutkan key dulu supaya perbandingan semantik.
+        function stableStringify(value) {
+            if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return 'null';
+            if (value === null || typeof value !== 'object') return JSON.stringify(value);
+            if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+            return `{${Object.keys(value)
+                .filter(key => value[key] !== undefined && typeof value[key] !== 'function' && typeof value[key] !== 'symbol')
+                .sort()
+                .map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
+                .join(',')}}`;
+        }
+        function same(a,b) { return stableStringify(a) === stableStringify(b); }
         async function syncLocalChanges() {
             if (!workerToken || !cloudReady || isSyncingFromCloud || !lastSyncedData) return;
             const desired = publicData(window.gudangAppDb);
