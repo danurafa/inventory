@@ -1756,7 +1756,7 @@
                 showToast('Isian form yang belum disimpan otomatis dikosongkan.', 'info');
             }
         }
-        window.switchTab = function(tabId) {
+        window.switchTab = function(tabId, afterSwitch) {
             const editing = isEditingTransactionForm();
             const hasUnsavedInput = hasUnsavedFormInput();
             if (editing || hasUnsavedInput) {
@@ -1769,15 +1769,15 @@
                         // Pilihan "Ya" = lanjut pindah menu sekaligus buang isian
                         // yang belum disimpan (reset otomatis).
                         resetFormsOnLeave();
-                        switchTabInternal(tabId);
+                        switchTabInternal(tabId, afterSwitch);
                     },
                     { confirmLabel: 'Ya, Lanjutkan' });
                 return;
             }
-            switchTabInternal(tabId);
+            switchTabInternal(tabId, afterSwitch);
         };
 
-        function switchTabInternal(tabId) {
+        function switchTabInternal(tabId, afterSwitch) {
             const tabs = ['dashboard', 'master', 'po', 'masuk', 'keluar', 'sj', 'sampel', 'retur', 'users', 'backup'];
             tabs.forEach(t => {
                 const sec = document.getElementById(`tab-${t}`);
@@ -1832,6 +1832,52 @@
             renderers[tabId]?.();
             window.updateHeaderPageTitle?.(tabId);
             lucide.createIcons();
+            if (typeof afterSwitch === 'function') afterSwitch();
+        };
+
+        window.openMasterStockItem = function(id) {
+            const itemId = String(id ?? '');
+            const search = document.getElementById('search-master');
+            if (search) search.value = '';
+            window.switchTab('master', () => {
+                const focusStockRow = () => {
+                    const rows = [...document.querySelectorAll('#master-table-body tr[data-item-id]')];
+                    const row = rows.find(candidate => candidate.dataset.itemId === itemId);
+                    if (!row) {
+                        showToast('Barang tidak ditemukan di daftar Master Barang.', 'error');
+                        return;
+                    }
+                    document.querySelectorAll('#master-table-body tr.stock-navigation-highlight')
+                        .forEach(candidate => {
+                            candidate.classList.remove('stock-navigation-highlight');
+                            candidate.querySelectorAll('td').forEach(cell => {
+                                cell.style.removeProperty('background-color');
+                                cell.style.removeProperty('box-shadow');
+                            });
+                        });
+                    row.classList.add('stock-navigation-highlight');
+                    row.querySelectorAll('td').forEach((cell, index, cells) => {
+                        cell.style.setProperty('background-color', 'rgba(255, 132, 50, .30)', 'important');
+                        const edges = 'inset 0 2px 0 #ed5b11, inset 0 -2px 0 #ed5b11';
+                        const side = index === 0 ? 'inset 3px 0 0 #ed5b11, ' : index === cells.length - 1 ? 'inset -3px 0 0 #ed5b11, ' : '';
+                        cell.style.setProperty('box-shadow', side + edges, 'important');
+                    });
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    window.clearTimeout(window._stockNavigationHighlightTimer);
+                    window._stockNavigationHighlightTimer = window.setTimeout(() => {
+                        row.classList.remove('stock-navigation-highlight');
+                        row.querySelectorAll('td').forEach(cell => {
+                            cell.style.removeProperty('background-color');
+                            cell.style.removeProperty('box-shadow');
+                        });
+                    }, 2600);
+                };
+                if (typeof window.navigateGenericTableToRow === 'function') {
+                    window.navigateGenericTableToRow('master-table-body', itemId, focusStockRow);
+                } else {
+                    focusStockRow();
+                }
+            });
         };
 
         window.openAppearancePanel = function() {
@@ -2518,7 +2564,7 @@
                 const safeId = esc(i.id);
                 const safeIdAttr = esc(String(i.id)).replace(/'/g, '&#39;');
                 return `
-                    <tr class="hover:bg-white/5">
+                    <tr class="hover:bg-white/5" data-item-id="${safeIdAttr}" tabindex="-1">
                         <td class="py-3 px-2 text-center opacity-70 font-mono">${index + 1}</td>
                         <td class="py-3 px-3 font-mono font-semibold theme-accent-text">${esc(i.transactionId || i.groupId || i.id)}</td>
                         <td class="py-3 px-3 font-medium">${esc(window.displayItemName(i.id, i.nama))}</td>
@@ -4206,9 +4252,9 @@
             if (industrialStockBody) industrialStockBody.innerHTML = industrialItems.map((item,index) => {
                 const stock = Number(item.stok || 0), min = Number(item.min || 0), isLow = stock < min;
                 const stockWidth = Math.max(2, Math.min(100, min > 0 ? stock / min * 100 : 100));
-                return `<tr class="${isLow ? 'is-low' : ''}">
+                return `<tr class="${isLow ? 'is-low' : ''}" data-item-id="${esc(String(item.id))}">
                     <td class="industrial-row-number">${String(index + 1).padStart(2,'0')}</td>
-                    <td><button type="button" class="industrial-item-link" data-action="switch-tab" data-tab="master"><strong>${esc(window.displayItemName(item.id, item.nama))}</strong><small>${esc(item.id)}</small></button></td>
+                    <td><button type="button" class="industrial-item-link" data-action="open-stock-item" data-id="${esc(String(item.id))}"><strong>${esc(window.displayItemName(item.id, item.nama))}</strong><small>${esc(item.id)}</small></button></td>
                     <td>${esc(item.jenis || '—')}</td>
                     <td class="industrial-qty"><b>${industrialFmt(stock)}</b><span class="industrial-stock-meter"><i style="width:${stockWidth}%"></i></span></td>
                     <td>${industrialFmt(min)} <small>${esc(item.satuan || '')}</small></td>
@@ -4222,7 +4268,7 @@
             const industrialLowList = document.getElementById('industrial-low-list');
             if (industrialLowList) industrialLowList.innerHTML = industrialLowItems.slice(0,4).map(item => {
                 const gap = Math.max(0, Number(item.min || 0) - Number(item.stok || 0));
-                return `<button type="button" class="industrial-exception-row" data-action="switch-tab" data-tab="master"><span class="industrial-exception-mark">!</span><span><b>${esc(window.displayItemName(item.id, item.nama))}</b><small>${esc(item.id)} · minimum ${industrialFmt(item.min)}</small></span><strong>−${industrialFmt(gap)}</strong></button>`;
+                return `<button type="button" class="industrial-exception-row" data-action="open-stock-item" data-id="${esc(String(item.id))}"><span class="industrial-exception-mark">!</span><span><b>${esc(window.displayItemName(item.id, item.nama))}</b><small>${esc(item.id)} · minimum ${industrialFmt(item.min)}</small></span><strong>−${industrialFmt(gap)}</strong></button>`;
             }).join('') || '<p class="industrial-clear-state">Tidak ada item di bawah batas minimum.</p>';
 
             const industrialLogs = [
@@ -4247,7 +4293,7 @@
                     const blinkClass = isBelow50 ? 'blink-low-stock-red' : 'blink-low-stock-orange';
                     const textClass = isBelow50 ? 'text-rose-400' : 'text-amber-400';
                     return `
-                        <div class="p-3 rounded-xl border flex items-center justify-between text-xs ${blinkClass}">
+                        <div role="button" tabindex="0" data-action="open-stock-item" data-id="${esc(String(i.id))}" class="p-3 rounded-xl border flex items-center justify-between text-xs ${blinkClass}">
                             <div class="flex items-center gap-3">
                                 <i data-lucide="alert-triangle" class="w-4 h-4 ${textClass}"></i>
                                 <div>
@@ -7155,6 +7201,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                 'restore-inventory-backup': () => window.restoreInventoryBackup?.(),
                 'cancel-inventory-restore': () => window.clearInventoryRestoreSelection?.(),
                 'switch-tab': (el) => window.switchTab?.(el.dataset.tab),
+                'open-stock-item': (el) => window.openMasterStockItem?.(el.dataset.id),
             };
             document.addEventListener('click', (e) => {
                 const actionEl = e.target.closest('[data-action]');
@@ -7184,6 +7231,12 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                 if (action === 'edit-po-item') return window.editPoItem?.(actionEl.dataset.id);
                 if (action === 'delete-po-item') return window.deletePoItem?.(actionEl.dataset.id);
                 if (action === 'edit-po-group-alamat') return window.editPoGroupAlamat?.(actionEl.dataset.token, actionEl);
+            });
+            document.addEventListener('keydown', (e) => {
+                const stockAlert = e.target.closest?.('[data-action="open-stock-item"][role="button"]');
+                if (!stockAlert || !['Enter', ' '].includes(e.key)) return;
+                e.preventDefault();
+                window.openMasterStockItem?.(stockAlert.dataset.id);
             });
             document.addEventListener('submit', (e) => {
                 const form = e.target.closest('form[data-onsubmit]');
@@ -7739,6 +7792,25 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
     setBtn('.generic-page-prev', state.page <= 1);
     setBtn('.generic-page-next', state.page >= totalPages);
   }
+
+  // Open the page containing an identified row before a caller tries to focus it.
+  window.navigateGenericTableToRow = function(bodyId, rowId, afterRender) {
+    const cfg = genericPaginationTargets.find(target => target.bodyId === bodyId);
+    const tbody = document.getElementById(bodyId);
+    if (!cfg || !tbody) { afterRender?.(); return; }
+    const rows = Array.from(tbody.children).filter(row => row.tagName === 'TR' && row.hasAttribute('data-item-id'));
+    const rowIndex = rows.findIndex(row => row.dataset.itemId === String(rowId));
+    if (rowIndex < 0) { afterRender?.(); return; }
+
+    const state = genericTablePageState[bodyId] || (genericTablePageState[bodyId] = { page: 1, signature: '' });
+    const searchValue = cfg.searchId ? (document.getElementById(cfg.searchId)?.value || '') : '';
+    state.signature = `${searchValue}\u0001${rows.length}`;
+    const targetPage = Math.floor(rowIndex / GENERIC_TABLE_PAGE_SIZE) + 1;
+    if (state.page === targetPage) { afterRender?.(); return; }
+    state.page = targetPage;
+    window[cfg.render]?.();
+    afterRender?.();
+  };
 
   genericPaginationTargets.forEach(cfg => {
     const original = window[cfg.render];

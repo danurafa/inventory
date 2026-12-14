@@ -22769,6 +22769,7 @@ html body.theme-glass.theme-light.theme-industrial .industrial-exception-row > s
 html body.theme-glass.theme-light.theme-industrial .industrial-exception-row b { overflow:hidden; color:#33352f; font-size:11px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
 html body.theme-glass.theme-light.theme-industrial .industrial-exception-row small { color:#88857b; font:9px ui-monospace,monospace; }
 html body.theme-glass.theme-light.theme-industrial .industrial-exception-row > strong { color:#a64729; font:700 11px ui-monospace,monospace; }
+
 html body.theme-glass.theme-light.theme-industrial .industrial-clear-state { padding:13px 0; color:#6c7868; font-size:11px; line-height:1.5; }
 html body.theme-glass.theme-light.theme-industrial .industrial-text-action { display:flex; justify-content:space-between; width:100%; min-height:34px !important; padding:9px 0 !important; border:0 !important; border-bottom:1px solid #aaa394 !important; border-radius:0 !important; background:transparent !important; color:#a64729 !important; font-size:10px !important; font-weight:700 !important; letter-spacing:.03em; text-align:left; }
 html body.theme-glass.theme-light.theme-industrial .industrial-text-action:hover { color:#6f321e !important; background:transparent !important; }
@@ -23987,6 +23988,81 @@ html body.theme-glass #inventory-sidebar nav > div:first-child {
   font-size:9px !important;
 }
 
+/* Theme-matched warehouse illustration for each dashboard hero. */
+html body.theme-glass #dashboard-hero { isolation:isolate; }
+html body.theme-glass #dashboard-hero > .dashboard-hero-art {
+  position:absolute;
+  z-index:0;
+  top:50%;
+  right:clamp(140px,24%,360px);
+  width:clamp(190px,22vw,310px);
+  aspect-ratio:360 / 200;
+  transform:translateY(-50%);
+  opacity:.64;
+  pointer-events:none;
+}
+html body.theme-glass .dashboard-hero-art svg { display:block; width:100%; height:100%; overflow:visible; }
+html body.theme-glass .dashboard-hero-art .hero-art-halo { fill:var(--hero-art-halo); stroke:var(--hero-art-soft); stroke-width:1; }
+html body.theme-glass .dashboard-hero-art .hero-art-wall { fill:var(--hero-art-wall); stroke:var(--hero-art-line); stroke-width:1.2; }
+html body.theme-glass .dashboard-hero-art .hero-art-lines { fill:none; stroke:var(--hero-art-line); stroke-width:1.5; stroke-linecap:square; stroke-linejoin:round; }
+html body.theme-glass .dashboard-hero-art .hero-art-accent-line { stroke:var(--hero-art-accent); stroke-width:2.5; }
+html body.theme-glass .dashboard-hero-art .hero-art-boxes { fill:var(--hero-art-fill); stroke:var(--hero-art-accent); stroke-width:1.4; }
+html body.theme-glass .dashboard-hero-art .hero-art-boxes rect:nth-child(2n) { fill:var(--hero-art-fill-2); }
+html body.theme-glass .dashboard-hero-art .hero-art-box-detail { fill:none; stroke:var(--hero-art-soft); stroke-width:1.2; }
+html body.theme-glass .dashboard-hero-art .hero-art-signal { fill:none; stroke:var(--hero-art-accent); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+html body.theme-glass .dashboard-hero-art .hero-art-dot { fill:var(--hero-art-accent); }
+html body.theme-glass #dashboard-hero > .relative { position:relative; z-index:1; }
+html body.theme-glass.theme-dark.theme-classic #dashboard-hero {
+  --hero-art-line:#9bc9f5; --hero-art-soft:rgba(123,183,238,.4); --hero-art-accent:#73bded; --hero-art-fill:rgba(52,115,174,.23); --hero-art-fill-2:rgba(14,116,144,.25); --hero-art-wall:rgba(10,34,57,.54); --hero-art-halo:rgba(59,130,246,.1);
+}
+html body.theme-glass.theme-light.theme-crystal #dashboard-hero {
+  --hero-art-line:#477dad; --hero-art-soft:rgba(89,146,199,.35); --hero-art-accent:#4d94cc; --hero-art-fill:rgba(112,169,217,.16); --hero-art-fill-2:rgba(184,209,233,.48); --hero-art-wall:rgba(213,231,247,.6); --hero-art-halo:rgba(183,213,239,.25);
+}
+html body.theme-glass.theme-light.theme-soft #dashboard-hero {
+  --hero-art-line:#b4c9bc; --hero-art-soft:rgba(161,190,171,.34); --hero-art-accent:#94b29f; --hero-art-fill:rgba(105,143,119,.22); --hero-art-fill-2:rgba(72,105,86,.38); --hero-art-wall:rgba(28,40,34,.58); --hero-art-halo:rgba(83,125,99,.17);
+}
+html body.theme-glass.theme-dark.theme-neon #dashboard-hero {
+  --hero-art-line:#91e5e8; --hero-art-soft:rgba(53,215,232,.35); --hero-art-accent:#45d6db; --hero-art-fill:rgba(26,151,164,.2); --hero-art-fill-2:rgba(66,82,144,.38); --hero-art-wall:rgba(7,20,27,.55); --hero-art-halo:rgba(17,185,202,.15);
+}
+html body.theme-glass.theme-light.theme-pop #dashboard-hero {
+  --hero-art-line:#fff4d0; --hero-art-soft:rgba(255,217,74,.42); --hero-art-accent:#ffd94a; --hero-art-fill:rgba(255,255,255,.17); --hero-art-fill-2:rgba(255,113,132,.55); --hero-art-wall:rgba(42,28,103,.32); --hero-art-halo:rgba(255,217,74,.13);
+}
+html body.theme-glass.theme-ink #dashboard-hero {
+  --hero-art-line:#d2c59b; --hero-art-soft:rgba(201,168,99,.35); --hero-art-accent:#c9a863; --hero-art-fill:rgba(201,168,99,.12); --hero-art-fill-2:rgba(83,115,96,.3); --hero-art-wall:rgba(8,20,17,.56); --hero-art-halo:rgba(201,168,99,.11);
+}
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-masthead {
+  position:relative;
+  overflow:hidden;
+}
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-hero-art {
+  position:absolute;
+  top:auto;
+  right:22%;
+  bottom:-20px;
+  width:270px;
+  aspect-ratio:360 / 200;
+  opacity:.34;
+  transform:none;
+  pointer-events:none;
+  --hero-art-line:#9b927f;
+  --hero-art-soft:rgba(156,146,126,.3);
+  --hero-art-accent:#b84f2d;
+  --hero-art-fill:rgba(184,79,45,.08);
+  --hero-art-fill-2:rgba(91,112,84,.16);
+  --hero-art-wall:rgba(225,218,202,.34);
+  --hero-art-halo:rgba(184,79,45,.06);
+}
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-masthead > :not(.industrial-hero-art) { position:relative; z-index:1; }
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-hero-art .hero-art-lines { stroke-width:1.2; }
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-hero-art .hero-art-boxes { stroke-width:1; }
+@media(max-width:1000px) {
+  html body.theme-glass #dashboard-hero > .dashboard-hero-art { right:12%; width:180px; opacity:.22; }
+}
+@media(max-width:767px) {
+  html body.theme-glass #dashboard-hero > .dashboard-hero-art { top:auto; right:8px; bottom:0; width:150px; transform:none; opacity:.18; }
+  html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-hero-art { display:none; }
+}
+
 /* Shared Backup / Restore cancel controls across every account UI theme. */
 html body #inventory-main-content #tab-backup .backup-cancel-btn,
 html body #confirm-modal #confirm-cancel-btn {
@@ -24005,3 +24081,24 @@ html body #confirm-modal #confirm-cancel-btn:not(:disabled):hover {
 }
 html body #inventory-main-content #tab-backup .backup-cancel-btn:not(:disabled):active,
 html body #confirm-modal #confirm-cancel-btn:not(:disabled):active { transform:translateY(1px); }
+
+/* High contrast destination marker for low stock navigation in every theme. */
+html body #inventory-main-content #master-table-body tr.stock-navigation-highlight > td {
+  background-color: color-mix(in srgb, var(--theme-accent, #ed5b11) 28%, white) !important;
+  box-shadow: inset 0 2px 0 var(--theme-accent, #ed5b11), inset 0 -2px 0 var(--theme-accent, #ed5b11) !important;
+  transition: background-color .2s ease;
+}
+html body #inventory-main-content #master-table-body tr.stock-navigation-highlight > td:first-child {
+  box-shadow: inset 3px 0 0 var(--theme-accent, #ed5b11), inset 0 2px 0 var(--theme-accent, #ed5b11), inset 0 -2px 0 var(--theme-accent, #ed5b11) !important;
+}
+html body #inventory-main-content #master-table-body tr.stock-navigation-highlight > td:last-child {
+  box-shadow: inset -3px 0 0 var(--theme-accent, #ed5b11), inset 0 2px 0 var(--theme-accent, #ed5b11), inset 0 -2px 0 var(--theme-accent, #ed5b11) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body #inventory-main-content #master-table-body tr.stock-navigation-highlight > td {
+    animation: stock-row-destination 700ms ease-in-out 2;
+  }
+}
+@keyframes stock-row-destination {
+  50% { background-color: color-mix(in srgb, var(--theme-accent, #ed5b11) 42%, white) !important; }
+}
