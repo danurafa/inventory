@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=transaction-table-weights-20261215">
+    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=total-weight-kg-20261215">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -321,7 +321,7 @@
                         <section class="industrial-ledger-panel" aria-labelledby="industrial-ledger-title">
                             <div class="industrial-section-head"><div><span class="industrial-section-index">01 / MASTER</span><h3 id="industrial-ledger-title">Daftar persediaan</h3></div><button type="button" data-action="switch-tab" data-tab="master">Buka master barang <span aria-hidden="true">↗</span></button></div>
                             <label class="industrial-table-tools"><span>FILTER REGISTER</span><input id="industrial-search" type="search" data-oninput="filterIndustrialLedger()" placeholder="Cari kode, nama, kategori…" aria-label="Filter daftar persediaan"></label>
-                            <div class="industrial-table-scroll"><table class="industrial-ledger-table"><thead><tr><th>#</th><th>Barang / kode</th><th>Kategori</th><th>On hand</th><th>Berat total (gr)</th><th>Minimum</th><th>Kondisi</th></tr></thead><tbody id="industrial-stock-body"></tbody></table></div>
+                            <div class="industrial-table-scroll"><table class="industrial-ledger-table"><thead><tr><th>#</th><th>Barang / kode</th><th>Kategori</th><th>On hand</th><th>Berat total (kg)</th><th>Minimum</th><th>Kondisi</th></tr></thead><tbody id="industrial-stock-body"></tbody></table></div>
                             <p id="industrial-search-empty" class="industrial-filter-empty" hidden>Tidak ada barang yang cocok dengan pencarian ini.</p>
                             <footer class="industrial-ledger-footer"><span>INVENTORY CONTROL REGISTER</span><span id="industrial-stock-count" aria-live="polite">0 SKU</span></footer>
                         </section>
@@ -688,7 +688,7 @@
                                         <th class="py-3 px-2">Lebar</th>
                                         <th class="py-3 px-2">Ukuran</th>
                                         <th class="py-3 px-2">Berat / Satuan</th>
-                                        <th class="py-3 px-2 text-right">Berat Total Stok</th>
+                                        <th class="py-3 px-2 text-right">Berat Total Stok (kg)</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Stok</th>
                                         <th class="py-3 px-3 text-right">Min.</th>
@@ -779,7 +779,7 @@
                                         <th class="py-3 px-2">Warna</th>
                                         <th class="py-3 px-3 text-center">Jumlah Barang</th>
                                         <th class="py-3 px-3 text-right">Total Qty PO</th>
-                                        <th class="py-3 px-3 text-right">Berat Total PO (gr)</th>
+                                        <th class="py-3 px-3 text-right">Berat Total PO (kg)</th>
                                         <th class="py-3 px-3 text-right">Total Terkirim</th>
                                         <th class="py-3 px-3 text-center">Status</th>
                                         <th id="po-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
@@ -877,7 +877,7 @@
                                         <th class="py-3 px-2">Ukuran</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Qty Masuk</th>
-                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (kg)</th>
                                         <th class="py-3 px-3">Sumber</th>
                                         <th id="masuk-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
                                     </tr>
@@ -977,7 +977,7 @@
                                         <th class="py-3 px-3 text-center">Jumlah Jenis Barang</th>
                                         <th class="py-3 px-2">Warna</th>
                                         <th class="py-3 px-3 text-right">Total Qty Keluar</th>
-                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (kg)</th>
                                         <th class="py-3 px-3">Customer / Tujuan</th>
                                         <th class="py-3 px-3">Nomor PO</th>
                                         <th class="py-3 px-3 text-center">Detail Barang</th>
@@ -1295,7 +1295,7 @@
                                         <th class="py-3 px-2">Ukuran</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Qty Retur</th>
-                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (kg)</th>
                                         <th class="py-3 px-3">Alasan Retur</th>
                                         <th id="retur-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
                                     </tr>
@@ -1657,6 +1657,6 @@
 
 
 
-    <script src="assets/app.js?v=transaction-table-weights-20261215"></script>
+    <script src="assets/app.js?v=total-weight-kg-20261215"></script>
 </body>
 </html>
