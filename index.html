@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=stock-ledger-solid-header-20261215">
+    <link id="inventory-styles" rel="stylesheet" href="assets/styles.css?v=transaction-table-weights-20261215">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,8 +60,8 @@
         <div id="header-brand-group" class="flex items-center gap-3.5 min-w-0">
             
             <div class="flex items-center gap-3.5 min-w-0">
-                <div class="header-brand-logo flex items-center justify-center shrink-0" aria-label="CV. Triastoindo Jaya">
-                <img src="assets/Logo/LOGO%20CV-NO%20TEXT.png?v=keluar-detail-fix-20261125" alt="Logo CV. Triastoindo Jaya" class="brand-logo-img">
+                <div class="header-brand-logo flex items-center justify-center shrink-0" aria-label="CV. Triastindo Jaya">
+                <img src="assets/Logo/LOGO%20CV-NO%20TEXT.png?v=keluar-detail-fix-20261125" alt="Logo CV. Triastindo Jaya" class="brand-logo-img">
             </div>
                 <div class="min-w-0">
                     <span id="header-page-title" class="header-page-title" aria-live="polite">Dashboard Realtime</span>
@@ -128,14 +128,14 @@
                 </svg>
             </button>
 
-            <div class="industrial-sidebar-brand" aria-label="CV Triastoindo Jaya, inventory workspace">
+            <div class="industrial-sidebar-brand" aria-label="CV Triastindo Jaya, inventory workspace">
                 <span class="industrial-brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" focusable="false">
                         <path d="M3.5 10.2 12 4l8.5 6.2v9.3H3.5z"></path>
                         <path d="M8 19.5v-6h8v6M6.7 10.5h10.6M10 13.5v2.2m4-2.2v2.2"></path>
                     </svg>
                 </span>
-                <span class="industrial-brand-copy"><strong>TRIASTOINDO</strong><small>WAREHOUSE · 07</small></span>
+                <span class="industrial-brand-copy"><strong>TRIASTINDO</strong><small>WAREHOUSE · 07</small></span>
             </div>
 
             <nav class="p-4 space-y-1.5">
@@ -321,7 +321,7 @@
                         <section class="industrial-ledger-panel" aria-labelledby="industrial-ledger-title">
                             <div class="industrial-section-head"><div><span class="industrial-section-index">01 / MASTER</span><h3 id="industrial-ledger-title">Daftar persediaan</h3></div><button type="button" data-action="switch-tab" data-tab="master">Buka master barang <span aria-hidden="true">↗</span></button></div>
                             <label class="industrial-table-tools"><span>FILTER REGISTER</span><input id="industrial-search" type="search" data-oninput="filterIndustrialLedger()" placeholder="Cari kode, nama, kategori…" aria-label="Filter daftar persediaan"></label>
-                            <div class="industrial-table-scroll"><table class="industrial-ledger-table"><thead><tr><th>#</th><th>Barang / kode</th><th>Kategori</th><th>On hand</th><th>Minimum</th><th>Kondisi</th></tr></thead><tbody id="industrial-stock-body"></tbody></table></div>
+                            <div class="industrial-table-scroll"><table class="industrial-ledger-table"><thead><tr><th>#</th><th>Barang / kode</th><th>Kategori</th><th>On hand</th><th>Berat total (gr)</th><th>Minimum</th><th>Kondisi</th></tr></thead><tbody id="industrial-stock-body"></tbody></table></div>
                             <p id="industrial-search-empty" class="industrial-filter-empty" hidden>Tidak ada barang yang cocok dengan pencarian ini.</p>
                             <footer class="industrial-ledger-footer"><span>INVENTORY CONTROL REGISTER</span><span id="industrial-stock-count" aria-live="polite">0 SKU</span></footer>
                         </section>
@@ -621,11 +621,11 @@
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="text-xs block mb-1">Berat (gr)</label>
-                                    <input type="text" id="master-berat" value="0" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" placeholder="Isi berat (gram)..." autocomplete="off">
+                                    <input type="text" id="master-berat" data-oninput="updateMasterStockWeight()" value="0" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" placeholder="Isi berat (gram)..." autocomplete="off">
                                 </div>
                                 <div>
                                     <label class="text-xs block mb-1">Satuan *</label>
-                                    <select id="master-satuan" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs theme-focus" autocomplete="off">
+                                    <select id="master-satuan" data-onchange="updateMasterStockWeight()" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs theme-focus" autocomplete="off">
                                         <option value="PCS">PCS</option>
                                         <option value="KG">KG</option>
                                         <option value="YARD">YARD</option>
@@ -644,9 +644,10 @@
                                 </div>
                                 <div>
                                     <label class="text-xs block mb-1">Stok Awal *</label>
-                                    <input type="number" id="master-stok" min="0" value="0" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
+                                    <input type="number" id="master-stok" data-oninput="updateMasterStockWeight()" min="0" value="0" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
                                 </div>
                             </div>
+                            <div id="master-stock-weight-preview" class="item-weight-summary" aria-live="polite">Estimasi berat stok: 0 gr</div>
                             <div class="pt-2 flex gap-2">
                                 <button type="submit" class="flex-1 py-2 rounded-xl theme-accent-bg text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20">
                                     <i data-lucide="save" class="w-3.5 h-3.5"></i>
@@ -686,7 +687,8 @@
                                         <th class="py-3 px-3">Kategori</th>
                                         <th class="py-3 px-2">Lebar</th>
                                         <th class="py-3 px-2">Ukuran</th>
-                                        <th class="py-3 px-2">Berat</th>
+                                        <th class="py-3 px-2">Berat / Satuan</th>
+                                        <th class="py-3 px-2 text-right">Berat Total Stok</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Stok</th>
                                         <th class="py-3 px-3 text-right">Min.</th>
@@ -777,6 +779,7 @@
                                         <th class="py-3 px-2">Warna</th>
                                         <th class="py-3 px-3 text-center">Jumlah Barang</th>
                                         <th class="py-3 px-3 text-right">Total Qty PO</th>
+                                        <th class="py-3 px-3 text-right">Berat Total PO (gr)</th>
                                         <th class="py-3 px-3 text-right">Total Terkirim</th>
                                         <th class="py-3 px-3 text-center">Status</th>
                                         <th id="po-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
@@ -820,10 +823,12 @@
                                     <span class="text-gray-300 block mb-0.5 font-medium">Warna Barang:</span>
                                     <span id="info-masuk-warna" class="font-bold text-white">-</span>
                                 </div>
+                                <div><span class="text-gray-300 block mb-0.5 font-medium">Berat / Satuan:</span> <span id="info-masuk-berat" class="font-bold text-white">-</span></div>
+                                <div><span class="text-gray-300 block mb-0.5 font-medium">Total Berat:</span> <span id="info-masuk-total-berat" class="font-bold text-white">-</span></div>
                             </div>
                             <div>
                                 <label class="text-xs block mb-1">Jumlah Masuk (Qty) *</label>
-                                <input type="number" id="masuk-qty" min="1" value="100" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
+                                <input type="number" id="masuk-qty" data-oninput="updateMasukItemInfo()" min="1" value="100" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
                             </div>
                             <div>
                                 <label class="text-xs block mb-1">Divisi *</label>
@@ -872,6 +877,7 @@
                                         <th class="py-3 px-2">Ukuran</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Qty Masuk</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
                                         <th class="py-3 px-3">Sumber</th>
                                         <th id="masuk-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
                                     </tr>
@@ -971,6 +977,7 @@
                                         <th class="py-3 px-3 text-center">Jumlah Jenis Barang</th>
                                         <th class="py-3 px-2">Warna</th>
                                         <th class="py-3 px-3 text-right">Total Qty Keluar</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
                                         <th class="py-3 px-3">Customer / Tujuan</th>
                                         <th class="py-3 px-3">Nomor PO</th>
                                         <th class="py-3 px-3 text-center">Detail Barang</th>
@@ -1239,8 +1246,9 @@
                             </div>
                             <div>
                                 <label class="text-xs block mb-1">Jumlah Retur (Qty) *</label>
-                                <input type="number" id="retur-qty" min="1" value="1" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
+                                <input type="number" id="retur-qty" data-oninput="updateReturWeightInfo()" min="1" value="1" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono theme-focus" autocomplete="off">
                             </div>
+                            <p id="retur-weight-info" class="item-weight-summary" aria-live="polite">Pilih barang untuk menghitung total berat retur.</p>
                             <div>
                                 <label class="text-xs block mb-1">Keterangan / Alasan *</label>
                                 <input type="text" id="retur-keterangan" required class="w-full bg-dark-700/80 border border-white/15 rounded-xl px-3 py-2 text-xs theme-focus" placeholder="Isi alasan / keterangan retur..." autocomplete="off">
@@ -1287,6 +1295,7 @@
                                         <th class="py-3 px-2">Ukuran</th>
                                         <th class="py-3 px-2">Satuan</th>
                                         <th class="py-3 px-3 text-right">Qty Retur</th>
+                                        <th class="py-3 px-3 text-right">Berat Total (gr)</th>
                                         <th class="py-3 px-3">Alasan Retur</th>
                                         <th id="retur-th-aksi" class="py-3 px-3 rounded-r-xl text-center">Aksi</th>
                                     </tr>
@@ -1648,6 +1657,6 @@
 
 
 
-    <script src="assets/app.js?v=stock-navigation-20261214"></script>
+    <script src="assets/app.js?v=transaction-table-weights-20261215"></script>
 </body>
 </html>

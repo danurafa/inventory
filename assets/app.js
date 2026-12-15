@@ -62,6 +62,7 @@
             while (prefix.test(text)) text = text.replace(prefix, '').trim();
             return text || '-';
         };
+        const formatWeightGrams = value => Number(value || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 });
 
         const DEFAULT_DATA = {
             theme: 'sunset',
@@ -922,7 +923,11 @@
                     const note = document.createElement('div');
                     note.className = 'text-[10px] text-amber-300';
                     note.dataset.keluarNote = '1';
-                    card.append(note);
+                    const weightSummary = document.createElement('div');
+                    weightSummary.className = 'item-weight-summary';
+                    weightSummary.dataset.keluarWeight = '1';
+                    weightSummary.setAttribute('aria-live', 'polite');
+                    card.append(note, weightSummary);
                     const warnaWrap = document.createElement('div');
                     warnaWrap.className = 'flex items-center gap-2';
                     const warnaLabel = document.createElement('label');
@@ -996,10 +1001,21 @@
         };
 
         window.updateKeluarBatchTotal = function() {
-            const total = [...document.querySelectorAll('#keluar-items-container [data-keluar-qty]')]
+            const qtyInputs = [...document.querySelectorAll('#keluar-items-container [data-keluar-qty]')];
+            const total = qtyInputs
                 .reduce((sum, el) => sum + (Number(el.value)||0), 0);
             const label = document.getElementById('keluar-total-qty');
             if (label) label.textContent = total.toLocaleString('id-ID');
+            qtyInputs.forEach(input => {
+                const card = input.closest('[data-keluar-row]');
+                const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(card?.dataset.barangId));
+                const qty = Number(input.value || 0);
+                const weight = Number(item?.berat || 0);
+                const summary = card?.querySelector('[data-keluar-weight]');
+                if (summary) summary.textContent = item
+                    ? `Berat/satuan ${formatWeightGrams(weight)} gr/${item.satuan || 'satuan'} · Total ${formatWeightGrams(weight * qty)} gr`
+                    : 'Berat barang belum tersedia.';
+            });
         };
 
 
@@ -2500,6 +2516,7 @@
             document.getElementById('master-satuan').value = item.satuan || 'PCS';
             document.getElementById('master-min').value = item.min || 50;
             document.getElementById('master-stok').value = item.stok || 0;
+            window.updateMasterStockWeight?.();
             document.getElementById('master-form-title').innerHTML = `<i data-lucide="edit" class="w-4 h-4 text-orange-400"></i> EDIT MASTER BARANG (${esc(id)})`;
             window.syncResetButtons?.();
             lucide.createIcons();
@@ -2538,7 +2555,16 @@
             document.getElementById('master-id').disabled = false;
             document.getElementById('master-id').value = '';
             document.getElementById('master-form-title').innerHTML = `<i data-lucide="package-plus" class="w-4 h-4 text-orange-400"></i> TAMBAH MASTER BARANG`;
+            window.updateMasterStockWeight?.();
             lucide.createIcons();
+        };
+
+        window.updateMasterStockWeight = function() {
+            const weight = Number(document.getElementById('master-berat')?.value || 0);
+            const stock = Number(document.getElementById('master-stok')?.value || 0);
+            const unit = document.getElementById('master-satuan')?.value || 'satuan';
+            const output = document.getElementById('master-stock-weight-preview');
+            if (output) output.textContent = `Total berat persediaan: ${formatWeightGrams(weight * stock)} gr (${formatWeightGrams(weight)} gr/${unit} × ${stock.toLocaleString('id-ID')} ${unit})`;
         };
 
         window.renderMasterTable = function() {
@@ -2573,6 +2599,7 @@
                         <td class="py-3 px-2 opacity-80">${esc(i.lebar || '-')}</td>
                         <td class="py-3 px-2 opacity-80">${esc(i.ukuran || '-')}</td>
                         <td class="py-3 px-2 opacity-80 font-mono">${esc(i.berat || 0)} gr</td>
+                        <td class="py-3 px-2 text-right font-mono font-semibold">${formatWeightGrams(Number(i.berat || 0) * Number(i.stok || 0))} gr</td>
                         <td class="py-3 px-2 opacity-80">${esc(i.satuan)}</td>
                         <td class="py-3 px-3 text-right font-mono ${stokAlertClass}">${Number(i.stok||0).toLocaleString('id-ID')}</td>
                         <td class="py-3 px-3 text-right font-mono opacity-70">${Number(i.min||0).toLocaleString('id-ID')}</td>
@@ -2584,7 +2611,7 @@
                         ` : ''}
                     </tr>
                 `;
-            }).join('') || `<tr><td colspan="${isViewer ? 11 : 12}" class="py-6 text-center opacity-50">Tidak ada data master barang.</td></tr>`;
+            }).join('') || `<tr><td colspan="${isViewer ? 12 : 13}" class="py-6 text-center opacity-50">Tidak ada data master barang.</td></tr>`;
             setTableHtml(tbody, renderedMasterRows);
             lucide.createIcons();
         };
@@ -2730,12 +2757,14 @@
             window.updateReturReferenceOptions?.();
             document.getElementById('retur-keluar-ref').value = r.keluarRef || '';
             window.updateReturReferenceInfo?.();
+            window.updateReturWeightInfo?.();
         };
 
         // Barang Masuk CRUD
         window.updateMasukItemInfo = function() {
             const barangId = document.getElementById('masuk-barang')?.value;
             const item = window.gudangAppDb.items.find(x => x.id === barangId);
+            const qty = Number(document.getElementById('masuk-qty')?.value || 0);
             const jenisEl = document.getElementById('info-masuk-jenis');
             const jenisValue = item ? item.jenis : '-';
             // Kategori tidak lagi ditampilkan sebagai pill, hanya text biasa;
@@ -2749,6 +2778,11 @@
                 warnaInfo.textContent = warnaValue;
                 warnaInfo.title = warnaValue;
             }
+            const unitWeight = Number(item?.berat || 0);
+            const unitWeightInfo = document.getElementById('info-masuk-berat');
+            const totalWeightInfo = document.getElementById('info-masuk-total-berat');
+            if (unitWeightInfo) unitWeightInfo.textContent = item ? `${formatWeightGrams(unitWeight)} gr/${item.satuan || 'satuan'}` : '-';
+            if (totalWeightInfo) totalWeightInfo.textContent = item ? `${formatWeightGrams(unitWeight * qty)} gr` : '-';
         };
 
         window.saveMasukItem = async function(e) {
@@ -2854,6 +2888,8 @@
 
             const renderedMasukRows = filtered.map((i, index) => {
                 const safeIdAttr = esc(String(i.id)).replace(/'/g, '&#39;');
+                const masterItem = (window.gudangAppDb.items || []).find(item => String(item.id) === String(i.barangId));
+                const totalWeight = masterItem ? Number(masterItem.berat || 0) * Number(i.qty || 0) : null;
                 return `
                 <tr class="hover:bg-white/5">
                     <td class="py-3 px-2 text-center opacity-70 font-mono">${index + 1}</td>
@@ -2867,6 +2903,7 @@
                     <td class="py-3 px-2 opacity-80">${esc(i.ukuran || '-')}</td>
                     <td class="py-3 px-2 opacity-80">${esc(i.satuan)}</td>
                     <td class="py-3 px-3 text-right font-mono font-bold text-emerald-400">+${Number(i.qty||0).toLocaleString('id-ID')}</td>
+                    <td class="py-3 px-3 text-right font-mono font-semibold">${totalWeight === null ? '—' : `${formatWeightGrams(totalWeight)} gr`}</td>
                     <td class="py-3 px-3 font-medium">${esc(i.supplier)}</td>
                     ${!isViewer ? `
                         <td class="py-3 px-3 text-center">
@@ -2875,7 +2912,7 @@
                         </td>
                     ` : ''}
                 </tr>`;
-            }).join('') || `<tr><td colspan="${isViewer ? 12 : 13}" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
+            }).join('') || `<tr><td colspan="${isViewer ? 13 : 14}" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
             setTableHtml(tbody, renderedMasukRows);
             lucide.createIcons();
         };
@@ -3083,6 +3120,10 @@
                 const token = encodeURIComponent(group.transactionId).replace(/'/g, '%27');
                 const expanded = window._expandedKeluarGroupKeys.has(token);
                 const totalQty = group.rows.reduce((sum, row) => sum + Number(row.qty || 0), 0);
+                const totalWeight = group.rows.reduce((sum, row) => {
+                    const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(row.barangId));
+                    return sum + Number(item?.berat || 0) * Number(row.qty || 0);
+                }, 0);
                 const poRefs = [...new Set(group.rows.map(row => {
                     const po = (window.gudangAppDb.po || []).find(p => String(p.id) === String(row.poRef));
                     return po?.noPoCustomer || row.poRef || '-';
@@ -3090,7 +3131,10 @@
                 const itemNames = [...new Set(group.rows.map(row => window.displayItemName(row.barangId, row.nama)))];
                 const warnaList = [...new Set(group.rows.map(row => row.warna || '-'))];
                 const userNames = [...new Set(group.rows.map(row => row.user).filter(Boolean))];
-                const detailRows = group.rows.map((row, detailIndex) => `
+                const detailRows = group.rows.map((row, detailIndex) => {
+                    const masterItem = (window.gudangAppDb.items || []).find(item => String(item.id) === String(row.barangId));
+                    const totalWeight = masterItem ? `${formatWeightGrams(Number(masterItem.berat || 0) * Number(row.qty || 0))} gr` : '—';
+                    return `
                     <tr class="keluar-detail-item border-t border-white/5 hover:bg-white/5">
                         <td class="p-2 text-center">${detailIndex + 1}</td>
                         <td class="p-2 font-mono">${escLocal(row.id)}</td>
@@ -3102,13 +3146,15 @@
                         <td class="p-2">${escLocal(row.ukuran || '-')}</td>
                         <td class="p-2">${escLocal(row.satuan || '-')}</td>
                         <td class="p-2 text-right font-mono font-bold text-rose-400">-${Number(row.qty || 0).toLocaleString('id-ID')}</td>
+                        <td class="p-2 text-right font-mono font-semibold">${totalWeight}</td>
                         <td class="p-2 font-mono">${escLocal((window.gudangAppDb.po || []).find(p => String(p.id) === String(row.poRef))?.noPoCustomer || row.poRef || '-')}</td>
                         <td class="p-2 text-center">${!isViewer ? `
                             <button data-action="edit-keluar" data-id="${escLocal(row.id)}" style="touch-action:manipulation" class="px-2 py-1 rounded-full border border-white/10 bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Edit</button>
                             <button data-action="delete-keluar" data-id="${escLocal(row.id)}" class="px-2 py-1 rounded-full border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Hapus</button>
                         ` : '-'}</td>
                     </tr>
-                `).join('');
+                `;
+                }).join('');
 
                 return `
                     <tr class="keluar-card-row hover:bg-white/5 border-b border-white/5">
@@ -3118,6 +3164,7 @@
                         <td data-label="Nama Barang" class="py-3 px-3 text-center" title="${escLocal(itemNames.join(', '))}"><span class="keluar-jumlah-desktop">${group.rows.length} barang</span><span class="keluar-nama-mobile">${escLocal(itemNames.join(', '))}</span></td>
                         <td data-label="Warna" class="py-3 px-2 opacity-80">${escLocal(warnaList.join(', '))}</td>
                         <td data-label="Total Qty Keluar" class="py-3 px-3 text-right font-mono font-bold text-rose-400">-${totalQty.toLocaleString('id-ID')}</td>
+                        <td data-label="Berat Total (gr)" class="py-3 px-3 text-right font-mono font-semibold">${formatWeightGrams(totalWeight)} gr</td>
                         <td data-label="Customer / Tujuan" class="py-3 px-3 font-medium">${escLocal(group.head.tujuan || '-')}</td>
                         <td data-label="No. PO" class="py-3 px-3 font-mono opacity-80">${escLocal(poRefs.join(', '))}</td>
                         <td data-label="Detail Barang" class="py-3 px-3 text-center"><button type="button" data-action="toggle-keluar-details" data-token="${token}" data-count="${group.rows.length}" data-keluar-detail-toggle="${token}" aria-expanded="${expanded ? 'true' : 'false'}" class="px-2 py-1 rounded-full border border-white/10 bg-white/10 text-gray-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">${expanded ? 'Tutup' : 'Detail'} (${group.rows.length})</button></td>
@@ -3125,22 +3172,22 @@
                         <td data-label="User" class="keluar-user-mobile py-3 px-3 opacity-80">${escLocal(userNames.join(', ') || group.head.user || '-')}</td>
                     </tr>
                     <tr id="keluar-detail-${token}" data-keluar-group-key="${token}" class="keluar-detail-row ${expanded ? '' : 'hidden'}">
-                        <td colspan="10" class="p-2 bg-black/10">
+                        <td colspan="11" class="p-2 bg-black/10">
                             <div class="rounded-xl border border-white/10 overflow-x-auto">
                                 <table class="w-full text-xs min-w-[900px]">
                                     <thead class="bg-white/5 text-gray-400"><tr>
-                                        <th class="p-2 text-center">No</th><th class="p-2 text-left">ID Detail</th><th class="p-2 text-left">ID Barang</th><th class="p-2 text-left">Nama Barang</th><th class="p-2 text-left">Warna</th><th class="p-2 text-left">Kategori</th><th class="p-2 text-left">Lebar</th><th class="p-2 text-left">Ukuran</th><th class="p-2 text-left">Satuan</th><th class="p-2 text-right">Qty Keluar</th><th class="p-2 text-left">No PO Ref</th><th class="p-2 text-center">Aksi</th>
+                                        <th class="p-2 text-center">No</th><th class="p-2 text-left">ID Detail</th><th class="p-2 text-left">ID Barang</th><th class="p-2 text-left">Nama Barang</th><th class="p-2 text-left">Warna</th><th class="p-2 text-left">Kategori</th><th class="p-2 text-left">Lebar</th><th class="p-2 text-left">Ukuran</th><th class="p-2 text-left">Satuan</th><th class="p-2 text-right">Qty Keluar</th><th class="p-2 text-right">Berat Total (gr)</th><th class="p-2 text-left">No PO Ref</th><th class="p-2 text-center">Aksi</th>
                                     </tr></thead>
                                     <tbody>${detailRows}</tbody>
-                                    <tfoot class="bg-white/5 border-t border-white/10"><tr><td colspan="9" class="p-2 text-right font-semibold">Subtotal Qty</td><td class="p-2 text-right font-mono font-bold text-emerald-300">${totalQty.toLocaleString('id-ID')}</td><td colspan="2"></td></tr></tfoot>
+                                    <tfoot class="bg-white/5 border-t border-white/10"><tr><td colspan="9" class="p-2 text-right font-semibold">Subtotal Qty</td><td class="p-2 text-right font-mono font-bold text-emerald-300">${totalQty.toLocaleString('id-ID')}</td><td class="p-2 text-right font-mono font-bold">${formatWeightGrams(totalWeight)} gr</td><td colspan="2"></td></tr></tfoot>
                                 </table>
                             </div>
                         </td>
                     </tr>`;
             }).join('');
-            let keluarBodyHtml = renderedKeluarRows || `<tr class="keluar-empty-row"><td colspan="10" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
+            let keluarBodyHtml = renderedKeluarRows || `<tr class="keluar-empty-row"><td colspan="11" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
             if (pageGroups.length) {
-                const fillerRow = () => `<tr class="keluar-filler-row" aria-hidden="true">\n                    <td class="py-3 px-2">&nbsp;</td>\n                    <td class="py-3 px-3 font-mono">&nbsp;<span class="block mt-0.5 text-[10px]">&nbsp;</span></td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                </tr>`;
+                const fillerRow = () => `<tr class="keluar-filler-row" aria-hidden="true">\n                    <td class="py-3 px-2">&nbsp;</td>\n                    <td class="py-3 px-3 font-mono">&nbsp;<span class="block mt-0.5 text-[10px]">&nbsp;</span></td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                    <td class="py-3 px-3">&nbsp;</td>\n                </tr>`;
                 keluarBodyHtml += Array.from({ length: KELUAR_HISTORY_PER_PAGE - pageGroups.length }, fillerRow).join('');
             }
             setTableHtml(tbody, keluarBodyHtml);
@@ -3201,6 +3248,7 @@
                 <div class="col-span-2"><label class="text-[10px] text-gray-400">Barang</label><select ${n===1?'id="po-barang"':''} data-po-field="barangId" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"><option value="">-- Pilih Barang --</option>${itemOptions}</select></div>
                 <div><label class="text-[10px] text-gray-400">Qty PO</label><input ${n===1?'id="po-qty"':''} data-po-field="qty" type="number" min="1" step="1" value="${esc(values.qty ?? 1)}" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"></div>
                 <div><div class="flex items-center justify-between gap-1"><label class="text-[10px] text-gray-400">Qty Siap</label><span data-po-field="stok" class="text-[10px] font-semibold text-sky-300 whitespace-nowrap">Stok: -</span></div><input ${n===1?'id="po-siap"':''} data-po-field="siapKirim" type="number" min="0" step="1" value="${esc(values.siapKirim ?? 0)}" required class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs"></div>
+                <div class="col-span-2 item-weight-summary" data-po-field="weight" aria-live="polite">Pilih barang untuk menghitung berat.</div>
                 <div><div class="flex items-center justify-between gap-1"><label class="text-[10px] text-gray-400">Warna Barang</label><span class="text-[10px] text-gray-400 whitespace-nowrap">Dari Master</span></div><input ${n===1?'id="po-warna"':''} data-po-field="warna" type="text" value="${esc(String(values.warna ?? ''))}" class="w-full bg-dark-700 border border-white/15 rounded-lg px-2 py-2 text-xs uppercase" placeholder="Isi warna barang..."></div>
                 <div class="flex items-end"><button type="button" data-action="remove-po-item-row" class="po-remove-item-btn w-full h-10 rounded-lg border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1" title="Hapus baris">Hapus</button></div>`;
             host.appendChild(row);
@@ -3223,14 +3271,28 @@
                 const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
                 const warnaField = row.querySelector('[data-po-field="warna"]');
                 updatePoRowStok(item, !!item);
+                updatePoRowWeight();
                 if (!warnaField) return;
                 // Saat edit PO lama yang belum punya warna, isi otomatis dari Master.
                 if (overwriteWarna || !warnaField.value.trim()) {
                     warnaField.value = item ? String(item.warna || '').trim().toUpperCase() : '';
                 }
             };
+            const updatePoRowWeight = () => {
+                const item = (window.gudangAppDb.items || []).find(x => String(x.id) === String(select.value));
+                const qty = Number(row.querySelector('[data-po-field="qty"]')?.value || 0);
+                const ready = Number(row.querySelector('[data-po-field="siapKirim"]')?.value || 0);
+                const unitWeight = Number(item?.berat || 0);
+                const weightField = row.querySelector('[data-po-field="weight"]');
+                if (weightField) weightField.textContent = item
+                    ? `Berat/satuan ${formatWeightGrams(unitWeight)} gr/${item.satuan || 'satuan'} · PO ${formatWeightGrams(unitWeight * qty)} gr · Siap ${formatWeightGrams(unitWeight * ready)} gr`
+                    : 'Pilih barang untuk menghitung berat.';
+            };
             syncPoRowFromMaster(false);
             select.addEventListener('change', () => syncPoRowFromMaster(true));
+            row.querySelectorAll('[data-po-field="qty"], [data-po-field="siapKirim"]').forEach(input => {
+                input.addEventListener('input', updatePoRowWeight);
+            });
             refreshPoItemRowIds();
         };
         window.refreshPoItemRowIds = function() {
@@ -3344,6 +3406,10 @@
                 const groupToken = encodeURIComponent(g.key).replace(/'/g, '%27');
                 const detailExpanded = expandedKeys.has(groupToken);
                 const totalQty=g.rows.reduce((s,r)=>s+Number(r.qty||0),0);
+                const totalWeight=g.rows.reduce((sum,r)=>{
+                    const item=(window.gudangAppDb.items||[]).find(x=>String(x.id)===String(r.barangId));
+                    return sum + (Number(item?.berat||0) * Number(r.qty||0));
+                },0);
                 const totalSent=g.rows.reduce((s,r)=>s+Number(r.terkirim||0),0);
                 const allClosed=g.rows.every(r=>Number(r.terkirim||0)>=Number(r.qty||0));
                 const status=allClosed?'CLOSED':(totalSent>0?'PARTIAL':'OPEN');
@@ -3355,14 +3421,16 @@
                 const details=g.rows.map(r=>{
                     const sent=Number(r.terkirim||0), remain=Math.max(0,Number(r.qty||0)-sent);
                     const ready=getPoReadyQty(r);
+                    const item=(window.gudangAppDb.items||[]).find(x=>String(x.id)===String(r.barangId));
+                    const detailWeight=item ? formatWeightGrams(Number(item.berat||0)*Number(r.qty||0)) : '—';
                     const lineStatus=sent>=Number(r.qty||0)?'CLOSED':(sent>0?'PARTIAL':'OPEN');
                     const safeRid = esc(String(r.id));
                     const safeRidAttr = safeRid.replace(/'/g, '&#39;');
                     const safeReadyId = 'ready-' + String(r.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-                    return `<tr class="bg-black/10 border-t border-white/5"><td class="py-2 px-3 font-mono">${safeRid}</td><td class="py-2 px-3">${esc(r.barangId)} — ${esc(window.displayItemName(r.barangId, r.nama))}</td><td class="py-2 px-2 opacity-80">${esc(r.warna || '-')}</td><td class="py-2 px-3 text-right">${Number(r.qty||0).toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right text-emerald-300">${ready.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right">${sent.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right text-amber-300">${remain.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-center">${esc(lineStatus)}</td><td class="py-2 px-3 text-right">${isViewer?ready.toLocaleString('id-ID'):`<input type="number" min="0" max="${Math.min(remain,Number((window.gudangAppDb.items||[]).find(x=>x.id===r.barangId)?.stok||0))}" step="1" value="${ready}" id="${esc(safeReadyId)}" data-ready-id="${safeRidAttr}" class="w-20 bg-dark-700 border border-white/15 rounded px-2 py-1 text-right"><button data-action="update-po-ready" data-id="${safeRidAttr}" class="ml-1 px-2 py-1 rounded-full border border-white/10 bg-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Atur</button>`}</td><td class="py-2 px-3 text-center">${!isViewer?`<button data-action="edit-po-item" data-id="${safeRidAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Edit</button><button data-action="delete-po-item" data-id="${safeRidAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Hapus</button>`:'-'}</td></tr>`;
+                    return `<tr class="bg-black/10 border-t border-white/5"><td class="py-2 px-3 font-mono">${safeRid}</td><td class="py-2 px-3">${esc(r.barangId)} — ${esc(window.displayItemName(r.barangId, r.nama))}</td><td class="py-2 px-2 opacity-80">${esc(r.warna || '-')}</td><td class="py-2 px-3 text-right">${Number(r.qty||0).toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right font-mono font-semibold">${detailWeight === '—' ? detailWeight : `${detailWeight} gr`}</td><td class="py-2 px-3 text-right text-emerald-300">${ready.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right">${sent.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-right text-amber-300">${remain.toLocaleString('id-ID')}</td><td class="py-2 px-3 text-center">${esc(lineStatus)}</td><td class="py-2 px-3 text-right">${isViewer?ready.toLocaleString('id-ID'):`<input type="number" min="0" max="${Math.min(remain,Number((window.gudangAppDb.items||[]).find(x=>x.id===r.barangId)?.stok||0))}" step="1" value="${ready}" id="${esc(safeReadyId)}" data-ready-id="${safeRidAttr}" class="w-20 bg-dark-700 border border-white/15 rounded px-2 py-1 text-right"><button data-action="update-po-ready" data-id="${safeRidAttr}" class="ml-1 px-2 py-1 rounded-full border border-white/10 bg-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Atur</button>`}</td><td class="py-2 px-3 text-center">${!isViewer?`<button data-action="edit-po-item" data-id="${safeRidAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Edit</button><button data-action="delete-po-item" data-id="${safeRidAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Hapus</button>`:'-'}</td></tr>`;
                 }).join('');
-                return `<tr class="hover:bg-white/5"><td class="py-3 px-2 text-center">${index+1}</td><td class="py-3 px-3 font-mono font-semibold">${esc(g.head.noPoCustomer||g.head.id)}</td><td class="py-3 px-3">${esc(g.head.tanggal||'-')}</td><td class="py-3 px-3">${esc(g.head.customer||'-')}</td><td class="py-3 px-2 opacity-80">${esc([...new Set(g.rows.map(r=>r.warna||'-'))].join(', '))}</td><td class="py-3 px-3 text-center">${g.rows.length}</td><td class="py-3 px-3 text-right font-mono">${totalQty.toLocaleString('id-ID')}</td><td class="py-3 px-3 text-right font-mono text-emerald-300">${totalSent.toLocaleString('id-ID')}</td><td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded text-[10px] font-bold ${status==='CLOSED'?'bg-emerald-500/20 text-emerald-300':'bg-sky-500/20 text-sky-300'}">${esc(status)}</span></td><td class="py-3 px-3 text-center"><button type="button" data-action="toggle-po-details" data-token="${groupToken}" data-count="${g.rows.length}" aria-expanded="${detailExpanded ? 'true' : 'false'}" class="px-2 py-1 rounded-full border border-white/10 bg-white/10 text-gray-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">${detailExpanded ? 'Tutup' : 'Detail'} (${g.rows.length})</button></td></tr><tr id="po-detail-${groupToken}" data-po-group-key="${groupToken}" class="${detailExpanded?'':'hidden'}"><td colspan="10" class="p-2"><div class="po-detail-alamat mb-2 px-1 text-[11px] text-gray-300"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="po-alamat-badge">Alamat Customer</span><span class="po-detail-alamat-value">${alamatHtml}</span></div>${!isViewer?`<button type="button" data-action="edit-po-group-alamat" data-token="${groupToken}" class="po-edit-alamat shrink-0 px-2 py-1 rounded-full border border-white/10 bg-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1" style="touch-action:manipulation">Ubah Alamat</button>`:''}</div></div><div class="rounded-xl border border-white/10 overflow-x-auto"><table class="w-full text-xs"><thead class="bg-white/5 text-gray-400"><tr><th class="p-2 text-left">ID Detail</th><th class="p-2 text-left">Barang</th><th class="p-2 text-left">Warna</th><th class="p-2 text-right">Qty PO</th><th class="p-2 text-right">Siap</th><th class="p-2 text-right">Terkirim</th><th class="p-2 text-right">Sisa</th><th class="p-2 text-center">Status</th><th class="p-2 text-right">Atur Siap</th><th class="p-2 text-center">Aksi</th></tr></thead><tbody>${details}</tbody></table></div></td></tr>`;
-            }).join('') || `<tr><td colspan="10" class="py-6 text-center opacity-50">Tidak ada PO.</td></tr>`;
+                return `<tr class="hover:bg-white/5"><td class="py-3 px-2 text-center">${index+1}</td><td class="py-3 px-3 font-mono font-semibold">${esc(g.head.noPoCustomer||g.head.id)}</td><td class="py-3 px-3">${esc(g.head.tanggal||'-')}</td><td class="py-3 px-3">${esc(g.head.customer||'-')}</td><td class="py-3 px-2 opacity-80">${esc([...new Set(g.rows.map(r=>r.warna||'-'))].join(', '))}</td><td class="py-3 px-3 text-center">${g.rows.length}</td><td class="py-3 px-3 text-right font-mono">${totalQty.toLocaleString('id-ID')}</td><td class="py-3 px-3 text-right font-mono font-semibold">${formatWeightGrams(totalWeight)} gr</td><td class="py-3 px-3 text-right font-mono text-emerald-300">${totalSent.toLocaleString('id-ID')}</td><td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded text-[10px] font-bold ${status==='CLOSED'?'bg-emerald-500/20 text-emerald-300':'bg-sky-500/20 text-sky-300'}">${esc(status)}</span></td><td class="py-3 px-3 text-center"><button type="button" data-action="toggle-po-details" data-token="${groupToken}" data-count="${g.rows.length}" aria-expanded="${detailExpanded ? 'true' : 'false'}" class="px-2 py-1 rounded-full border border-white/10 bg-white/10 text-gray-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">${detailExpanded ? 'Tutup' : 'Detail'} (${g.rows.length})</button></td></tr><tr id="po-detail-${groupToken}" data-po-group-key="${groupToken}" class="${detailExpanded?'':'hidden'}"><td colspan="11" class="p-2"><div class="po-detail-alamat mb-2 px-1 text-[11px] text-gray-300"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="po-alamat-badge">Alamat Customer</span><span class="po-detail-alamat-value">${alamatHtml}</span></div>${!isViewer?`<button type="button" data-action="edit-po-group-alamat" data-token="${groupToken}" class="po-edit-alamat shrink-0 px-2 py-1 rounded-full border border-white/10 bg-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1" style="touch-action:manipulation">Ubah Alamat</button>`:''}</div></div><div class="rounded-xl border border-white/10 overflow-x-auto"><table class="w-full text-xs"><thead class="bg-white/5 text-gray-400"><tr><th class="p-2 text-left">ID Detail</th><th class="p-2 text-left">Barang</th><th class="p-2 text-left">Warna</th><th class="p-2 text-right">Qty PO</th><th class="p-2 text-right">Berat Total (gr)</th><th class="p-2 text-right">Siap</th><th class="p-2 text-right">Terkirim</th><th class="p-2 text-right">Sisa</th><th class="p-2 text-center">Status</th><th class="p-2 text-right">Atur Siap</th><th class="p-2 text-center">Aksi</th></tr></thead><tbody>${details}</tbody></table></div></td></tr>`;
+            }).join('') || `<tr><td colspan="11" class="py-6 text-center opacity-50">Tidak ada PO.</td></tr>`;
             // Polling cloud dapat merender ulang semua tampilan meski isi PO tidak berubah.
             // Jangan menyentuh tbody jika markup identik agar detail terbuka tidak berkedip.
             setTableHtml(tbody, renderedPoRows);
@@ -3621,8 +3689,20 @@
             if (info) info.textContent = `Customer: ${row.tujuan || '-'} | PO: ${po ? (po.noPoCustomer || po.id) : 'Tanpa PO'} | Maksimal retur: ${remaining}`;
         };
 
+        window.updateReturWeightInfo = function() {
+            const itemId = document.getElementById('retur-barang')?.value || '';
+            const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(itemId));
+            const qty = Number(document.getElementById('retur-qty')?.value || 0);
+            const output = document.getElementById('retur-weight-info');
+            if (!output) return;
+            output.textContent = item
+                ? `Berat/satuan ${formatWeightGrams(item.berat)} gr/${item.satuan || 'satuan'} · Total retur ${formatWeightGrams(Number(item.berat || 0) * qty)} gr`
+                : 'Pilih barang untuk menghitung total berat retur.';
+        };
+
         document.getElementById('retur-barang')?.addEventListener('change', () => {
             window.updateReturReferenceOptions();
+            window.updateReturWeightInfo();
         });
 
         window.saveReturItem = async function(e) {
@@ -3722,6 +3802,7 @@
             window.syncFormDropdownLabels?.('form-retur');
             document.getElementById('retur-qty').max = '';
             document.getElementById('retur-reference-info').textContent = 'Pilih barang terlebih dahulu untuk melihat transaksi keluar yang bisa diretur.';
+            window.updateReturWeightInfo?.();
         };
 
         window.renderReturTable = function() {
@@ -3737,20 +3818,23 @@
 
             const renderedReturRows = filtered.map((i, index) => {
                 const safeIdAttr = esc(String(i.id)).replace(/'/g, '&#39;');
+                const masterItem = (window.gudangAppDb.items || []).find(item => String(item.id) === String(i.barangId));
+                const totalWeight = masterItem ? `${formatWeightGrams(Number(masterItem.berat || 0) * Number(i.qty || 0))} gr` : '—';
                 return `
                 <tr class="hover:bg-white/5">
                     <td class="py-3 px-2 text-center opacity-70 font-mono">${index + 1}</td>
                     <td class="py-3 px-3 font-mono font-semibold theme-accent-text">${esc(i.id)}</td>
                     <td class="py-3 px-3 opacity-80">${esc(i.tanggal)}</td>
                     <td class="py-3 px-3 font-mono opacity-80">${esc(i.barangId)}</td>
-                    <td class="py-3 px-3 font-medium">${esc(window.displayItemName(i.id, i.nama))}</td>
+                    <td class="py-3 px-3 font-medium" title="${esc(window.displayItemName(i.id, i.nama))}">${esc(window.displayItemName(i.id, i.nama))}</td>
                     <td class="py-3 px-2 opacity-80">${esc(i.warna || '-')}</td>
                     <td class="py-3 px-3 opacity-80">${esc(i.jenis)}</td>
                     <td class="py-3 px-2 opacity-80">${esc(i.lebar || '-')}</td>
                     <td class="py-3 px-2 opacity-80">${esc(i.ukuran || '-')}</td>
                     <td class="py-3 px-2 opacity-80">${esc(i.satuan)}</td>
                     <td class="py-3 px-3 text-right font-mono font-bold text-amber-400">${Number(i.qty||0).toLocaleString('id-ID')}</td>
-                    <td class="py-3 px-3 font-medium">${esc(i.keterangan)}</td>
+                    <td class="py-3 px-3 text-right font-mono font-semibold">${totalWeight}</td>
+                    <td class="py-3 px-3 font-medium" title="${esc(i.keterangan)}">${esc(i.keterangan)}</td>
                     ${!isViewer ? `
                         <td class="py-3 px-3 text-center">
                             <button data-action="edit-retur" data-id="${safeIdAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Edit</button>
@@ -3758,7 +3842,7 @@
                         </td>
                     ` : ''}
                 </tr>`;
-            }).join('') || `<tr><td colspan="${isViewer ? 12 : 13}" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
+            }).join('') || `<tr><td colspan="${isViewer ? 13 : 14}" class="py-6 text-center opacity-50">Tidak ada riwayat.</td></tr>`;
             setTableHtml(tbody, renderedReturRows);
             lucide.createIcons();
         };
@@ -4257,10 +4341,11 @@
                     <td><button type="button" class="industrial-item-link" data-action="open-stock-item" data-id="${esc(String(item.id))}"><strong>${esc(window.displayItemName(item.id, item.nama))}</strong><small>${esc(item.id)}</small></button></td>
                     <td>${esc(item.jenis || '—')}</td>
                     <td class="industrial-qty"><b>${industrialFmt(stock)}</b><span class="industrial-stock-meter"><i style="width:${stockWidth}%"></i></span></td>
+                    <td class="industrial-qty"><b>${formatWeightGrams(Number(item.berat || 0) * stock)} gr</b></td>
                     <td>${industrialFmt(min)} <small>${esc(item.satuan || '')}</small></td>
                     <td><span class="industrial-state ${isLow ? 'is-low' : ''}"><i></i>${isLow ? 'LOW' : 'STABLE'}</span></td>
                 </tr>`;
-            }).join('') || '<tr class="industrial-empty-row"><td colspan="6" class="industrial-empty">Belum ada data barang pada register.</td></tr>';
+            }).join('') || '<tr class="industrial-empty-row"><td colspan="7" class="industrial-empty">Belum ada data barang pada register.</td></tr>';
             industrialSet('industrial-stock-count', `${industrialFmt(industrialItems.length)} SKU TERDAFTAR`);
             const industrialSearch = document.getElementById('industrial-search');
             if (industrialSearch) window.filterIndustrialLedger({ target: industrialSearch });
@@ -4344,9 +4429,10 @@
             return `"${text.replace(/"/g, '""')}"`;
         }
         window.exportCSVData = function() {
-            let csvContent = "data:text/csv;charset=utf-8,ID,Nama,Jenis,Lebar,Ukuran,Berat,Satuan,Stok,Min\n";
+            let csvContent = "data:text/csv;charset=utf-8,ID,Nama,Jenis,Lebar,Ukuran,Berat per Satuan (gr),Berat Total Stok (gr),Satuan,Stok,Min\n";
             window.gudangAppDb.items.forEach(i => {
-                csvContent += [i.id, window.displayItemName(i.id, i.nama), i.jenis, i.lebar || '', i.ukuran || '', i.berat || 0, i.satuan, i.stok, i.min].map(csvSafeCell).join(',') + "\n";
+                csvContent += [i.id, window.displayItemName(i.id, i.nama), i.jenis, i.lebar || '', i.ukuran || '', i.berat || 0,
+                    Number(i.berat || 0) * Number(i.stok || 0), i.satuan, i.stok, i.min].map(csvSafeCell).join(',') + "\n";
             });
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
@@ -4364,17 +4450,22 @@
                 title: 'LAPORAN MASTER DATA BARANG', dateFilter: false,
                 fields: [
                     ['id','ID Barang'], ['nama','Nama Barang'], ['jenis','Jenis Barang'],
-                    ['lebar','Lebar'], ['ukuran','Ukuran'], ['berat','Berat (gr)'],
+                    ['lebar','Lebar'], ['ukuran','Ukuran'], ['berat','Berat per Satuan (gr)'], ['totalBeratStok','Berat Total Stok (gr)'],
                     ['satuan','Satuan'], ['stok','Stok'], ['min','Stok Minimum']
-                ]
+                ],
+                prepare: rows => rows.map(row => ({ ...row, totalBeratStok: formatWeightGrams(Number(row.berat || 0) * Number(row.stok || 0)) }))
             },
             masuk: {
                 title: 'LAPORAN BARANG MASUK', dateFilter: true, dateKey: 'tanggal',
                 fields: [
                     ['id','ID Transaksi'], ['tanggal','Tanggal'], ['barangId','ID Barang'],
                     ['nama','Nama Barang'], ['jenis','Kategori'], ['lebar','Lebar'],
-                    ['ukuran','Ukuran'], ['satuan','Satuan'], ['qty','Qty Masuk'], ['supplier','Divisi / Sumber']
-                ]
+                    ['ukuran','Ukuran'], ['satuan','Satuan'], ['qty','Qty Masuk'], ['beratTotal','Berat Total (gr)'], ['supplier','Divisi / Sumber']
+                ],
+                prepare: rows => rows.map(row => {
+                    const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(row.barangId));
+                    return { ...row, beratTotal: item ? formatWeightGrams(Number(item.berat || 0) * Number(row.qty || 0)) : '—' };
+                })
             },
             keluar: {
                 title: 'LAPORAN BARANG KELUAR', dateFilter: true, dateKey: 'tanggal',
@@ -4382,13 +4473,17 @@
                     ['transactionId','ID Transaksi'], ['noSj','No. Surat Jalan'], ['tanggal','Tanggal'], ['id','ID Detail'],
                     ['barangId','ID Barang'], ['nama','Nama Barang'], ['jenis','Kategori'],
                     ['lebar','Lebar'], ['ukuran','Ukuran'], ['satuan','Satuan'],
-                    ['qty','Qty Keluar'], ['tujuan','Customer / Tujuan'], ['poNumber','No. PO']
+                    ['qty','Qty Keluar'], ['beratTotal','Berat Total (gr)'], ['tujuan','Customer / Tujuan'], ['poNumber','No. PO']
                 ],
-                prepare: rows => rows.map(r => ({ ...r,
-                    transactionId: r.transactionId || r.groupId || r.id,
-                    noSj: window.getKeluarNoSj(r),
-                    poNumber: (window.gudangAppDb.po || []).find(p => String(p.id) === String(r.poRef))?.noPoCustomer || r.poRef || '-'
-                }))
+                prepare: rows => rows.map(r => {
+                    const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(r.barangId));
+                    return { ...r,
+                        transactionId: r.transactionId || r.groupId || r.id,
+                        noSj: window.getKeluarNoSj(r),
+                        beratTotal: item ? formatWeightGrams(Number(item.berat || 0) * Number(r.qty || 0)) : '—',
+                        poNumber: (window.gudangAppDb.po || []).find(p => String(p.id) === String(r.poRef))?.noPoCustomer || r.poRef || '-'
+                    };
+                })
             },
             po: {
                 title: 'LAPORAN PURCHASE ORDER CUSTOMER', dateFilter: true, dateKey: 'tanggal',
@@ -4396,12 +4491,13 @@
                     ['noPoCustomer','No. PO Customer'], ['tanggal','Tanggal PO'], ['customer','Customer'],
                     ['id','ID Detail PO'], ['barangId','ID Barang'], ['nama','Nama Barang'],
                     ['jenis','Kategori'], ['lebar','Lebar'], ['ukuran','Ukuran'], ['satuan','Satuan'],
-                    ['qty','Qty PO'], ['terkirim','Qty Terkirim'], ['sisa','Sisa PO'], ['status','Status']
+                    ['qty','Qty PO'], ['beratTotal','Berat Total (gr)'], ['terkirim','Qty Terkirim'], ['sisa','Sisa PO'], ['status','Status']
                 ],
                 prepare: rows => rows.map(r => {
                     const terkirim = Number(r.terkirim || 0);
                     const qty = Number(r.qty || 0);
-                    return { ...r, noPoCustomer: r.noPoCustomer || r.id, sisa: Math.max(0, qty - terkirim),
+                    const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(r.barangId));
+                    return { ...r, noPoCustomer: r.noPoCustomer || r.id, beratTotal: item ? formatWeightGrams(Number(item.berat || 0) * qty) : '—', sisa: Math.max(0, qty - terkirim),
                         status: terkirim >= qty ? 'CLOSED' : (terkirim > 0 ? 'PARTIAL' : 'OPEN') };
                 })
             },
@@ -4417,8 +4513,12 @@
                 fields: [
                     ['id','ID Retur'], ['tanggal','Tanggal'], ['barangId','ID Barang'], ['nama','Nama Barang'],
                     ['jenis','Kategori'], ['lebar','Lebar'], ['ukuran','Ukuran'], ['satuan','Satuan'],
-                    ['qty','Qty Retur'], ['keterangan','Alasan Retur']
-                ]
+                    ['qty','Qty Retur'], ['beratTotal','Berat Total (gr)'], ['keterangan','Alasan Retur']
+                ],
+                prepare: rows => rows.map(row => {
+                    const item = (window.gudangAppDb.items || []).find(candidate => String(candidate.id) === String(row.barangId));
+                    return { ...row, beratTotal: item ? formatWeightGrams(Number(item.berat || 0) * Number(row.qty || 0)) : '—' };
+                })
             }
         };
 
@@ -6111,6 +6211,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                         <td class="py-3 px-2">&nbsp;</td>
                         <td class="py-3 px-3 font-mono">&nbsp;<span class="block mt-0.5 text-[10px]">&nbsp;</span></td>
                         <td class="py-3 px-3">&nbsp;</td>
+                    <td class="py-3 px-3">&nbsp;</td>
                         <td class="py-3 px-3">&nbsp;</td>
                         <td class="py-3 px-3">&nbsp;</td>
                         <td class="py-3 px-3">&nbsp;</td>
@@ -6118,6 +6219,7 @@ body.theme-crystal #inventory-top-header #live-clock > svg { color:#278bd2 !impo
                         <td class="py-3 px-3">&nbsp;</td>
                         <td class="py-3 px-3">&nbsp;</td>
                         <td class="py-3 px-3">&nbsp;</td>
+                    <td class="py-3 px-3">&nbsp;</td>
                     </tr>`;
                 sjBodyHtml += Array.from({ length: SJ_HISTORY_PER_PAGE - pageRows.length }, fillerRow).join('');
             }
