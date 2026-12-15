@@ -24102,3 +24102,23 @@ html body #inventory-main-content #master-table-body tr.stock-navigation-highlig
 @keyframes stock-row-destination {
   50% { background-color: color-mix(in srgb, var(--theme-accent, #ed5b11) 42%, white) !important; }
 }
+
+/* Keep the UI 7 stock register to ten visible rows; additional items scroll inside it. */
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-table-scroll {
+  max-height:570px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-ledger-table thead th {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#e4e0d5 !important;
+  background-image:none !important;
+  opacity:1 !important;
+  box-shadow:0 1px 0 #c9c3b7;
+}
+html body.theme-glass.theme-light.theme-industrial #industrial-dashboard .industrial-ledger-table tbody tr:not(.industrial-empty-row) {
+  height:53px;
+}
