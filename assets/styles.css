@@ -24377,3 +24377,79 @@ html body.theme-glass.theme-light.theme-industrial #inventory-main-content .item
   color:#675f50;
   font:600 10px/1.45 ui-monospace,Consolas,monospace;
 }
+
+/* Keep the wider master register readable after adding the stock weight column. */
+html body #inventory-main-content #tab-master .fluid-table-container {
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:thin;
+}
+html body #inventory-main-content #tab-master .master-inventory-table {
+  width:100%;
+  min-width:1200px;
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+}
+html body #inventory-main-content #tab-master .master-inventory-table th,
+html body #inventory-main-content #tab-master .master-inventory-table td {
+  box-sizing:border-box;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(1),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(1) { width:44px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(2),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(2) { width:112px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(3),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(3) { width:158px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(4),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(4) { width:80px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(5),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(5) { width:108px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(6),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(6) { width:62px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(7),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(7) { width:76px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(8),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(8) { width:95px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(8) { width:95px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(9),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(9) { width:120px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(9),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(9) { text-align:center; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(9) { width:120px; white-space:normal; line-height:1.2; text-overflow:clip; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(10),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(10),
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(10) { width:72px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(11),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(11),
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(12),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(12) { width:78px; }
+html body #inventory-main-content #tab-master .master-inventory-table th:nth-child(13),
+html body #inventory-main-content #tab-master .master-inventory-table td:nth-child(13) { width:112px; }
+html body #inventory-main-content #tab-master .master-inventory-table thead th {
+  height:44px;
+  padding-top:10px;
+  padding-bottom:10px;
+  font-size:10px;
+  letter-spacing:.035em;
+}
+html body #inventory-main-content #tab-master .master-inventory-table tbody td {
+  height:48px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+.master-table-actions {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.master-table-actions button { min-height:28px; }
+@media(max-width:767px) {
+  html body #inventory-main-content #tab-master .master-inventory-table { min-width:1200px; }
+}

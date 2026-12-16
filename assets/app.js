@@ -2605,9 +2605,11 @@
                         <td class="py-3 px-3 text-right font-mono ${stokAlertClass}">${Number(i.stok||0).toLocaleString('id-ID')}</td>
                         <td class="py-3 px-3 text-right font-mono opacity-70">${Number(i.min||0).toLocaleString('id-ID')}</td>
                         ${!isViewer ? `
-                            <td class="py-3 px-3 text-center flex items-center justify-center gap-1.5">
+                            <td class="py-3 px-3 text-center">
+                                <div class="master-table-actions">
                                 <button data-action="edit-master" data-id="${safeIdAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Edit</button>
                                 <button data-action="delete-master" data-id="${safeIdAttr}" class="px-2 py-1 rounded-full border border-white/10 bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase tracking-wide leading-none inline-flex items-center justify-center gap-1">Hapus</button>
+                                </div>
                             </td>
                         ` : ''}
                     </tr>
