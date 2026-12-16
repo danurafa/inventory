@@ -1,6 +1,6 @@
 # Dokumentasi Tabel, Pagination, dan Alamat PO
 
-Dibuat: 2026-11-24 · Diperbarui: 2026-12-11 · Commit terakhir: `dbbfac9` · Remote: `origin/main`
+Dibuat: 2026-11-24 · Diperbarui: 2026-12-16 · Commit terakhir: `483aaaa` · Remote: `origin/main`
 
 Dokumen ini merangkum pekerjaan UI yang paling sering diubah belakangan ini:
 kartu mobile, pagination, scroll horizontal tabel, dan alamat customer di PO.
@@ -275,6 +275,13 @@ juga tepat di tengah tombol (flex center).
   rekursif, jadi perbandingan bersifat semantik. Data yang benar-benar berubah
   tetap langsung dirender.
 
+### 5.5 Berat total (2026-12-16)
+
+- Berat total per item ditampilkan di form/tabel terkait; total berat ditampilkan
+  dalam kg (`1b2bfec` / `347cd1a`).
+- Tabel Master Barang dirapikan lebih compact untuk kolom berat (`483aaaa`); class
+  tabel master ditandai `master-inventory-table` di `index.html`.
+
 ---
 
 ## 6. File & cache
@@ -288,17 +295,20 @@ index.html
 ```
 
 Cache-buster **saat ini** (di `index.html`):
-HEAD `dbbfac9`
+HEAD `483aaaa`
 Commit aplikasi terakhir; commit `docs:` (termasuk commit sinkron) tidak dihitung guard.
 
 ```
-assets/styles.css?v=stable-poll-compare-20261211
-assets/app.js?v=stable-poll-compare-20261211
+assets/styles.css?v=master-table-compact-20261216
+assets/app.js?v=master-table-compact-20261216
 ```
 
 Commit terkait (terbaru di atas):
 
 ```
+483aaaa  style: rapikan kolom berat tabel Master Barang
+1b2bfec  feat: tampilkan total berat dalam kg
+347cd1a  feat: tampilkan berat total per item di form dan tabel
 dbbfac9  fix: bandingkan data worker secara stabil agar UI tidak berkedip
 7fc1897  feat: tambah konfirmasi Batal pada backup dan restore
 8ae5e48  style: hapus label dari master di baris item PO UI 7

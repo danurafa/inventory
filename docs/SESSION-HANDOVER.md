@@ -1,7 +1,7 @@
 # Catatan Serah Terima Sesi — Inventory Surat Jalan
 
 Dokumen ini dibuat supaya sesi baru di PC 2 bisa langsung lanjut tanpa membaca
-percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-11 (HEAD app `dbbfac9`, worker live `2c618e6a`, cache disinkronkan ke index.html).
+percakapan lama. Dibuat: 2026-11-23. Diperbarui: 2026-12-16 (HEAD app `483aaaa`, worker live `2c618e6a`, cache disinkronkan ke index.html).
 
 Untuk detail pekerjaan UI terbaru (kartu mobile, pagination 10 baris, alamat PO,
 toast, scroll horizontal), baca juga `docs/TABEL-PAGINATION-ALAMAT.md`.
@@ -77,6 +77,8 @@ Fitur yang sudah selesai:
   `stableStringify()` (key diurutkan rekursif), jadi `refreshFromWorkerIfChanged()` tidak
   menganggap data berubah dan tidak memicu `refreshAllViews()` tiap poll. Perubahan data
   nyata tetap dirender seperti biasa.
+- **Berat Total (kg)**: berat total per item ditampilkan di form/tabel terkait, total berat
+  ditampilkan dalam kg, dan kolom/tabel Master Barang dirapikan agar lebih compact (2026-12-16).
 - Status koneksi di modal login UI 3 (Soft Neutral) dibuat kontras untuk semua state:
   `secure` (hijau), `checking` (biru), `insecure`/`offline` (merah), termasuk teks
   "Inventory Gudang". GitHub Pages memakai HTTPS → state yang tampil biasanya `secure`.
@@ -364,15 +366,18 @@ scripts/install_doc_sync_hook.ps1
 ```
 
 Cache-buster saat ini:
-HEAD `dbbfac9`
-- `index.html` → `assets/app.js?v=stable-poll-compare-20261211`
-- `index.html` → `assets/styles.css?v=stable-poll-compare-20261211`
+HEAD `483aaaa`
+- `index.html` → `assets/app.js?v=master-table-compact-20261216`
+- `index.html` → `assets/styles.css?v=master-table-compact-20261216`
 - Gambar logo → `assets/Logo/LOGO CV-NO TEXT.png?v=keluar-detail-fix-20261125` (versi lama,
   tapi file tidak berubah sejak commit `b25c652`, jadi aman; bisa di-bump kalau mau konsisten)
 - `assets/boot.js` → `APP_VERSION = "2026.11.23-inventory-v100-surat-jalan"`
 - Marker HEAD di docs = commit aplikasi terakhir yang sudah dicatat; commit `docs:` (termasuk commit sinkron ini) tidak dihitung guard.
 
 Commit penting (terbaru di atas):
+- `483aaaa` — style: rapikan kolom berat tabel Master Barang
+- `1b2bfec` — feat: tampilkan total berat dalam kg
+- `347cd1a` — feat: tampilkan berat total per item di form dan tabel
 - `dbbfac9` — fix: bandingkan data worker secara stabil agar UI tidak berkedip
 - `7fc1897` — feat: tambah konfirmasi Batal pada backup dan restore
 - `8ae5e48` — style: hapus label dari master di baris item PO UI 7
